@@ -1,0 +1,8 @@
+- insert:
+    - id: dsh-soul-bridge
+      name: dsh-soul-bridge
+      inject: [tools, systemPrompt, commands]
+      config:
+        mode: auto
+        provider: ''
+        model: ''
