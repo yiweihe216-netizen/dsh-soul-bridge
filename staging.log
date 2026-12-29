@@ -1,0 +1,13 @@
+PASS independent field recovered, stale field blocked twice even after successful worldbook update
+PASS explicit style, correction, group exclusion, owner switch and forget
+PASS diary preview UTF16 length 514
+PASS SQLite reopen: identity and owner setting persisted, other role unchanged
+PASS 63 mock search calls, unique queries 9 recent decisions 24
+PASS tracking duplicate, domain check, 64-item cap and switch off
+PASS edited draft preserved
+PASS local-only branch: dedup, pending, four states, conflicting labels rejected, process restart, no raw material in counters
+PASS offline discovery from two mock private sources, three ticks, one pending question
+PASS offline timer, adaptive topic match, evidence revision, no extra outgoing messages
+PASS synthetic owner query, outsider blocked, no model turn, stale flag
+PASS mock OneBot owner inbound, outsider ignored, role persisted, simulated assistant outbound and reconnect
+STAGED. No installation or deployment performed.

@@ -1,5 +1,5 @@
 @echo off
 cd /d "%~dp0"
 chcp 65001 >nul
-node tests/demo.js
+node demo.mjs
 pause

@@ -1,0 +1,42 @@
+  function chooseInterest(state,card,feeds) {
+    const log=state.interestV1?.events||[]
+    const recent=log.slice(-3)
+    const likes=state.preferences?.likes||[]
+    const dislikes=state.preferences?.dislikes||[]
+    const options=[]
+    for(const feed of feeds)for(const topic of feed.topics){
+      if(dislikes.includes(topic)||card.includes('不喜欢'+topic))continue
+      const favorite=likes.includes(topic)||['喜欢','热爱','关注'].some(x=>card.includes(x+topic))
+      const prior=log.filter(e=>e.topic===topic)
+      const fresh=prior.filter(e=>e.status==='new').length
+      const cooldown=recent.filter(e=>e.topic===topic).length
+      const siteCount=recent.filter(e=>e.site===feed.site).length
+      const age=prior.length?log.length-1-log.lastIndexOf(prior.at(-1)):log.length+1
+      const score=Math.min(12,age)+(favorite?5:0)+Math.min(2,fresh)+(prior.length?0:2)-cooldown*12-siteCount
+      options.push({feed,topic,score,reason:{age,favorite,fresh,cooldown,siteCount}})
+    }
+    return options.sort((a,b)=>b.score-a.score)[0]
+  }
+
+  function recordInterest(state,choice,sources,failed=false) {
+    const history=state.interestV1??={events:[],seen:[]}
+    const {feed,topic,score,reason}=choice
+    let status=failed?'failed':'empty'
+    let selected
+    for(const item of !failed&&Array.isArray(sources)?sources.slice(0,4):[]){
+      let u
+      try{u=new URL(item.url)}catch{continue}
+      if(u.protocol!=='https:'||u.username||u.password||u.port||
+        !(u.hostname===feed.site||u.hostname.endsWith('.'+feed.site)))continue
+      const id=crypto.createHash('sha256').update(u.hostname+u.pathname.replace(/\/+$/,'')).digest('hex')
+      if(history.seen.includes(id)){status='repeat';continue}
+      if(!String(item.title??'').trim())continue
+      history.seen=[...history.seen,id].slice(-64)
+      selected=item
+      status='new'
+      break
+    }
+    history.events=[...history.events,{topic,site:feed.site,status,score,reason,at:Date.now()}].slice(-24)
+    return selected
+  }
+
