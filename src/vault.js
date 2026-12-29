@@ -5,18 +5,18 @@ import {redact} from './util.js'
 const hash=t=>createHash('sha256').update(t).digest('hex').slice(0,16)
 const safe=t=>redact(t)===t&&!/PRIVATE KEY|\bBearer\s+\S+|(?:password|api[_-]?key|token|密码)["']?\s*[:=]/i.test(t)
 const folders=['01 收件箱','02 交付','03 快照']
-function check(p,create=false){
+export function check(p,create=false){
   if(create){try{fs.mkdirSync(p,{mode:0o700})}catch(e){if(e.code!=='EEXIST')throw e}}
   const st=fs.lstatSync(p)
   if(!st.isDirectory()||st.isSymbolicLink()||fs.realpathSync(p)!==p)throw Error('目录已变化或包含链接')
   return p
 }
-function read(p){
+export function read(p){
   const st=fs.lstatSync(p)
   if(!st.isFile()||st.nlink!==1||st.size>262144||fs.realpathSync(p)!==p)throw Error('非普通文件、链接或过大')
   return fs.readFileSync(p,'utf8')
 }
-function save(dir,prefix,text){
+export function save(dir,prefix,text){
   if(/!\[|<img|<iframe|<script/i.test(text))throw Error('请移除嵌入式媒体或脚本');if(!safe(text)||Buffer.byteLength(text)>262144)throw Error('疑似凭证或文档过大，未写入')
   const file=prefix+'-'+hash(text)+'.md',p=join(dir,file)
   try{fs.writeFileSync(p,text,{flag:'wx',mode:0o600});return {file,state:'created'}}

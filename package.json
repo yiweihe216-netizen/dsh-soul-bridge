@@ -1,6 +1,6 @@
 {
   "name": "dsh-soul-bridge",
-  "version": "5.0.0",
+  "version": "7.2.0",
   "description": "DSH Soul fork with local history archive",
   "license": "MIT",
   "type": "module",
@@ -31,25 +31,14 @@
     "README.md",
     "LICENSE",
     "CHANGELOG.md",
-    "docs/*.md"
+    "docs/*.md",
+    "alipay/*.json","alipay/*.mjs","worker/*.mjs",
+    "worker/*.json",
+    "tests/*.mjs","tests/replay.js","tests/demo.js","tests/drive.js","tests/life.js","tests/memory.js","tests/bench65.js","tests/arena.js","tests/evaldemo.js","tests/shopdemo.js","tests/spenddemo.js","tests/capsuledemo.js","tests/personaeval.js","eval/*.json"
   ],
   "scripts": {
-    "test": "node scripts/test.mjs",
-    "check": "node --check index.js && npm test",
-    "demo": "node scripts/demo.mjs",
-    "bench": "node bench/compaction-loss.mjs",
-    "bench:memory": "node bench/replay.mjs",
-    "bench:graph": "node bench/graph-memory.mjs",
-    "bench:continuation": "node bench/continuation.mjs",
-    "bench:consolidation": "node bench/consolidation.mjs",
-    "bench:topics": "node bench/topics.mjs",
-    "test:dynamics": "node --test tests/graph-memory.test.mjs tests/neuro.test.mjs",
-    "test:graph": "node --test tests/graph-memory.test.mjs",
-    "test:projection": "node --test tests/projection.test.mjs tests/mem-command.test.mjs",
-    "demo:memory": "node scripts/memory-demo.mjs",
-    "demo:compaction": "node scripts/compaction-demo.mjs",
-    "test:host": "node scripts/test-host.mjs",
-    "test:compaction-host": "node --test tests/compaction-host.test.mjs"
+    "test": "node --test tests/*.mjs",
+    "check": "node --check index.js && npm test"
   },
   "keywords": [
     "dsh-plugin",

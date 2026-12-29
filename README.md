@@ -1,3 +1,13 @@
+# DSH Soul Bridge 7.2.0
+
+7.2 新增 [人格变更审计与暂停恢复](docs/PERSONA-HISTORY.md)。所有身份切换、候选、人工审批与迁移的状态变化均与本地审计事务一致；历史来源仅从本版本实际变更起记录，不伪造旧记录。87 项离线回归通过。当前为可安装测试版，真实 DSH 宿主、Windows、实际模型行为仍需针对目标环境验收。
+
+7.1 新增 [人格一致性评估](docs/PERSONA-BENCHMARK.md)，真实结构测试40/40，新增6项回归，78/78通过；真实模型行为尚未验收。
+
+新增独立人格迁移包（/persona capsule），默认只导出显式身份，可按需包含项目目标与已确认经验。请先阅读 [人格迁移指南](docs/PERSONA-PORTABILITY.md)。72 项离线测试通过；没有真实跨模型调用。
+
+基于 5.0.0 快照 29bfc5f6c73cab4bb643af9352e1cc96af93c896。新增 /mind、mind_find、独立定时进程和有限恢复。先阅读 docs/START-CN.md。旧版说明保留供参考。发行包新增的测试由 npm test 运行。
+
 # DSH Soul Bridge 5.0.0
 MIT 分支，基于 https://github.com/icyaaaww/dsh-soul 的 3.0.0 源码，保留 LICENSE。新增 src/bridge.js、index.js 注册逻辑、独立数据库路径、包元数据及迁移测试。未集成 SurfCore。上游文档的安装命令、版本与数据库路径不适用于此分支。
 
@@ -32,8 +42,8 @@ vault_docs 的 note 使用 text 作标题，body 作 Markdown 正文。find 使�
 
 ## Source snapshot / 公开源码说明
 
-This repository contains the distributable **DSH Soul Bridge 5.0.0** source recovered from the original release archive, not a complete development checkout. Based on [icyaaaww/dsh-soul](https://github.com/icyaaaww/dsh-soul), with the original MIT copyright and license retained.
+The original v5.0.0 repository snapshot contained distributable source recovered from the original release archive, not a complete development checkout. Based on [icyaaaww/dsh-soul](https://github.com/icyaaaww/dsh-soul), with the original MIT copyright and license retained.
 
-本仓库是从原始发行包恢复的源码快照，而非完整开发历史。原包未包含 package.json 中引用的测试或 benchmark 脚本；不能直接声称完整 npm test 已在本次发布复现。历史交付自审见 [docs/HISTORICAL-DELIVERY-AUDIT.md](docs/HISTORICAL-DELIVERY-AUDIT.md)，并非独立验收。此次发布前检查了发行包内 SHA-256 清单、所有 JavaScript 文件的 Node 24 语法和两个 Python 文件的语法。未进行真实 DSH 宿主运行、Windows 验收或真实模型调用。
+历史 v5 快照从原始发行包恢复，原包没有完整测试；当前 v7.2 包包含回归测试，已独立复跑。历史说明如下。历史交付自审见 [docs/HISTORICAL-DELIVERY-AUDIT.md](docs/HISTORICAL-DELIVERY-AUDIT.md)，并非独立验收。此次发布前检查了发行包内 SHA-256 清单、所有 JavaScript 文件的 Node 24 语法和两个 Python 文件的语法。未进行真实 DSH 宿主运行、Windows 验收或真实模型调用。
 
 默认不要将个人会话、数据库、实际凭证、知识库或任何用户数据加入仓库。仅使用受信文件与明确批准的工作流程；阅读历史自审中的风险和限制后再试用。No model-weight training or guarantee of autonomous improvement is claimed.

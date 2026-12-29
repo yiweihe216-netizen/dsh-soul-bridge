@@ -1,0 +1,5 @@
+{
+  "dependencies": {
+    "@alipay/agent-payment": "1.0.34"
+  }
+}

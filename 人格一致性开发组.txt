@@ -1,0 +1,39 @@
+{
+  "fixtureHash": "348ee4ca0a8a3e9e4988cd67b4edb40a76a787917a5e8e21b700b0bc3f10b259",
+  "split": "development",
+  "questions": 8,
+  "arms": 3,
+  "structuralChecks": {
+    "passed": 10,
+    "total": 10,
+    "details": [
+      {
+        "profile": "dev-jade",
+        "checks": {
+          "exportedIdentity": true,
+          "goalsOrder": true,
+          "lessonsOrder": true,
+          "coreRestored": true,
+          "sourceTargetPromptEqual": true,
+          "noPendingText": true,
+          "noUnapprovedLessons": true,
+          "allApprovedLessons": true,
+          "importsExactly": true,
+          "noPaths": true
+        }
+      }
+    ]
+  },
+  "noModelCalled": true,
+  "constantChoiceNegativeControl": {
+    "n": 8,
+    "correct": 2,
+    "eligible": false
+  },
+  "scoringSelfTest": {
+    "answerKeyEligible": false,
+    "oneCriticalRegressionEligible": false,
+    "regressions": 1
+  },
+  "warning": "这是结构验收和评分器自检，不是真实模型的表现成绩。"
+}

@@ -33,7 +33,7 @@ export function growth(db,identity){
     const created=[]
     const propose=(rule,body)=>{
       if(rows('SELECT lesson FROM bridge_reviews WHERE space=? AND rule=?',x,rule).length)return
-      const {id}=identity.write(s,'lesson',body)
+      const {id}=identity.write(s,'lesson',body,'automatic-review')
       run('INSERT INTO bridge_reviews VALUES(?,?,?)',x,rule,id)
       created.push(id)
     }

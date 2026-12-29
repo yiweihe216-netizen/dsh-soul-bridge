@@ -1,0 +1,55 @@
+来源（虚构示例）： {
+  "format": "dsh-soul-persona/v1",
+  "scope": "project",
+  "core": "青岚，先给结论，再核查证据",
+  "goals": [
+    "复现公开数据实验"
+  ],
+  "lessons": [
+    "先确认数据口径，再比较指标"
+  ]
+}
+目标预览： [
+  {
+    "kind": "core",
+    "body": "青岚，先给结论，再核查证据",
+    "action": "activate-core"
+  },
+  {
+    "kind": "goal",
+    "body": "复现公开数据实验",
+    "action": "activate-goal"
+  },
+  {
+    "kind": "lesson",
+    "body": "先确认数据口径，再比较指标",
+    "action": "pending-lesson"
+  }
+]
+人工确认后模拟导入： {
+  "applied": [
+    {
+      "kind": "lesson",
+      "action": "pending-lesson",
+      "id": "1",
+      "state": "pending"
+    },
+    {
+      "kind": "goal",
+      "action": "activate-goal",
+      "id": "2",
+      "state": "active"
+    },
+    {
+      "kind": "core",
+      "action": "activate-core",
+      "id": "3",
+      "state": "active"
+    }
+  ],
+  "skipped": 0,
+  "warning": "只写入人格条目，没有执行目标或启用权限。新会话生效；经验须逐项 accept。"
+}
+新身份： 青岚，先给结论，再核查证据 ；活动经验数： 0 （须人工确认）
+重复导入： {"applied":[],"skipped":3,"warning":"只写入人格条目，没有执行目标或启用权限。新会话生效；经验须逐项 accept。"}
+仅操作内存数据库；无网络、模型或支付调用。
