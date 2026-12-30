@@ -1,0 +1,24 @@
+PASS package source equality 5.0.0-qq.46
+✔ legacy role service contract (6.28424ms)
+✔ preset traits never overwrite main core (7.329225ms)
+✔ history role privacy and scoping (3.192399ms)
+✔ hold restore and rejected proposal (2.921188ms)
+✔ subagents cannot modify or see prompt (1.232613ms)
+✔ legacy rows retained without fabricated history (3.038141ms)
+✔ role history rollback atomic (4.366475ms)
+✔ trait history rollback atomic (4.549045ms)
+✔ growth operations cannot cross presets or subagent (3.43655ms)
+✔ old role record upgrade without fake event (1.458897ms)
+✔ production settings honor the existing QQ presetScopes config (123.264608ms)
+✔ graph scoping separates same-directory preset and main (1.397486ms)
+✔ Chinese names, legacy underscores and truncated prefixes remain distinct (9.63247ms)
+✔ unmapped graph isolation, alias defense and main compatibility (1.841713ms)
+✔ two SQLite writers: reject stale data, reconcile explicitly, reopen (8.834581ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 393.687774

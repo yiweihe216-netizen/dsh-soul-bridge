@@ -1,0 +1,48 @@
+✔ v1 mixed archive is quarantined; no retroactive attribution, temporal cutoff applies to literal and ranked queries (40.149154ms)
+✔ missing chat, date mutation, preset mutation and wrong owner do not authorize import (3.993779ms)
+✔ registered past refuses chat, trusted local commands preserve partitions after restart (81.927332ms)
+✔ Han and mixed review respects identity, time and chat; evidence never authorizes persona (20.753962ms)
+✔ timeout, cancellation, truncated scan and multiline injection never release evidence (100.781425ms)
+✔ replacement, stale preview, corrupt posting, recovery, filtered text (26.11347ms)
+✔ QQ40 migration failure stays invisible, cold rollback, strict scopes (25.23091ms)
+✔ long requests and dense postings return explicit incomplete status (858.581486ms)
+✔ unconfigured plugin refuses forged context and config, failed mount cleans up (49.256163ms)
+✔ one use, scope changes, forgery, cutoff, correction, reboot and withdrawal (326.309681ms)
+✔ competing connection cannot commit during display, change during preview invalidates apply (62.481269ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2409.052199
+PASS local tar only 5.0.0-qq.46
+PASS synthetic host boot 1 roles, 3 scopes, /soul status x3
+PASS synthetic host boot 2 roles, 3 scopes, /soul status x3
+PASS both stops
+PASS 37 manifest hash entries; synthetic mismatch rejected before staging. No matching upstream supplied.
+PASS package source equality 5.0.0-qq.46
+✔ legacy role service contract (5.277091ms)
+✔ preset traits never overwrite main core (4.218987ms)
+✔ history role privacy and scoping (2.393599ms)
+✔ hold restore and rejected proposal (2.524702ms)
+✔ subagents cannot modify or see prompt (0.689008ms)
+✔ legacy rows retained without fabricated history (1.933038ms)
+✔ role history rollback atomic (1.989531ms)
+✔ trait history rollback atomic (1.63722ms)
+✔ growth operations cannot cross presets or subagent (2.561176ms)
+✔ old role record upgrade without fake event (2.020557ms)
+✔ production settings honor the existing QQ presetScopes config (61.31511ms)
+✔ graph scoping separates same-directory preset and main (1.417355ms)
+✔ Chinese names, legacy underscores and truncated prefixes remain distinct (8.284778ms)
+✔ unmapped graph isolation, alias defense and main compatibility (0.630703ms)
+✔ two SQLite writers: reject stale data, reconcile explicitly, reopen (6.462433ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 293.484689

@@ -1,3 +1,5 @@
+# G1 自主成长离线试验 · 先读 HANDOFF.md，运行 bash cycle/check.sh
+
 # DSH Soul Bridge 5.0.0-qq.46 · 离线安全预览
 
 [授权契约、失效边界和回退](gate/部署前验收.md) · [安装说明](先读我.md) · [MIT](package/LICENSE)
