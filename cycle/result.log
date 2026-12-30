@@ -1,5 +1,0 @@
-{"before":[0,0,1,0,0,1],"after":[1,1,1,1,1,1],"untreated":[0,0,1,0,0,1],"job":{"id":1,"goal":"reduce wrong deadline choices","hypothesis":"compare UTC instants","support":[1,2],"after":2,"status":"accepted","probes":[3,4,5,6],"attempts":5,"budget":6,"wins":2,"losses":0}}
-tie insufficient gain
-outage exhausted
-rollback rolled back
-PASS cross-process resume, withdrawal, identity boundaries, stable role

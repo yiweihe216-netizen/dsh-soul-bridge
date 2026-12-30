@@ -1,1 +1,0 @@
-First dry run stopped at first answers query before scoring. Independent imports assign random batch UUIDs. Compare all find fields except batch, preserving order.

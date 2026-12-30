@@ -1,0 +1,1 @@
+Freeze: G3 claims count distinct source labels. Two independently rejected duplicate-origin tasks in A trigger provisional grouping by trusted origin. Blind shuffled outputs on six other batches, A vs B vs A after withdrawal. Need >=2 gains, zero losses, all reversal equal. No model.

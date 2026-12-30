@@ -1,3 +1,0 @@
-dispatch 1 2 3 2 spent 9 tasks [['qq-a', 'inventory', 'produced', 1], ['qq-b', 'claims', 'produced', 2], ['qq-a', 'graph', 'produced', 1], ['qq-b', 'graph', 'cancelled', 0], ['qq-b', 'inventory', 'budget', 0]]
-audit [[1, 'queued'], [2, 'queued'], [3, 'queued'], [4, 'queued'], [4, 'cancelled'], [1, 'produced'], [2, 'unavailable'], [2, 'retry'], [3, 'produced'], [2, 'produced'], [5, 'queued'], [5, 'budget'], [2, 'unavailable'], [2, 'invalid'], [1, 'invalid'], [3, 'invalid']]
-PASS two workers, malformed rows failed twice across two roles, no duplicate attempt, spent 8 incarnation and deletion invalidated

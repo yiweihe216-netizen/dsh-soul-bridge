@@ -1,3 +1,4 @@
+import {mountTasks} from './src/tasks.js'
 import {ingest as officeIngest} from './src/office.js'
 import {team,reconcile} from './src/team.js'
 import {vault} from './src/vault.js'
@@ -304,7 +305,8 @@ export function applyLocal46(ctx,input,host){
  if(!host||!['mount','claim','verify','offer','display'].every(k=>typeof host[k]==='function'))throw Error('missing trusted local adapter')
  return start46(ctx,input,host)
 }
-function start46(ctx, input, localHost) {
+export function applyTasks(ctx,input,host){if(!host)throw Error("TASK_HOST_REQUIRED");return start46(ctx,input,null,host)}
+function start46(ctx, input, localHost,taskHost) {
   const rawMode = input.mode ?? 'auto'
   const rawEvolution = input.evolution?.enabled ?? input.enabled ?? (rawMode === 'evolve')
   if (rawEvolution === false && input.memory?.enabled === false) return
@@ -1187,6 +1189,7 @@ function start46(ctx, input, localHost) {
       name,description:unavailable,output,host:'independent',parameters:{type:'object',properties:{},additionalProperties:false},
       async execute(){return {text:unavailable}}
     }))
+    if(taskHost)disposers.push(mountTasks(store.db,roleRecords,taskHost,()=>disposed))
     if(localHost){
       let active=true
       const port=localHistory46(store.db,localHost,()=>disposed||!active,commandLifetime.signal)

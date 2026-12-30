@@ -1,4 +1,0 @@
-PASS 4 simultaneous writes, conflicting previews 1 commit 1 stale, abrupt process exit during rebuild, cold restart 5 intact, audit and integrity_check
-{"id":"1","openFirstQueryMs":15.916250999999988,"report":{"checked":50000,"errors":0,"ready":true}}
-{"id":"2","openFirstQueryMs":6.062897000000007,"report":{"checked":49999,"errors":0,"ready":true}}
-{"id":"3","openFirstQueryMs":21.556894999999997,"report":{"checked":49999,"errors":0,"ready":true}}

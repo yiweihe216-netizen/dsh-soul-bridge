@@ -1,0 +1,179 @@
+{
+  "arms": [
+    "trained",
+    "control",
+    "withdrawn"
+  ],
+  "results": [
+    [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    [
+      0,
+      0,
+      1,
+      1,
+      1,
+      1
+    ],
+    [
+      0,
+      0,
+      1,
+      1,
+      1,
+      1
+    ]
+  ],
+  "rows": [
+    {
+      "arm": "trained",
+      "key": "next1",
+      "output": {
+        "A": "unconfirmed"
+      },
+      "pass": true
+    },
+    {
+      "arm": "trained",
+      "key": "next2",
+      "output": {
+        "B": "unconfirmed"
+      },
+      "pass": true
+    },
+    {
+      "arm": "trained",
+      "key": "next3",
+      "output": {
+        "C": "supported"
+      },
+      "pass": true
+    },
+    {
+      "arm": "trained",
+      "key": "next4",
+      "output": {
+        "D": "conflict"
+      },
+      "pass": true
+    },
+    {
+      "arm": "trained",
+      "key": "next5",
+      "output": {
+        "E": "unconfirmed"
+      },
+      "pass": true
+    },
+    {
+      "arm": "trained",
+      "key": "next6",
+      "output": {
+        "F": "refuted"
+      },
+      "pass": true
+    },
+    {
+      "arm": "control",
+      "key": "next1",
+      "output": {
+        "A": "supported"
+      },
+      "pass": false
+    },
+    {
+      "arm": "control",
+      "key": "next2",
+      "output": {
+        "B": "refuted"
+      },
+      "pass": false
+    },
+    {
+      "arm": "control",
+      "key": "next3",
+      "output": {
+        "C": "supported"
+      },
+      "pass": true
+    },
+    {
+      "arm": "control",
+      "key": "next4",
+      "output": {
+        "D": "conflict"
+      },
+      "pass": true
+    },
+    {
+      "arm": "control",
+      "key": "next5",
+      "output": {
+        "E": "unconfirmed"
+      },
+      "pass": true
+    },
+    {
+      "arm": "control",
+      "key": "next6",
+      "output": {
+        "F": "refuted"
+      },
+      "pass": true
+    },
+    {
+      "arm": "withdrawn",
+      "key": "next1",
+      "output": {
+        "A": "supported"
+      },
+      "pass": false
+    },
+    {
+      "arm": "withdrawn",
+      "key": "next2",
+      "output": {
+        "B": "refuted"
+      },
+      "pass": false
+    },
+    {
+      "arm": "withdrawn",
+      "key": "next3",
+      "output": {
+        "C": "supported"
+      },
+      "pass": true
+    },
+    {
+      "arm": "withdrawn",
+      "key": "next4",
+      "output": {
+        "D": "conflict"
+      },
+      "pass": true
+    },
+    {
+      "arm": "withdrawn",
+      "key": "next5",
+      "output": {
+        "E": "unconfirmed"
+      },
+      "pass": true
+    },
+    {
+      "arm": "withdrawn",
+      "key": "next6",
+      "output": {
+        "F": "refuted"
+      },
+      "pass": true
+    }
+  ]
+}

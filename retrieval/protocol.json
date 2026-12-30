@@ -1,8 +1,0 @@
-{
- "dataset":"https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned/resolve/main/longmemeval_s_cleaned.json",
- "sha256":"d6f21ea9d60a0d56f34a05b609c79c88a451d2ae03597821ea3d5a9678c3a442",
- "split":"SHA256(question_id) first byte modulo 5, zero dev, all other holdout. No training. Exclude no questions. Only dev before candidate freeze.",
- "input":"All turns through archive preview/apply. English question unchanged for find. Map session IDs to opaque positions. No labels or answers in retrieval. Only turns surviving plugin redaction for both simple baselines. Distinct sessions in order, no backfill beyond six returned rows. Date baseline newest session first, keyword baseline unique ASCII token intersection per turn, ties newest date. No gold filtering.",
- "metrics":"Any gold session hit@1,3,5, mean per-question distinct gold recall@5, all gold@5, first returned session outside annotated evidence / answered questions returning hits; empty means abstain. Abstention questions (suffix _abs) evaluated separately by empty rate. Temporal and update: newest annotated session @1,5 by supplied date, and dated future hits after question. Not truth or stale-fact verification. Multi-session all@5. Median/p95 find and preview+apply latency, file bytes; temporary SQLite per question. Predictions include only opaque indices, elapsed times and scores.",
- "gates":"Require zero synthetic owner/preset leakage, reproducible ranks after reopen, no imported future-dated evidence returned, better holdout hit@5 than QQ.37. Report any loss vs keyword and all false retrievals on abstention questions. No paid models."
-}

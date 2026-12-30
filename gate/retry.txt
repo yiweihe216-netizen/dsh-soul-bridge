@@ -1,1 +1,0 @@
-Initial clean install test harness missed QQ40 reference fixture. ERR_MODULE_NOT_FOUND on migration test. Added fixture to isolated test directory, no dependency added to installed plugin.
