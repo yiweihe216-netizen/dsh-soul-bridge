@@ -1,0 +1,1 @@
+{"inventory":[["pencil",30,7,22],["book",10,3,7],["tape",4,1,5]],"claims":[["C1","alpha","yes"],["C1","alpha","yes"],["C2","alpha","yes"],["C2","beta","no"],["C3","alpha","yes"],["C3","beta","yes"]],"edges":[["pack","review"],["review","build"],["build","review"],["ship","missing"]],"nodes":["build","review","ship","pack","lint"]}

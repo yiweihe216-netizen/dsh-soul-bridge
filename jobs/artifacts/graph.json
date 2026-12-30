@@ -1,0 +1,14 @@
+{
+  "blocked": [
+    "build",
+    "pack",
+    "review",
+    "ship"
+  ],
+  "missing": [
+    "missing"
+  ],
+  "ready": [
+    "lint"
+  ]
+}

@@ -3,3 +3,4 @@
 
 ## G2 部分通过
 设计 pre.md、代码 engine.mjs、断言 test.mjs、双角色集成与独立后测 verify.py 均可回放。bash learning/check.sh 成功表示复现了含失败的结果。能力门槛两类通过、一类失败。未晋升为默认插件功能，真实模型与真实宿主均未验。
+G3 设计 pre.md、实现 pool.py、断言和集成 run.py、独立验收 grade.py。三份文件精确匹配，篡改反例拒绝。仅接受合成域本地执行原型。真实模型与 QQ 宿主未测，未升级默认插件。

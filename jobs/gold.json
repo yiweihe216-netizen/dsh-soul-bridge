@@ -1,0 +1,1 @@
+{"inventory":{"pencil":-1,"tape":2},"claims":{"C1":"unconfirmed","C2":"conflict","C3":"supported"},"graph":{"ready":["lint"],"blocked":["build","pack","review","ship"],"missing":["missing"]}}
