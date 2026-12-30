@@ -89,7 +89,11 @@ function ownerProfile(store,owner,preset,chat,now=Date.now()){
   }
   throw Error('用户认知写入冲突')
  }
- return {hint,handle}
+ function preferences(query){
+  const {data}=read()
+  return data.enabled?data.facts.filter(f=>f.confirmed&&['喜欢','不喜欢','偏好'].includes(f.kind)&&query.includes(f.value)).slice(-3).map(f=>f.kind+f.value):[]
+ }
+ return {hint,handle,preferences}
 }
 // END embedded
 export {ownerProfile}

@@ -156,7 +156,8 @@ edit("          like: { type: 'string', description: '可选：新发现自己�
           like: { type: 'string', description: '可选：新发现自己喜欢的东西。' },`)
 const discovery=fs.readFileSync(new URL('./discovery.mjs',import.meta.url),'utf8').split('// BEGIN embedded')[1].split('// END embedded')[0]
 const routine=fs.readFileSync(new URL('./routine.mjs',import.meta.url),'utf8').split('// BEGIN embedded')[1].split('// END embedded')[0]
-const goals=routine+discovery+fs.readFileSync(new URL('./goals.mjs',import.meta.url),'utf8').split('// BEGIN embedded')[1].split('// END embedded')[0]
+const gaps=fs.readFileSync(new URL('./gap.mjs',import.meta.url),'utf8').split('// BEGIN embedded')[1].split('// END embedded')[0]
+const goals=routine+discovery+gaps+fs.readFileSync(new URL('./goals.mjs',import.meta.url),'utf8').split('// BEGIN embedded')[1].split('// END embedded')[0]
 edit('  async function pickProactiveActivity() {',goals+`
   async function pickProactiveActivity() {
     if(process.env.DSH_QQ_GOALS_DIR&&process.env.DSH_QQ_PARALLEL!=='1')return null`)
@@ -192,8 +193,24 @@ edit('    proactiveTimer = setInterval(() => void maybeProactive(), 60 * 1000)',
           if(restored)log('Rebuilt goal but could not persist repair status.')
           if(before)soulState.goalsV1=before
           else delete soulState.goalsV1
+          return
         }
         refreshWriting()
+        if(process.env.DSH_QQ_GAP_SEARCH==='1'&&typeof ctx.web?.search==='function'){
+          advising=true
+          try{await gapSearch(goalRoot,soulState,ownerId,process.env.DSH_PUBLIC_TOPICS,args=>ctx.web.search(args),saveSoulState,()=>!stopped)}
+          finally{advising=false}
+        }
+        if(!stopped&&process.env.DSH_QQ_READ_CLIPS==='1'&&soulState.goalsV1?.mind?.inquiry?.enabled){
+          const m=soulState.goalsV1.mind.inquiry
+          const rows=readingReview(goalRoot,soulState,ownerId,process.env.DSH_PUBLIC_TOPICS,process.env.DSH_QQ_CLIPS_DIR)
+          const tags=rows.map(r=>r.name)
+          if(JSON.stringify(tags)!==JSON.stringify(m.readTags||[])){
+            const prev=m.readTags
+            m.readTags=tags
+            if(saveSoulState()===false)m.readTags=prev
+          }
+        }
       }catch{log('Local goal error; check files and directory permissions.')}
     }
     proactiveTimer=startRoutine({root:goalRoot,parallel:process.env.DSH_QQ_PARALLEL==='1',local:runGoal,proactive:async()=>{
@@ -208,14 +225,14 @@ edit('        parts.push(engine.prompt())',`        parts.push(engine.prompt())
         }`)
 const views=fs.readFileSync(new URL('./beliefs.mjs',import.meta.url),'utf8').split('// BEGIN embedded')[1].split('// END embedded')[0]
 edit('  function chooseInterest(state,card,feeds) {',views+'\n  function chooseInterest(state,card,feeds) {')
-edit('    noteOwnerConfirmations(text)',`    const viewRequest=text.trim().match(/^(查看当前观点|查看观点历史|查看复核计划) +([a-z][a-z0-9_-]{0,39})$/)
-    if(viewRequest&&process.env.DSH_QQ_VIEWS_DIR&&ownerId&&String(event.user_id)===ownerId&&event.message_type==='private'){
+edit('    noteOwnerConfirmations(text)',`    const viewRequest=text.trim().match(/^(查看分层认知|查看观点出处|查看当前观点|查看观点历史|查看复核计划) +([a-z][a-z0-9_-]{0,39})$/)
+    if(viewRequest&&chatKey==='private:'+ownerId&&process.env.DSH_QQ_VIEWS_DIR&&ownerId&&String(event.user_id)===ownerId&&event.message_type==='private'){
       let reply
       try{
         const views=beliefBook(process.env.DSH_QQ_VIEWS_DIR,ownerId,agentPreset)
-        reply=viewRequest[1]==="查看复核计划"?views.plan(viewRequest[2]):views.report(viewRequest[2],viewRequest[1]==='查看观点历史')
+        reply=viewRequest[1]==="查看分层认知"?views.layers(viewRequest[2],process.env.DSH_QQ_CLIPS_DIR,ownerProfile(roleStore,ownerId,agentPreset,chatKey).preferences):viewRequest[1]==="查看观点出处"?views.trace(viewRequest[2],process.env.DSH_QQ_CLIPS_DIR).text:viewRequest[1]==="查看复核计划"?views.plan(viewRequest[2]):views.report(viewRequest[2],viewRequest[1]==='查看观点历史')
       }catch{reply='该专题暂不可读，请在本机检查资料与版本记录。'}
-      await sendToQq('private:'+ownerId,reply)
+      await sendToQq('private:'+ownerId,plainViewReply(reply))
       return
     }
     noteOwnerConfirmations(text)`)
@@ -249,13 +266,13 @@ code=code.split('\n').map(line=>{
  if(!line.includes('log('))return line
  return line.replace(/\$\{(?:result\.text|text|fullText|activity)\.slice\(0, (?:30|40|60|80)\)\}/g,'[redacted]')
 }).join('\n')
-edit('    noteOwnerConfirmations(text)',`    if(ownerId&&String(event.user_id)===ownerId&&event.message_type==='private'&&/^(开启自主提问|暂停自主提问|清空自主提问|查看自主目标|开启自主研究|暂停自主研究|查看自我模型|查看行动理由|撤销上次复盘|忘记复盘|纠正复盘)/.test(text.trim())){
+edit('    noteOwnerConfirmations(text)',`    if(ownerId&&String(event.user_id)===ownerId&&event.message_type==='private'&&/^(查看阅读线索|查看搜索计划|开启自主提问|暂停自主提问|清空自主提问|查看自主目标|开启自主研究|暂停自主研究|查看自我模型|查看行动理由|撤销上次复盘|忘记复盘|纠正复盘)/.test(text.trim())){
       const previous=soulState.goalsV1
       let reply='请先设置独立研究目录。'
       if(process.env.DSH_QQ_GOALS_DIR){
         try{
           const handler=/^(开启自主提问|暂停自主提问|清空自主提问|查看自主目标)/.test(text.trim())?initiativeControl:mindCommand
-          const z=handler(process.env.DSH_QQ_GOALS_DIR,soulState,ownerId,text.trim())
+          const z=text.trim()==='查看阅读线索'?{text:readingText(readingReview(process.env.DSH_QQ_GOALS_DIR,soulState,ownerId,process.env.DSH_PUBLIC_TOPICS,process.env.DSH_QQ_CLIPS_DIR))}:text.trim()==='查看搜索计划'?{text:gapReport(process.env.DSH_QQ_GOALS_DIR,soulState,ownerId,process.env.DSH_PUBLIC_TOPICS)}:handler(process.env.DSH_QQ_GOALS_DIR,soulState,ownerId,text.trim())
           if(z.changed&&saveSoulState()===false)throw Error('save')
           reply=z.text
           if(z.changed&&process.env.DSH_QQ_WRITING==='1'&&!refreshWriting())reply+=' 清单未同步，请停写作进程。'
@@ -286,7 +303,7 @@ edit('    noteOwnerConfirmations(text)',`    if(ownerId&&String(event.user_id)==
     }
     if(ownerId&&String(event.user_id)===ownerId&&event.message_type==='private'&&text.trim()==='查看创作选题'){
       const jobs=refreshWriting()
-      const answer=!jobs?'创作未开启或清单不可用。':!jobs.length?'暂无合格选题。':jobs.slice(0,5).map(j=>[j.name.slice(0,-28),j.form,j.origin,'反馈 '+j.adjust].join(' · ')).join('\\n')
+      const answer=!jobs?'创作未开启或清单不可用。':!jobs.length?'暂无合格选题。':jobs.slice(0,5).map(j=>[j.name.slice(0,-28),j.form,j.origin,'反馈 '+j.adjust,'出处 +'+j.traceBonus].join(' · ')).join('\\n')
       await sendToQq('private:'+ownerId,answer)
       return
     }

@@ -1,3 +1,4 @@
+import {beliefBook} from './beliefs.mjs'
 import fs from 'node:fs'
 import path from 'node:path'
 import crypto from 'node:crypto'
@@ -15,7 +16,7 @@ function initiativeControl(root,state,owner,line,now=Date.now()){
   m.inquiry.enabled=true
  }else if(!m.inquiry)return {text:'自主提问未开启。'}
  else if(line==='暂停自主提问')m.inquiry.enabled=false
- else if(line==='清空自主提问'){m.inquiry.items=[];m.inquiry.enabled=false}
+ else if(line==='清空自主提问'){m.inquiry.items=[];m.inquiry.enabled=false;delete m.lookups;delete m.inquiry.readTags}
  else if(line==='查看自主目标'){
   const active=m.inquiry.enabled&&!m.paused&&!book.paused
   const topics=new Set(g.view().topics.filter(t=>['持续喜欢','近期更感兴趣'].includes(t.trend)).map(t=>t.name))
@@ -419,8 +420,12 @@ function writingList(root,state,owner,now=Date.now(),preset='qq-girlfriend'){
   const origin=x.focus?'主人指定':'持续兴趣'
   const scope=plan.sha(JSON.stringify([plan.book.scope,preset]))
   const {adjust}=topicFeedback(state,scope,x.id,now)
-  const score=(plan.book.mind&&x.task==='核对分歧'?2:0)+adjust+(p.no?8:0)+(x.focus?5:0)+Math.min(4,interest?.days||0)
-  jobs.push({name:p.name,origin,adjust,score,form:p.no?'分歧对照':'条件分析'})
+  let traceBonus=0
+  if(process.env.DSH_QQ_TRACE==='1'&&process.env.DSH_QQ_VIEWS_DIR===root&&rows.some(r=>r.ref.startsWith('src_'))){
+   try{traceBonus=beliefBook(root,owner,preset).trace(p.file.slice(0,-3),process.env.DSH_QQ_CLIPS_DIR,p).bonus}catch{}
+  }
+  const score=traceBonus+(plan.book.mind&&x.task==='核对分歧'?2:0)+adjust+(p.no?8:0)+(x.focus?5:0)+Math.min(4,interest?.days||0)
+  jobs.push({name:p.name,origin,adjust,traceBonus,score,form:p.no?'分歧对照':'条件分析'})
  }
  return jobs.sort((a,b)=>b.score-a.score||a.name.localeCompare(b.name))
 }

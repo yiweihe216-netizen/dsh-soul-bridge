@@ -4,12 +4,13 @@ import crypto from 'node:crypto'
 import {pathToFileURL} from 'node:url'
 
 // BEGIN embedded
-function localStudy(root,write=false,select=null){
+function localStudy(root,write=false,select=null,only=null){
   if(!path.isAbsolute(root)||!fs.lstatSync(root).isDirectory())throw Error('请指定专用的绝对目录')
   const hash=x=>crypto.createHash('sha256').update(x).digest('hex')
   const dir=path.join(root,'材料')
   if(!fs.lstatSync(dir).isDirectory())throw Error('需要材料目录')
-  const files=fs.readdirSync(dir).filter(f=>f.endsWith('.md')).sort()
+  if(only!==null&&(write||typeof only!=='string'||!/^[a-z][a-z0-9_-]{0,39}\.md$/.test(only)))throw Error('单专题只读，需要有效文件名')
+  const files=fs.readdirSync(dir).filter(f=>only===null?f.endsWith('.md'):f===only).sort()
   if(files.length>64)throw Error('最多 64 个专题')
   const plans=[]
   for(const file of files){

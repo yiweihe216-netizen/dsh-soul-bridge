@@ -5,7 +5,7 @@ import crypto from 'node:crypto'
 import {pathToFileURL} from 'node:url'
 const sha=x=>crypto.createHash('sha256').update(x).digest('hex')
 const old="5787d2c17058d01d3f4080d4226c91cd089373751648bbed97af3a8b7614e926"
-const studyHash="6ffd2e04681ca6edb739a169e99a6a8b5f39678e76ee6c35940a4824e7aa5bf5"
+const studyHash="7799865bb680fd87e437fa3085e552d2cacf59a87fc7df584244415d8070f8be"
 const before="  if(seen.has(x.text))return false\n  seen.add(x.text);return true\n }).slice(0,3)"
 const after=`  const key=x.side+' '+x.text
   if(seen.has(key))return false

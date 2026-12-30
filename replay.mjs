@@ -152,6 +152,8 @@ try{
  console.log('PASS owner counterexample plan')
  assert.match(await command('开启自主研究'),/已记录/)
  assert.match(await command('开启自主提问'),/已记录/)
+ assert.match(await command('查看搜索计划'),/暂无/)
+ assert.match(await command('查看阅读线索'),/暂无/)
  const current=Date.now
  try{
   const tomorrow=current()+86400000

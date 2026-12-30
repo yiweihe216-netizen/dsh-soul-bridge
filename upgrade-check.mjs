@@ -36,7 +36,7 @@ try{
  db.close()
  fs.copyFileSync(file,snapshot)
  const before=sha(snapshot)
- console.log('PASS QQ.18 synthetic profile, confirmed preference, sustained topic and paused research snapshot')
+ console.log('PASS prior synthetic profile, confirmed preference, sustained topic and paused research snapshot')
  ;({store,profile}=session(next))
  const state=store.get(preset).soulState
  assert.equal(next.growthEngine(state,owner).bias('文学'),4)

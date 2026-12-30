@@ -24,15 +24,32 @@ export function growthEngine(state,owner,now=Date.now()){
   }
   if(!g)return
   if(t==='暂停人格成长'){g.enabled=false;return}
-  if(t==='清空成长记录'){if(state.goalsV1?.mind)delete state.goalsV1.mind.inquiry;delete state.growthV2;return}
+  if(t==='清空成长记录'){if(state.goalsV1?.mind){delete state.goalsV1.mind.inquiry;delete state.goalsV1.mind.lookups};delete state.growthV2;return}
   if(off)return
   if(t==='撤销上次成长'){
    const last=active().at(-1)
-   if(last)last.undone=true
+   if(last?.kind==='feedback'&&last.previousSign){
+    last.sign=last.previousSign
+    last.at=last.previousAt
+    const i=g.events.indexOf(last)
+    g.events.splice(i,1)
+    g.events.splice(Math.max(0,i-last.previousDistance),0,last)
+    delete last.previousAt
+    delete last.previousDistance
+    delete last.previousSign
+   }else if(last)last.undone=true
    return
   }
   const choice=new Map([['这次举例很有用',1],['这次例子太多',-1],['少讲理论',1],['多讲理论',-1]]).get(t)
-  if(choice)add('feedback','举例',choice)
+  if(choice){
+   const index=g.events.findIndex(e=>e.kind==='feedback'&&!e.undone&&age(e)===0)
+   if(index<0)add('feedback','举例',choice)
+   else if(g.events[index].sign!==choice){
+    // One vote and one undo slot per day. Keep chronological order for global undo.
+    const [prior]=g.events.splice(index,1)
+    g.events.push({...prior,sign:choice,previousSign:prior.sign,previousAt:prior.at,previousDistance:g.events.length-index,at:now})
+   }
+  }
  }
  // Rebuild from surviving events so that undo, forgetting and expiry also retract inferences.
  function review(topic){
@@ -78,7 +95,14 @@ export function growthEngine(state,owner,now=Date.now()){
   }
   topics.sort((a,b)=>Math.abs(b.score)-Math.abs(a.score)||b.recent-a.recent)
   const feedback=events.filter(e=>e.kind==='feedback')
-  const n=feedback.reduce((n,e)=>n+weight(e)*e.sign,0)
+  // Pause a prior style on contradiction. Require two distinct recent days to switch.
+  const recent=feedback.filter(e=>age(e)<14).sort((a,b)=>b.at-a.at)
+  const streak=new Set()
+  for(const e of recent){
+   if(e.sign!==recent[0].sign)break
+   streak.add(day(e.at))
+  }
+  const n=streak.size*(recent[0]?.sign||0)
   const style=n>=2?'先给短例子，再讲原理':n<=-2?'先讲原理，减少例子':'保持原有表达'
   const cases=topics.map(t=>review(t.name)).filter(Boolean).sort((a,b)=>a.days-b.days)
   return {cases,topics,style,feedbackDays:feedback.length,last:events.slice(-3).map(({kind,topic,sign,at})=>({kind,topic,sign,at}))}

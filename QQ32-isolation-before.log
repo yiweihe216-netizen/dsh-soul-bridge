@@ -1,0 +1,28 @@
+✖ unrelated malformed or linked notes do not block a single topic or leak into model input (48.058671ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 410.239679
+
+✖ failing tests:
+
+test at contract.test.mjs:34:1
+✖ unrelated malformed or linked notes do not block a single topic or leak into model input (48.058671ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /两个样本/. Input:
+  
+  '该专题暂不可读，请在本机检查资料与版本记录。'
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/2f5b1b8e4e2c/qq22chain/contract.test.mjs:40:9)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '该专题暂不可读，请在本机检查资料与版本记录。',
+    expected: /两个样本/,
+    operator: 'match',
+    diff: 'simple'
+  }

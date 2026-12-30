@@ -5,7 +5,7 @@ import assert from 'node:assert/strict'
 import vm from 'node:vm'
 import {createHash} from 'node:crypto'
 const code=readFileSync(process.argv[2],'utf8')
-assert.equal(createHash('sha256').update(code).digest('hex'),'2bdb8feaee456a84e0d049f731c30bd618727e49d11e17b7d482d4a95a68bf63')
+assert.equal(createHash('sha256').update(code).digest('hex'),'f8af789e661386c1c219b087f8b0672e3eb1198493a4c2d7d4181019d37799b2')
 import {mkdtempSync,rmSync} from "node:fs"
 import {tmpdir} from "node:os"
 import {join} from "node:path"
