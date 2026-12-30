@@ -72,6 +72,7 @@ test('chain deadline prevents partial link exposure',async t=>{
  try{
   const result=await ask(db)
   assert.equal(result.reason,'chain_limit')
+  assert.equal(result.detail,'deadline')
   assert.deepEqual(result.hits,[])
   assert.equal(result.truncated,true)
  }finally{clock.mock.restore()}

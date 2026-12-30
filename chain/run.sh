@@ -1,7 +1,8 @@
 set -eu
-sha256sum --quiet -c chain/{LOCK,BUILD,TARBALL}
+sha256sum --quiet -c chain/LOCK trial/LOCK
+grep "  chain/" chain/BUILD | sha256sum --quiet -c -
 out=$(mktemp -d)
-tar -xzf dsh-soul-bridge-5.0.0-qq.43.tgz -C "$out"
+cp -r trial/qq43/package "$out/"
 python3 chain/generate.py >"$out/frozen"
 cmp "$out/frozen" chain/frozen.jsonl
 python3 answers/diagnose.py >"$out/previous"

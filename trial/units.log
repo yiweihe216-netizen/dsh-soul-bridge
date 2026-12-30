@@ -1,0 +1,15 @@
+✔ migration, rollback, two-hop snapshot, dated withdrawal survives restart and reindex (53.828561ms)
+✔ one snapshot both hops, missing, ambiguous and impersonation deny (17.581123ms)
+✔ unknown, negative, long, missing date, injection, conflicting statements never fall back (14.901098ms)
+✔ chain deadline prevents partial link exposure (3.963381ms)
+✔ QQ43 migration audit independent of query, pressure classified, fresh reader and rollback (712.015044ms)
+✔ parallel aliases, repeated links, no mixing fields or identity (89.952203ms)
+✔ review never relaxes conflicts, unknown updates or withdrawal after another field (88.334441ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1256.823311

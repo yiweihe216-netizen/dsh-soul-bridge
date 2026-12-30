@@ -1,0 +1,6 @@
+default 36 Counter({'manual_only': 36}) integrity 36 max wall ms 79.66 max CPU 79.39
+fixed2 36 Counter({'manual_only': 36}) integrity 36 max wall ms 77.16 max CPU 35.8
+cpu1 36 Counter({'manual_only': 36}) integrity 36 max wall ms 290.47 max CPU 20.41
+pause80 4 Counter({'manual_only': 4}) integrity 4 max wall ms 129.73 max CPU 38.63
+pause280 4 Counter({'chain_limit': 4}) integrity 4 max wall ms 291.44 max CPU 11.04
+priority competition 12 Counter({'manual_only': 7, 'chain_limit': 5}) integrity 12 max wall ms 1455.89 max CPU 47.91

@@ -1,0 +1,55 @@
+{
+  "name": "dsh-soul-bridge",
+  "version": "5.0.0-qq.43",
+  "description": "DSH Soul Bridge 5.0.0 local fork with preset-isolated companion role storage for QQ",
+  "license": "MIT",
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./compaction": "./compaction.js",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "engines": {
+    "node": ">=24",
+    "dsh": ">=0.3.0-rc.3 <0.4.0-0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "files": [
+    "CHANGELOG.md",
+    "LICENSE",
+    "README.md",
+    "compaction.js",
+    "cordis.patch.yml",
+    "docs/*.md",
+    "harness/default/*.md",
+    "index.js",
+    "locale/*.json",
+    "src/*.js",
+    "src/bridge.py",
+    "tests/qq-compat.test.mjs",
+    "tests/rc2.test.mjs"
+  ],
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "evolution"
+  ],
+  "peerDependencies": {
+    "@deepseek-ai/dsh-compaction-basic": ">=0.2.1-rc.2 <0.4.0-0"
+  },
+  "peerDependenciesMeta": {
+    "@deepseek-ai/dsh-compaction-basic": {
+      "optional": true
+    }
+  },
+  "scripts": {
+    "test": "node --test tests/*.mjs",
+    "test:qq-compat": "node --test tests/qq-compat.test.mjs"
+  }
+}

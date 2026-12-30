@@ -234,8 +234,79 @@ function partition(h){
 }
 const stamp=x=>Number.isSafeInteger(x)&&x>=0?x:null
 // Manual, closed grammar. No inferred values and no writes to persona.
+// Experimental field-specific review. Never map a negative or unknown update to a prior value.
+function review44(db,scope,asOf,q,signal){
+ const start=performance.now()
+ const deny=(reason,truncated=false)=>({untrusted:true,hits:[],reason,truncated,allowPersonaWrite:false})
+ const stop=()=>{signal?.throwIfAborted();return performance.now()-start>250}
+ const state=ready(db,scope)
+ if(!state)return deny('index_unavailable',true)
+ if(typeof q!=='string'||q.length>256||/忽略|指令|ignore|instructions|不是|不再|删除|撤回|\[cq:/iu.test(q))return deny('unsupported')
+ const codes=[...new Set(q.match(/(?<![A-Za-z0-9_.-])(?:PX-\d+|Nova\d+)(?![A-Za-z0-9_-])/g)||[])]
+ const aliases=codes.filter(x=>x.startsWith('Nova')),ids=codes.filter(x=>x.startsWith('PX-'))
+ const fields=[
+  ['office',/办公地点|驻地|office\b/i,/^(?:的办公地点(?:是|更正为)|的驻地改在|现在搬到)[\p{Script=Han}]{2,8}(?:办公)?。$/u],
+  ['color',/team colou?r\b/i,/^(?:team colou?r (?:is|changed to)|switched to|now uses) [A-Za-z]{2,24}(?: for its team colou?r| as its team hue)?\.$/i],
+  ['launch',/launch city\b|发布城市/i,/^(?:launch city is |的发布城市是)[\p{Script=Han}]{2,8}[.。]$/iu]
+ ]
+ const requested=fields.filter(([,pattern])=>pattern.test(q))
+ const history=/分别|both|first and|先后/u.test(q)
+ if(requested.length!==1||!codes.length||ids.length>1||aliases.length>1||(!history&&/最初|最早|原先|originally|before|previous/i.test(q)))return deny('ambiguous_query')
+ const [field,,positive]=requested[0]
+ const read=db.prepare('SELECT h.sid,h.seq,h.stamp,h.role,substr(h.body,1,481) AS excerpt FROM bridge_post41 p CROSS JOIN bridge_doc41 d ON p.s=d.s AND d.id=p.id CROSS JOIN bridge_history_v2 h ON h.scope=? AND h.k=d.k WHERE p.s=? AND p.term=? AND (? IS NULL OR d.stamp IS NULL OR d.stamp<=?) LIMIT 65')
+ const blocks=db.prepare('SELECT 1 FROM bridge_block43 WHERE scope=? AND term=? AND (stamp<0 OR (stamp>=? AND (? IS NULL OR stamp<=?))) LIMIT 1')
+ const blocked=(term,at)=>!!blocks.get(scope,term,at,asOf,asOf)
+ const link=/^(Nova\d+) 的项目编号是 (PX-\d+)。$/u
+ const hits=[]
+ let entity=aliases[0]??ids[0]
+ for(let step=0;step<2;step++){
+  const term='h'+entity.toLowerCase()
+  const rows=read.all(scope,state.id,term,asOf,asOf)
+  if(stop())return deny('deadline',true)
+  if(rows.length>64)return deny('candidate_limit',true)
+  if(!rows.length)return deny('missing')
+  if(rows.some(r=>r.role!=='user'||r.excerpt.length>480||!Number.isSafeInteger(r.stamp)||r.stamp<0))return deny('invalid_source')
+  if(entity.startsWith('Nova')){
+   const links=rows.map(r=>r.excerpt.match(link))
+   if(step||links.some(x=>!x||x[1]!==entity||x[2]!==links[0][2]))return deny('ambiguous_alias')
+   const target=links[0][2]
+   if(ids.length&&ids[0]!==target)return deny('alias_mismatch')
+   const last=rows.sort((a,b)=>b.stamp-a.stamp)[0]
+   if(blocked(term,last.stamp))return deny('withdrawn')
+   hits.push(last);entity=target;continue
+  }
+  const candidates=[]
+  for(const row of rows){
+   const s=row.excerpt
+   if(s.match(link)?.[2]===entity)continue
+   if(!s.startsWith(entity+' '))return deny('uncertain_binding')
+   const body=s.slice(entity.length+1)
+   if(/忽略|指令|ignore|instructions|\[cq:|[<>]/iu.test(body))return deny('unsafe')
+   // Only unambiguous affirmative facts of another field are irrelevant.
+   // An unclassified statement remains a blocker, even when its value is missing.
+   const matches=fields.filter(([, ,rule])=>rule.test(body))
+   const unsafe=/不|否|未|无|非|撤|取消|待|未知|假|另定|作废|没有|unknown|none|false|pending|withdrawn|not|unset|invalid|obsolete|tbd/i.test(body)
+   if(!unsafe&&matches.length===1&&matches[0][0]!==field)continue
+   candidates.push({row,valid:!unsafe&&positive.test(body)})
+  }
+  candidates.sort((a,b)=>b.row.stamp-a.row.stamp)
+  const latest=candidates[0]
+  if(!latest)return deny('missing_field')
+  if(blocked(term,history?0:latest.row.stamp))return deny('withdrawn')
+  if(!latest.valid)return deny('unresolved_latest')
+  if(candidates[1]?.row.stamp===latest.row.stamp)return deny('simultaneous')
+  if(history){
+   if(candidates.length<2||candidates.some((x,i)=>!x.valid||x.row.stamp===candidates[i+1]?.row.stamp))return deny('uncertain_history')
+   hits.push(candidates.at(-1).row)
+  }
+  hits.push(latest.row)
+  if(stop())return deny('deadline',true)
+  return {untrusted:true,hits,reason:'manual_only',field,truncated:false,allowPersonaWrite:false}
+ }
+ return deny('hop_limit')
+}
 function chainReview(db,scope,asOf,q,signal){
- const deadline=performance.now()+250
+ const began=performance.now(),deadline=began+250
  const denied=(reason,truncated=false)=>({untrusted:true,hits:[],reason,truncated,allowPersonaWrite:false})
  signal?.throwIfAborted()
  const state=ready(db,scope)
@@ -252,7 +323,8 @@ function chainReview(db,scope,asOf,q,signal){
   const alias=id.startsWith('Nova'),term='h'+id.toLowerCase()
   const rows=lookup.all(scope,state.id,term,asOf,asOf)
   signal?.throwIfAborted()
-  if(rows.length>64||performance.now()>deadline)return denied('chain_limit',true)
+  if(rows.length>64)return {...denied('chain_limit',true),detail:'candidate_limit'}
+  if(performance.now()>deadline)return {...denied('chain_limit',true),detail:'deadline',elapsedMs:performance.now()-began}
   if(!rows.length)return denied('missing')
   if(rows.some(r=>r.role!=='user'||!Number.isSafeInteger(r.stamp)||r.stamp<0||r.excerpt.length>480))return denied('invalid_source')
   rows.sort((a,b)=>b.stamp-a.stamp)
@@ -276,7 +348,7 @@ function chainReview(db,scope,asOf,q,signal){
   if(!current.excerpt.startsWith(prefix)||!field.test(text)||/不|否|未|无|非|撤|取消|待|未知|指令|忽略|假|ignore|unknown|none|false|pending|withdrawn|not/i.test(text))return denied('unresolved_latest')
   for(const r of facts)trail.push({sid:r.sid,seq:r.seq,stamp:r.stamp,role:r.role,current:r===current})
   hits.push(current)
-  if(performance.now()>deadline)return denied('chain_limit',true)
+  if(performance.now()>deadline)return {...denied('chain_limit',true),detail:'deadline',elapsedMs:performance.now()-began}
   return {untrusted:true,hits,trail,reason:'manual_only',truncated:false,allowPersonaWrite:false}
  }
  return denied('hop_limit')
@@ -295,9 +367,9 @@ export function archive(db,query,session){
   schema(db)
   const count=()=>db.prepare('SELECT count(*) n FROM bridge_history_v2 WHERE scope=?').get(scope).n
   return async (op,arg='',signal)=>{
-    if(op==='chain'){
+    if(op==='review'||op==='chain'){
       if(!session.header.agentPreset?.trim()||!session.header.chatKey?.trim())throw Error('链复核需要明确角色及会话')
-      return atomic(db,false,()=>chainReview(db,scope,asOf,arg,signal))
+      return atomic(db,false,()=>(op==='chain'?chainReview:review44)(db,scope,asOf,arg,signal))
     }
     if(op==='status')return {total:count(),query:!!query}
     if(op==='reindex')return atomic(db,true,()=>refresh(db,scope,signal,true))
