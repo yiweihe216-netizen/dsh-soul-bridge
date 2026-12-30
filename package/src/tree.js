@@ -508,8 +508,17 @@ export function diffTrees(base, next, { maxLines = 400, maxBytes = 12000 } = {})
     while (pre < a.length && pre < b.length && a[pre] === b[pre]) pre++
     let suf = 0
     while (suf < a.length - pre && suf < b.length - pre && a[a.length - 1 - suf] === b[b.length - 1 - suf]) suf++
-    for (let i = pre; i < a.length - suf && lines.length < maxLines; i++) lines.push(`-${a[i]}`)
-    for (let i = pre; i < b.length - suf && lines.length < maxLines; i++) lines.push(`+${b[i]}`)
+    const removed=a.length-pre-suf, added=b.length-pre-suf
+    const cap=Math.max(0,Math.floor(maxLines))
+    const clipped=removed+added>cap
+    const slots=clipped&&cap?cap-1:cap
+    const left=Math.min(removed,Math.max(Math.floor(slots/2),slots-added))
+    const right=Math.min(added,slots-left)
+    const label='[partial] removed='+removed+' added='+added+' omittedOld='+(removed-left)+' omittedNew='+(added-right)
+    if(clipped&&cap)lines.push(label)
+    for(let i=0;i<left;i++)lines.push('-'+a[pre+i])
+    for(let i=0;i<right;i++)lines.push('+'+b[pre+i])
+    
     hunks.push({ path, at: Math.min(pre + 1, a.length + 1), lines })
   }
   return { added, removed, changed, hunks, text: bounded(JSON.stringify({ added, removed, changed, hunks }), maxBytes) }

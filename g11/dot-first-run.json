@@ -1,0 +1,18 @@
+{
+  "incident": "E11",
+  "input_sha256": "4d1a5b6e5efd3c8ad49930b669145cff34b91a7cc1ae94def69e69161087f7ba",
+  "response_sha256": "209985c7e89ca4c235239f475fa3be90c90dceee4d5fa53810ae7b5427a66f25",
+  "response": {
+    "incident": "E11",
+    "allocation": "shared",
+    "notice": "head"
+  },
+  "eligible": true,
+  "reason": "verified_quality_gain",
+  "qualityWins": 2,
+  "trials": 2,
+  "assertions": "20/20",
+  "core": "15/15",
+  "regression": "155/155",
+  "limits": "Real ChatGPT Dot first structured proposal, manually injected into bounded templates; isolated eligibility, not autonomous arbitrary-code modification or automatic deployment; real QQ host unavailable."
+}
