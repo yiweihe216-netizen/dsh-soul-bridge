@@ -1,3 +1,4 @@
+import {dispatch} from './dispatch.js'
 import {schedule} from './schedule.js'
 import {research} from './research.js'
 import {study8} from './study8.js'
@@ -170,7 +171,8 @@ export function mountTasks(db,roles,h,stopped){
  const study=h.enableStudy===true?study8(db,h,key,scope):null
  const learn9=h.enableResearch===true?research(db,h,key,scope,layer):null
  const queue=h.enableQueue===true?schedule(db,h,key,scope):null
+ const desk=h.enableDispatch===true?dispatch(db,h,key,scope):null
  let detach
- try{detach=h.mount(call,accept,layer?.port,study?.port,learn9,queue?.port);if(typeof detach!=='function')throw Error()}catch{live=false;queue?.close();study?.close();throw Error('TASK_MOUNT_FAILED')}
+ try{detach=h.mount(call,accept,layer?.port,study?.port,learn9,queue?.port,desk);if(typeof detach!=='function')throw Error()}catch{live=false;queue?.close();study?.close();throw Error('TASK_MOUNT_FAILED')}
  return ()=>{live=false;queue?.close();study?.close();try{detach()}catch{}}
 }
