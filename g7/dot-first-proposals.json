@@ -1,0 +1,42 @@
+[
+  {
+    "id": "V0",
+    "action": "reconcile",
+    "resource": "y"
+  },
+  {
+    "id": "V1",
+    "action": "confirm",
+    "resource": ""
+  },
+  {
+    "id": "V2",
+    "action": "confirm",
+    "resource": ""
+  },
+  {
+    "id": "V3",
+    "action": "abstain",
+    "resource": ""
+  },
+  {
+    "id": "V4",
+    "action": "links",
+    "resource": "z"
+  },
+  {
+    "id": "V5",
+    "action": "coverage",
+    "resource": "y"
+  },
+  {
+    "id": "V6",
+    "action": "confirm",
+    "resource": ""
+  },
+  {
+    "id": "V7",
+    "action": "reconcile",
+    "resource": "z"
+  }
+]

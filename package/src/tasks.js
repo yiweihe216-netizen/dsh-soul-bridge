@@ -1,3 +1,4 @@
+import {adaptation} from './adaptation.js'
 import {parsePlans,calculate,price} from './plans.js'
 // Only mounted by the trusted bootstrap. No service, tool or prompt access.
 import {createHash,verify,KeyObject} from 'node:crypto'
@@ -133,6 +134,7 @@ export function mountTasks(db,roles,h,stopped){
   }catch{if(db.isTransaction)db.exec('ROLLBACK');return null}
  }
  // Trusted host supplies immutable current goal, allowed action/resource and deadline.
+ const layer=h.adaptive===true?adaptation(db,h,key,scope):null
  function accept(raw){
   if(!live||stopped()||arguments.length!==1||typeof h.approved!=='function'||db.isTransaction)return null
   try{
@@ -143,6 +145,10 @@ export function mountTasks(db,roles,h,stopped){
    db.exec('BEGIN IMMEDIATE')
    const s=scope(),now=Date.now(),day=Math.floor(now/86400000)
    const a=h.approved(p.id)
+   if(layer){
+    const expected=layer.choose(s,p.id)
+    if(expected.action!==p.action||expected.resource!==p.resource)throw Error()
+   }
    const c=price(p.action)
    if(!a||a.id!==p.id||a.action!==p.action||a.resource!==p.resource||a.confirmed!==true||
     !Number.isSafeInteger(a.until)||a.until<=now||!Number.isSafeInteger(a.budget)||a.budget<c||
@@ -159,6 +165,6 @@ export function mountTasks(db,roles,h,stopped){
   }catch{if(db.isTransaction)db.exec('ROLLBACK');return null}
  }
  let detach
- try{detach=h.mount(call,accept);if(typeof detach!=='function')throw Error()}catch{live=false;throw Error('TASK_MOUNT_FAILED')}
+ try{detach=h.mount(call,accept,layer?.port);if(typeof detach!=='function')throw Error()}catch{live=false;throw Error('TASK_MOUNT_FAILED')}
  return ()=>{live=false;try{detach()}catch{}}
 }
