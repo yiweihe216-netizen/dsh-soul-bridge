@@ -1,0 +1,20 @@
+alias abstain 34
+alias correct 14
+alias stale 0
+alias total 48
+alias wrong attempts 0
+latest absent abstain 3
+latest absent correct 0
+latest absent stale 0
+latest absent total 3
+latest absent wrong attempts 0
+latest present abstain 52
+latest present correct 0
+latest present stale 0
+latest present total 52
+latest present wrong attempts 0
+remaining abstain 371
+remaining correct 294
+remaining stale 0
+remaining total 473
+remaining wrong attempts 0

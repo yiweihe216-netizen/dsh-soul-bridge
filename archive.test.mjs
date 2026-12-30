@@ -61,6 +61,7 @@ test('registered /past and past_search use the same partition after stop and res
    if(!i)batch=(await call('apply '+(await call('preview')).token)).batch
    assert.equal((await call('audit')).ready,true)
    if(i)assert.equal((await call('reindex')).indexed,3)
+   assert.deepEqual((await call('chain PX-123 的办公地点在哪里？')).hits,[])
    const keyword='Where is my synthetic blue journal?'
    const found=await call('find '+keyword)
    assert.equal(found.hits[0].sid,'A')

@@ -3,7 +3,7 @@ sha256sum --quiet -c answers/{LOCK,GRADING} kernel/FINAL
 out=$(mktemp -d)
 python3 answers/generate.py >"$out/questions"
 cmp "$out/questions" answers/frozen.jsonl
-tar -xzf dsh-soul-bridge-5.0.0-qq.42.tgz -C "$out"
+tar -xzf dsh-soul-bridge-5.0.0-qq.43.tgz -C "$out"
 for arm in dev holdout replay; do
  base=answers/qq41
  split=holdout

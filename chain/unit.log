@@ -1,0 +1,19 @@
+✔ v1 mixed archive is quarantined; no retroactive attribution, temporal cutoff applies to literal and ranked queries (36.795943ms)
+✔ missing chat, date mutation, preset mutation and wrong owner do not authorize import (5.214202ms)
+✔ registered /past and past_search use the same partition after stop and restart (61.196626ms)
+✔ Han and mixed review respects identity, time and chat; evidence never authorizes persona (30.504281ms)
+✔ timeout, cancellation, truncated scan and multiline injection never release evidence (106.581992ms)
+✔ replacement, stale preview, corrupt posting, recovery, filtered text (19.101352ms)
+✔ QQ40 migration failure stays invisible, cold rollback, strict scopes (15.948427ms)
+✔ long requests and dense postings return explicit incomplete status (628.542633ms)
+✔ migration, rollback, two-hop snapshot, dated withdrawal survives restart and reindex (46.735463ms)
+✔ one snapshot both hops, missing, ambiguous and impersonation deny (22.701016ms)
+✔ unknown, negative, long, missing date, injection, conflicting statements never fall back (18.947364ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1291.369016

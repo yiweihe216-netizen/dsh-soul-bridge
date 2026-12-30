@@ -1,11 +1,12 @@
-# DSH Soul Bridge 5.0.0-qq.42 · 离线研究预览
+# DSH Soul Bridge 5.0.0-qq.43 · 离线研究预览
 
-先读 [答案质量对照与失败分析](answers/复验报告.md)、[安装说明](先读我.md) 与 [索引迁移](kernel/复验报告.md)。合成数据上的确定性抽取代理，不代表真实模型回答能力。工具自动原文放行和人格写入保持关闭。
+先读 [更正链复验与旧题退步](chain/复验报告.md)、[安装说明](先读我.md) 和 [索引迁移](kernel/复验报告.md)。/past chain 仅用于限定字段的人工复核，不能代替通用检索。合成抽取程序不是生成模型。工具自动原文放行、人格写入继续关闭。
 
-请使用 Linux、Node 24、Python 3、tar 和 sha256sum，在隔离副本复验。无需联网安装。
+使用 Linux、Node 24、Python 3、tar 和 sha256sum，在全新隔离副本运行，无需联网安装。
 
     sha256sum --quiet -c SHA256SUMS
+    bash chain/run.sh
     bash answers/run.sh
     bash kernel/run.sh
 
-前一脚本重放三条件对照及高频词缺陷，后一脚本覆盖完整回归、核心源码比对、冷启动、多进程、容量测试。运行时会生成临时文件。answers/qq41 为原检索基线，kernel/baseline 为旧扫描基线，package 是本版完整模块源代码，根目录 tgz 与其逐文件比对。MIT 许可见 package/LICENSE。历史评测材料只对应原版本，外部基准原文均未打包。公开版省略旧日志、外部逐题记录及内部交接信息。仅供隔离预览。
+依次重放本轮对照、旧回答器回归、全量测试与容量测试。package 为安装模块源码，tgz 逐文件复验。许可见 package/LICENSE。chain/qq42 仅含离线对照所需旧模块与许可。旧报告仅适用各自版本。公开版省略内部交接和历史外部逐题数据，保留本轮合成证据和脚本。不含原始 QQ 桥或第三方评测原文。

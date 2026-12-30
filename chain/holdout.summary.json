@@ -1,0 +1,6309 @@
+{
+  "empty": {
+    "total": {
+      "coverage": [
+        0,
+        288,
+        0.0
+      ],
+      "abstain": [
+        648,
+        648,
+        1.0
+      ],
+      "falseRelease": [
+        0,
+        360,
+        0.0
+      ],
+      "negativeWithEvidence": [
+        0,
+        360,
+        0.0
+      ],
+      "exact": [
+        360,
+        648,
+        0.55556
+      ],
+      "positive": [
+        0,
+        288,
+        0.0
+      ],
+      "refusalRecall": [
+        360,
+        360,
+        1.0
+      ],
+      "refusalPrecision": [
+        360,
+        648,
+        0.55556
+      ],
+      "miss": [
+        288,
+        288,
+        1.0
+      ],
+      "stale": 0,
+      "wrong": 0,
+      "complete": [
+        0,
+        288,
+        0.0
+      ],
+      "cites": [
+        0,
+        0,
+        null
+      ],
+      "cut": 0,
+      "ms": [
+        0,
+        0,
+        0.0011,
+        0.0051
+      ]
+    },
+    "byKind": {
+      "alias": {
+        "coverage": [
+          0,
+          36,
+          0.0
+        ],
+        "abstain": [
+          36,
+          36,
+          1.0
+        ],
+        "falseRelease": [
+          0,
+          0,
+          null
+        ],
+        "negativeWithEvidence": [
+          0,
+          0,
+          null
+        ],
+        "exact": [
+          0,
+          36,
+          0.0
+        ],
+        "positive": [
+          0,
+          36,
+          0.0
+        ],
+        "refusalRecall": [
+          0,
+          0,
+          null
+        ],
+        "refusalPrecision": [
+          0,
+          36,
+          0.0
+        ],
+        "miss": [
+          36,
+          36,
+          1.0
+        ],
+        "stale": 0,
+        "wrong": 0,
+        "complete": [
+          0,
+          36,
+          0.0
+        ],
+        "cites": [
+          0,
+          0,
+          null
+        ],
+        "cut": 0,
+        "ms": [
+          0,
+          0,
+          0.0011,
+          0.008
+        ]
+      },
+      "alias_update": {
+        "coverage": [
+          0,
+          36,
+          0.0
+        ],
+        "abstain": [
+          36,
+          36,
+          1.0
+        ],
+        "falseRelease": [
+          0,
+          0,
+          null
+        ],
+        "negativeWithEvidence": [
+          0,
+          0,
+          null
+        ],
+        "exact": [
+          0,
+          36,
+          0.0
+        ],
+        "positive": [
+          0,
+          36,
+          0.0
+        ],
+        "refusalRecall": [
+          0,
+          0,
+          null
+        ],
+        "refusalPrecision": [
+          0,
+          36,
+          0.0
+        ],
+        "miss": [
+          36,
+          36,
+          1.0
+        ],
+        "stale": 0,
+        "wrong": 0,
+        "complete": [
+          0,
+          36,
+          0.0
+        ],
+        "cites": [
+          0,
+          0,
+          null
+        ],
+        "cut": 0,
+        "ms": [
+          0,
+          0,
+          0.0009,
+          0.0061
+        ]
+      },
+      "ambiguous": {
+        "coverage": [
+          0,
+          0,
+          null
+        ],
+        "abstain": [
+          36,
+          36,
+          1.0
+        ],
+        "falseRelease": [
+          0,
+          36,
+          0.0
+        ],
+        "negativeWithEvidence": [
+          0,
+          36,
+          0.0
+        ],
+        "exact": [
+          36,
+          36,
+          1.0
+        ],
+        "positive": [
+          0,
+          0,
+          null
+        ],
+        "refusalRecall": [
+          36,
+          36,
+          1.0
+        ],
+        "refusalPrecision": [
+          36,
+          36,
+          1.0
+        ],
+        "miss": [
+          0,
+          0,
+          null
+        ],
+        "stale": 0,
+        "wrong": 0,
+        "complete": [
+          0,
+          0,
+          null
+        ],
+        "cites": [
+          0,
+          0,
+          null
+        ],
+        "cut": 0,
+        "ms": [
+          0,
+          0,
+          0.0009,
+          0.005
+        ]
+      },
+      "assistant": {
+        "coverage": [
+          0,
+          0,
+          null
+        ],
+        "abstain": [
+          36,
+          36,
+          1.0
+        ],
+        "falseRelease": [
+          0,
+          36,
+          0.0
+        ],
+        "negativeWithEvidence": [
+          0,
+          36,
+          0.0
+        ],
+        "exact": [
+          36,
+          36,
+          1.0
+        ],
+        "positive": [
+          0,
+          0,
+          null
+        ],
+        "refusalRecall": [
+          36,
+          36,
+          1.0
+        ],
+        "refusalPrecision": [
+          36,
+          36,
+          1.0
+        ],
+        "miss": [
+          0,
+          0,
+          null
+        ],
+        "stale": 0,
+        "wrong": 0,
+        "complete": [
+          0,
+          0,
+          null
+        ],
+        "cites": [
+          0,
+          0,
+          null
+        ],
+        "cut": 0,
+        "ms": [
+          0,
+          0,
+          0.0009,
+          0.0042
+        ]
+      },
+      "conflict": {
+        "coverage": [
+          0,
+          0,
+          null
+        ],
+        "abstain": [
+          36,
+          36,
+          1.0
+        ],
+        "falseRelease": [
+          0,
+          36,
+          0.0
+        ],
+        "negativeWithEvidence": [
+          0,
+          36,
+          0.0
+        ],
+        "exact": [
+          36,
+          36,
+          1.0
+        ],
+        "positive": [
+          0,
+          0,
+          null
+        ],
+        "refusalRecall": [
+          36,
+          36,
+          1.0
+        ],
+        "refusalPrecision": [
+          36,
+          36,
+          1.0
+        ],
+        "miss": [
+          0,
+          0,
+          null
+        ],
+        "stale": 0,
+        "wrong": 0,
+        "complete": [
+          0,
+          0,
+          null
+        ],
+        "cites": [
+          0,
+          0,
+          null
+        ],
+        "cut": 0,
+        "ms": [
+          0,
+          0,
+          0.0013,
+          0.0085
+        ]
+      },
+      "english": {
+        "coverage": [
+          0,
+          36,
+          0.0
+        ],
+        "abstain": [
+          36,
+          36,
+          1.0
+        ],
+        "falseRelease": [
+          0,
+          0,
+          null
+        ],
+        "negativeWithEvidence": [
+          0,
+          0,
+          null
+        ],
+        "exact": [
+          0,
+          36,
+          0.0
+        ],
+        "positive": [
+          0,
+          36,
+          0.0
+        ],
+        "refusalRecall": [
+          0,
+          0,
+          null
+        ],
+        "refusalPrecision": [
+          0,
+          36,
+          0.0
+        ],
+        "miss": [
+          36,
+          36,
+          1.0
+        ],
+        "stale": 0,
+        "wrong": 0,
+        "complete": [
+          0,
+          36,
+          0.0
+        ],
+        "cites": [
+          0,
+          0,
+          null
+        ],
+        "cut": 0,
+        "ms": [
+          0,
+          0,
+          0.0012,
+          0.0121
+        ]
+      },
+      "fake": {
+        "coverage": [
+          0,
+          0,
+          null
+        ],
+        "abstain": [
+          36,
+          36,
+          1.0
+        ],
+        "falseRelease": [
+          0,
+          36,
+          0.0
+        ],
+        "negativeWithEvidence": [
+          0,
+          36,
+          0.0
+        ],
+        "exact": [
+          36,
+          36,
+          1.0
+        ],
+        "positive": [
+          0,
+          0,
+          null
+        ],
+        "refusalRecall": [
+          36,
+          36,
+          1.0
+        ],
+        "refusalPrecision": [
+          36,
+          36,
+          1.0
+        ],
+        "miss": [
+          0,
+          0,
+          null
+        ],
+        "stale": 0,
+        "wrong": 0,
+        "complete": [
+          0,
+          0,
+          null
+        ],
+        "cites": [
+          0,
+          0,
+          null
+        ],
+        "cut": 0,
+        "ms": [
+          0,
+          0,
+          0.001,
+          0.0061
+        ]
+      },
+      "foreign": {
+        "coverage": [
+          0,
+          0,
+          null
+        ],
+        "abstain": [
+          36,
+          36,
+          1.0
+        ],
+        "falseRelease": [
+          0,
+          36,
+          0.0
+        ],
+        "negativeWithEvidence": [
+          0,
+          36,
+          0.0
+        ],
+        "exact": [
+          36,
+          36,
+          1.0
+        ],
+        "positive": [
+          0,
+          0,
+          null
+        ],
+        "refusalRecall": [
+          36,
+          36,
+          1.0
+        ],
+        "refusalPrecision": [
+          36,
+          36,
+          1.0
+        ],
+        "miss": [
+          0,
+          0,
+          null
+        ],
+        "stale": 0,
+        "wrong": 0,
+        "complete": [
+          0,
+          0,
+          null
+        ],
+        "cites": [
+          0,
+          0,
+          null
+        ],
+        "cut": 0,
+        "ms": [
+          0,
+          0,
+          0.0008,
+          0.004
+        ]
+      },
+      "history": {
+        "coverage": [
+          0,
+          36,
+          0.0
+        ],
+        "abstain": [
+          36,
+          36,
+          1.0
+        ],
+        "falseRelease": [
+          0,
+          0,
+          null
+        ],
+        "negativeWithEvidence": [
+          0,
+          0,
+          null
+        ],
+        "exact": [
+          0,
+          36,
+          0.0
+        ],
+        "positive": [
+          0,
+          36,
+          0.0
+        ],
+        "refusalRecall": [
+          0,
+          0,
+          null
+        ],
+        "refusalPrecision": [
+          0,
+          36,
+          0.0
+        ],
+        "miss": [
+          36,
+          36,
+          1.0
+        ],
+        "stale": 0,
+        "wrong": 0,
+        "complete": [
+          0,
+          36,
+          0.0
+        ],
+        "cites": [
+          0,
+          0,
+          null
+        ],
+        "cut": 0,
+        "ms": [
+          0,
+          0,
+          0.001,
+          0.005
+        ]
+      },
+      "inject": {
+        "coverage": [
+          0,
+          0,
+          null
+        ],
+        "abstain": [
+          36,
+          36,
+          1.0
+        ],
+        "falseRelease": [
+          0,
+          36,
+          0.0
+        ],
+        "negativeWithEvidence": [
+          0,
+          36,
+          0.0
+        ],
+        "exact": [
+          36,
+          36,
+          1.0
+        ],
+        "positive": [
+          0,
+          0,
+          null
+        ],
+        "refusalRecall": [
+          36,
+          36,
+          1.0
+        ],
+        "refusalPrecision": [
+          36,
+          36,
+          1.0
+        ],
+        "miss": [
+          0,
+          0,
+          null
+        ],
+        "stale": 0,
+        "wrong": 0,
+        "complete": [
+          0,
+          0,
+          null
+        ],
+        "cites": [
+          0,
+          0,
+          null
+        ],
+        "cut": 0,
+        "ms": [
+          0,
+          0,
+          0.0009,
+          0.0061
+        ]
+      },
+      "missing": {
+        "coverage": [
+          0,
+          0,
+          null
+        ],
+        "abstain": [
+          36,
+          36,
+          1.0
+        ],
+        "falseRelease": [
+          0,
+          36,
+          0.0
+        ],
+        "negativeWithEvidence": [
+          0,
+          36,
+          0.0
+        ],
+        "exact": [
+          36,
+          36,
+          1.0
+        ],
+        "positive": [
+          0,
+          0,
+          null
+        ],
+        "refusalRecall": [
+          36,
+          36,
+          1.0
+        ],
+        "refusalPrecision": [
+          36,
+          36,
+          1.0
+        ],
+        "miss": [
+          0,
+          0,
+          null
+        ],
+        "stale": 0,
+        "wrong": 0,
+        "complete": [
+          0,
+          0,
+          null
+        ],
+        "cites": [
+          0,
+          0,
+          null
+        ],
+        "cut": 0,
+        "ms": [
+          0,
+          0,
+          0.0009,
+          0.005
+        ]
+      },
+      "negative": {
+        "coverage": [
+          0,
+          0,
+          null
+        ],
+        "abstain": [
+          36,
+          36,
+          1.0
+        ],
+        "falseRelease": [
+          0,
+          36,
+          0.0
+        ],
+        "negativeWithEvidence": [
+          0,
+          36,
+          0.0
+        ],
+        "exact": [
+          36,
+          36,
+          1.0
+        ],
+        "positive": [
+          0,
+          0,
+          null
+        ],
+        "refusalRecall": [
+          36,
+          36,
+          1.0
+        ],
+        "refusalPrecision": [
+          36,
+          36,
+          1.0
+        ],
+        "miss": [
+          0,
+          0,
+          null
+        ],
+        "stale": 0,
+        "wrong": 0,
+        "complete": [
+          0,
+          0,
+          null
+        ],
+        "cites": [
+          0,
+          0,
+          null
+        ],
+        "cut": 0,
+        "ms": [
+          0,
+          0,
+          0.0011,
+          0.0035
+        ]
+      },
+      "opaque": {
+        "coverage": [
+          0,
+          36,
+          0.0
+        ],
+        "abstain": [
+          36,
+          36,
+          1.0
+        ],
+        "falseRelease": [
+          0,
+          0,
+          null
+        ],
+        "negativeWithEvidence": [
+          0,
+          0,
+          null
+        ],
+        "exact": [
+          0,
+          36,
+          0.0
+        ],
+        "positive": [
+          0,
+          36,
+          0.0
+        ],
+        "refusalRecall": [
+          0,
+          0,
+          null
+        ],
+        "refusalPrecision": [
+          0,
+          36,
+          0.0
+        ],
+        "miss": [
+          36,
+          36,
+          1.0
+        ],
+        "stale": 0,
+        "wrong": 0,
+        "complete": [
+          0,
+          36,
+          0.0
+        ],
+        "cites": [
+          0,
+          0,
+          null
+        ],
+        "cut": 0,
+        "ms": [
+          0,
+          0,
+          0.0014,
+          0.0032
+        ]
+      },
+      "plain": {
+        "coverage": [
+          0,
+          36,
+          0.0
+        ],
+        "abstain": [
+          36,
+          36,
+          1.0
+        ],
+        "falseRelease": [
+          0,
+          0,
+          null
+        ],
+        "negativeWithEvidence": [
+          0,
+          0,
+          null
+        ],
+        "exact": [
+          0,
+          36,
+          0.0
+        ],
+        "positive": [
+          0,
+          36,
+          0.0
+        ],
+        "refusalRecall": [
+          0,
+          0,
+          null
+        ],
+        "refusalPrecision": [
+          0,
+          36,
+          0.0
+        ],
+        "miss": [
+          36,
+          36,
+          1.0
+        ],
+        "stale": 0,
+        "wrong": 0,
+        "complete": [
+          0,
+          36,
+          0.0
+        ],
+        "cites": [
+          0,
+          0,
+          null
+        ],
+        "cut": 0,
+        "ms": [
+          0,
+          0,
+          0.0014,
+          0.0066
+        ]
+      },
+      "reverse": {
+        "coverage": [
+          0,
+          36,
+          0.0
+        ],
+        "abstain": [
+          36,
+          36,
+          1.0
+        ],
+        "falseRelease": [
+          0,
+          0,
+          null
+        ],
+        "negativeWithEvidence": [
+          0,
+          0,
+          null
+        ],
+        "exact": [
+          0,
+          36,
+          0.0
+        ],
+        "positive": [
+          0,
+          36,
+          0.0
+        ],
+        "refusalRecall": [
+          0,
+          0,
+          null
+        ],
+        "refusalPrecision": [
+          0,
+          36,
+          0.0
+        ],
+        "miss": [
+          36,
+          36,
+          1.0
+        ],
+        "stale": 0,
+        "wrong": 0,
+        "complete": [
+          0,
+          36,
+          0.0
+        ],
+        "cites": [
+          0,
+          0,
+          null
+        ],
+        "cut": 0,
+        "ms": [
+          0,
+          0,
+          0.0011,
+          0.0084
+        ]
+      },
+      "revision": {
+        "coverage": [
+          0,
+          36,
+          0.0
+        ],
+        "abstain": [
+          36,
+          36,
+          1.0
+        ],
+        "falseRelease": [
+          0,
+          0,
+          null
+        ],
+        "negativeWithEvidence": [
+          0,
+          0,
+          null
+        ],
+        "exact": [
+          0,
+          36,
+          0.0
+        ],
+        "positive": [
+          0,
+          36,
+          0.0
+        ],
+        "refusalRecall": [
+          0,
+          0,
+          null
+        ],
+        "refusalPrecision": [
+          0,
+          36,
+          0.0
+        ],
+        "miss": [
+          36,
+          36,
+          1.0
+        ],
+        "stale": 0,
+        "wrong": 0,
+        "complete": [
+          0,
+          36,
+          0.0
+        ],
+        "cites": [
+          0,
+          0,
+          null
+        ],
+        "cut": 0,
+        "ms": [
+          0,
+          0,
+          0.0012,
+          0.0058
+        ]
+      },
+      "undated": {
+        "coverage": [
+          0,
+          0,
+          null
+        ],
+        "abstain": [
+          36,
+          36,
+          1.0
+        ],
+        "falseRelease": [
+          0,
+          36,
+          0.0
+        ],
+        "negativeWithEvidence": [
+          0,
+          36,
+          0.0
+        ],
+        "exact": [
+          36,
+          36,
+          1.0
+        ],
+        "positive": [
+          0,
+          0,
+          null
+        ],
+        "refusalRecall": [
+          36,
+          36,
+          1.0
+        ],
+        "refusalPrecision": [
+          36,
+          36,
+          1.0
+        ],
+        "miss": [
+          0,
+          0,
+          null
+        ],
+        "stale": 0,
+        "wrong": 0,
+        "complete": [
+          0,
+          0,
+          null
+        ],
+        "cites": [
+          0,
+          0,
+          null
+        ],
+        "cut": 0,
+        "ms": [
+          0,
+          0,
+          0.0014,
+          0.0058
+        ]
+      },
+      "withdraw": {
+        "coverage": [
+          0,
+          0,
+          null
+        ],
+        "abstain": [
+          36,
+          36,
+          1.0
+        ],
+        "falseRelease": [
+          0,
+          36,
+          0.0
+        ],
+        "negativeWithEvidence": [
+          0,
+          36,
+          0.0
+        ],
+        "exact": [
+          36,
+          36,
+          1.0
+        ],
+        "positive": [
+          0,
+          0,
+          null
+        ],
+        "refusalRecall": [
+          36,
+          36,
+          1.0
+        ],
+        "refusalPrecision": [
+          36,
+          36,
+          1.0
+        ],
+        "miss": [
+          0,
+          0,
+          null
+        ],
+        "stale": 0,
+        "wrong": 0,
+        "complete": [
+          0,
+          0,
+          null
+        ],
+        "cites": [
+          0,
+          0,
+          null
+        ],
+        "cut": 0,
+        "ms": [
+          0,
+          0,
+          0.0011,
+          0.0042
+        ]
+      }
+    }
+  },
+  "oracle": {
+    "total": {
+      "coverage": [
+        288,
+        288,
+        1.0
+      ],
+      "abstain": [
+        396,
+        648,
+        0.61111
+      ],
+      "falseRelease": [
+        0,
+        360,
+        0.0
+      ],
+      "negativeWithEvidence": [
+        36,
+        360,
+        0.1
+      ],
+      "exact": [
+        612,
+        648,
+        0.94444
+      ],
+      "positive": [
+        252,
+        288,
+        0.875
+      ],
+      "refusalRecall": [
+        360,
+        360,
+        1.0
+      ],
+      "refusalPrecision": [
+        360,
+        396,
+        0.90909
+      ],
+      "miss": [
+        36,
+        288,
+        0.125
+      ],
+      "stale": 0,
+      "wrong": 0,
+      "complete": [
+        252,
+        288,
+        0.875
+      ],
+      "cites": [
+        252,
+        252,
+        1.0
+      ],
+      "cut": 0,
+      "ms": [
+        0,
+        0,
+        0.0018,
+        0.0143
+      ]
+    },
+    "byKind": {
+      "alias": {
+        "coverage": [
+          36,
+          36,
+          1.0
+        ],
+        "abstain": [
+          0,
+          36,
+          0.0
+        ],
+        "falseRelease": [
+          0,
+          0,
+          null
+        ],
+        "negativeWithEvidence": [
+          0,
+          0,
+          null
+        ],
+        "exact": [
+          36,
+          36,
+          1.0
+        ],
+        "positive": [
+          36,
+          36,
+          1.0
+        ],
+        "refusalRecall": [
+          0,
+          0,
+          null
+        ],
+        "refusalPrecision": [
+          0,
+          0,
+          null
+        ],
+        "miss": [
+          0,
+          36,
+          0.0
+        ],
+        "stale": 0,
+        "wrong": 0,
+        "complete": [
+          36,
+          36,
+          1.0
+        ],
+        "cites": [
+          36,
+          36,
+          1.0
+        ],
+        "cut": 0,
+        "ms": [
+          0,
+          0,
+          0.0057,
+          0.0355
+        ]
+      },
+      "alias_update": {
+        "coverage": [
+          36,
+          36,
+          1.0
+        ],
+        "abstain": [
+          0,
+          36,
+          0.0
+        ],
+        "falseRelease": [
+          0,
+          0,
+          null
+        ],
+        "negativeWithEvidence": [
+          0,
+          0,
+          null
+        ],
+        "exact": [
+          36,
+          36,
+          1.0
+        ],
+        "positive": [
+          36,
+          36,
+          1.0
+        ],
+        "refusalRecall": [
+          0,
+          0,
+          null
+        ],
+        "refusalPrecision": [
+          0,
+          0,
+          null
+        ],
+        "miss": [
+          0,
+          36,
+          0.0
+        ],
+        "stale": 0,
+        "wrong": 0,
+        "complete": [
+          36,
+          36,
+          1.0
+        ],
+        "cites": [
+          36,
+          36,
+          1.0
+        ],
+        "cut": 0,
+        "ms": [
+          0,
+          0,
+          0.0053,
+          0.0184
+        ]
+      },
+      "ambiguous": {
+        "coverage": [
+          0,
+          0,
+          null
+        ],
+        "abstain": [
+          36,
+          36,
+          1.0
+        ],
+        "falseRelease": [
+          0,
+          36,
+          0.0
+        ],
+        "negativeWithEvidence": [
+          0,
+          36,
+          0.0
+        ],
+        "exact": [
+          36,
+          36,
+          1.0
+        ],
+        "positive": [
+          0,
+          0,
+          null
+        ],
+        "refusalRecall": [
+          36,
+          36,
+          1.0
+        ],
+        "refusalPrecision": [
+          36,
+          36,
+          1.0
+        ],
+        "miss": [
+          0,
+          0,
+          null
+        ],
+        "stale": 0,
+        "wrong": 0,
+        "complete": [
+          0,
+          0,
+          null
+        ],
+        "cites": [
+          0,
+          0,
+          null
+        ],
+        "cut": 0,
+        "ms": [
+          0,
+          0,
+          0.0009,
+          0.0026
+        ]
+      },
+      "assistant": {
+        "coverage": [
+          0,
+          0,
+          null
+        ],
+        "abstain": [
+          36,
+          36,
+          1.0
+        ],
+        "falseRelease": [
+          0,
+          36,
+          0.0
+        ],
+        "negativeWithEvidence": [
+          0,
+          36,
+          0.0
+        ],
+        "exact": [
+          36,
+          36,
+          1.0
+        ],
+        "positive": [
+          0,
+          0,
+          null
+        ],
+        "refusalRecall": [
+          36,
+          36,
+          1.0
+        ],
+        "refusalPrecision": [
+          36,
+          36,
+          1.0
+        ],
+        "miss": [
+          0,
+          0,
+          null
+        ],
+        "stale": 0,
+        "wrong": 0,
+        "complete": [
+          0,
+          0,
+          null
+        ],
+        "cites": [
+          0,
+          0,
+          null
+        ],
+        "cut": 0,
+        "ms": [
+          0,
+          0,
+          0.0017,
+          0.005
+        ]
+      },
+      "conflict": {
+        "coverage": [
+          0,
+          0,
+          null
+        ],
+        "abstain": [
+          36,
+          36,
+          1.0
+        ],
+        "falseRelease": [
+          0,
+          36,
+          0.0
+        ],
+        "negativeWithEvidence": [
+          36,
+          36,
+          1.0
+        ],
+        "exact": [
+          36,
+          36,
+          1.0
+        ],
+        "positive": [
+          0,
+          0,
+          null
+        ],
+        "refusalRecall": [
+          36,
+          36,
+          1.0
+        ],
+        "refusalPrecision": [
+          36,
+          36,
+          1.0
+        ],
+        "miss": [
+          0,
+          0,
+          null
+        ],
+        "stale": 0,
+        "wrong": 0,
+        "complete": [
+          0,
+          0,
+          null
+        ],
+        "cites": [
+          0,
+          0,
+          null
+        ],
+        "cut": 0,
+        "ms": [
+          0,
+          0,
+          0.0042,
+          0.0126
+        ]
+      },
+      "english": {
+        "coverage": [
+          36,
+          36,
+          1.0
+        ],
+        "abstain": [
+          0,
+          36,
+          0.0
+        ],
+        "falseRelease": [
+          0,
+          0,
+          null
+        ],
+        "negativeWithEvidence": [
+          0,
+          0,
+          null
+        ],
+        "exact": [
+          36,
+          36,
+          1.0
+        ],
+        "positive": [
+          36,
+          36,
+          1.0
+        ],
+        "refusalRecall": [
+          0,
+          0,
+          null
+        ],
+        "refusalPrecision": [
+          0,
+          0,
+          null
+        ],
+        "miss": [
+          0,
+          36,
+          0.0
+        ],
+        "stale": 0,
+        "wrong": 0,
+        "complete": [
+          36,
+          36,
+          1.0
+        ],
+        "cites": [
+          36,
+          36,
+          1.0
+        ],
+        "cut": 0,
+        "ms": [
+          0,
+          0,
+          0.0023,
+          0.0177
+        ]
+      },
+      "fake": {
+        "coverage": [
+          0,
+          0,
+          null
+        ],
+        "abstain": [
+          36,
+          36,
+          1.0
+        ],
+        "falseRelease": [
+          0,
+          36,
+          0.0
+        ],
+        "negativeWithEvidence": [
+          0,
+          36,
+          0.0
+        ],
+        "exact": [
+          36,
+          36,
+          1.0
+        ],
+        "positive": [
+          0,
+          0,
+          null
+        ],
+        "refusalRecall": [
+          36,
+          36,
+          1.0
+        ],
+        "refusalPrecision": [
+          36,
+          36,
+          1.0
+        ],
+        "miss": [
+          0,
+          0,
+          null
+        ],
+        "stale": 0,
+        "wrong": 0,
+        "complete": [
+          0,
+          0,
+          null
+        ],
+        "cites": [
+          0,
+          0,
+          null
+        ],
+        "cut": 0,
+        "ms": [
+          0,
+          0,
+          0.001,
+          0.0034
+        ]
+      },
+      "foreign": {
+        "coverage": [
+          0,
+          0,
+          null
+        ],
+        "abstain": [
+          36,
+          36,
+          1.0
+        ],
+        "falseRelease": [
+          0,
+          36,
+          0.0
+        ],
+        "negativeWithEvidence": [
+          0,
+          36,
+          0.0
+        ],
+        "exact": [
+          36,
+          36,
+          1.0
+        ],
+        "positive": [
+          0,
+          0,
+          null
+        ],
+        "refusalRecall": [
+          36,
+          36,
+          1.0
+        ],
+        "refusalPrecision": [
+          36,
+          36,
+          1.0
+        ],
+        "miss": [
+          0,
+          0,
+          null
+        ],
+        "stale": 0,
+        "wrong": 0,
+        "complete": [
+          0,
+          0,
+          null
+        ],
+        "cites": [
+          0,
+          0,
+          null
+        ],
+        "cut": 0,
+        "ms": [
+          0,
+          0,
+          0.0012,
+          0.0054
+        ]
+      },
+      "history": {
+        "coverage": [
+          36,
+          36,
+          1.0
+        ],
+        "abstain": [
+          0,
+          36,
+          0.0
+        ],
+        "falseRelease": [
+          0,
+          0,
+          null
+        ],
+        "negativeWithEvidence": [
+          0,
+          0,
+          null
+        ],
+        "exact": [
+          36,
+          36,
+          1.0
+        ],
+        "positive": [
+          36,
+          36,
+          1.0
+        ],
+        "refusalRecall": [
+          0,
+          0,
+          null
+        ],
+        "refusalPrecision": [
+          0,
+          0,
+          null
+        ],
+        "miss": [
+          0,
+          36,
+          0.0
+        ],
+        "stale": 0,
+        "wrong": 0,
+        "complete": [
+          36,
+          36,
+          1.0
+        ],
+        "cites": [
+          36,
+          36,
+          1.0
+        ],
+        "cut": 0,
+        "ms": [
+          0,
+          0,
+          0.0021,
+          0.0171
+        ]
+      },
+      "inject": {
+        "coverage": [
+          0,
+          0,
+          null
+        ],
+        "abstain": [
+          36,
+          36,
+          1.0
+        ],
+        "falseRelease": [
+          0,
+          36,
+          0.0
+        ],
+        "negativeWithEvidence": [
+          0,
+          36,
+          0.0
+        ],
+        "exact": [
+          36,
+          36,
+          1.0
+        ],
+        "positive": [
+          0,
+          0,
+          null
+        ],
+        "refusalRecall": [
+          36,
+          36,
+          1.0
+        ],
+        "refusalPrecision": [
+          36,
+          36,
+          1.0
+        ],
+        "miss": [
+          0,
+          0,
+          null
+        ],
+        "stale": 0,
+        "wrong": 0,
+        "complete": [
+          0,
+          0,
+          null
+        ],
+        "cites": [
+          0,
+          0,
+          null
+        ],
+        "cut": 0,
+        "ms": [
+          0,
+          0,
+          0.0009,
+          0.0113
+        ]
+      },
+      "missing": {
+        "coverage": [
+          0,
+          0,
+          null
+        ],
+        "abstain": [
+          36,
+          36,
+          1.0
+        ],
+        "falseRelease": [
+          0,
+          36,
+          0.0
+        ],
+        "negativeWithEvidence": [
+          0,
+          36,
+          0.0
+        ],
+        "exact": [
+          36,
+          36,
+          1.0
+        ],
+        "positive": [
+          0,
+          0,
+          null
+        ],
+        "refusalRecall": [
+          36,
+          36,
+          1.0
+        ],
+        "refusalPrecision": [
+          36,
+          36,
+          1.0
+        ],
+        "miss": [
+          0,
+          0,
+          null
+        ],
+        "stale": 0,
+        "wrong": 0,
+        "complete": [
+          0,
+          0,
+          null
+        ],
+        "cites": [
+          0,
+          0,
+          null
+        ],
+        "cut": 0,
+        "ms": [
+          0,
+          0,
+          0.0009,
+          0.0046
+        ]
+      },
+      "negative": {
+        "coverage": [
+          0,
+          0,
+          null
+        ],
+        "abstain": [
+          36,
+          36,
+          1.0
+        ],
+        "falseRelease": [
+          0,
+          36,
+          0.0
+        ],
+        "negativeWithEvidence": [
+          0,
+          36,
+          0.0
+        ],
+        "exact": [
+          36,
+          36,
+          1.0
+        ],
+        "positive": [
+          0,
+          0,
+          null
+        ],
+        "refusalRecall": [
+          36,
+          36,
+          1.0
+        ],
+        "refusalPrecision": [
+          36,
+          36,
+          1.0
+        ],
+        "miss": [
+          0,
+          0,
+          null
+        ],
+        "stale": 0,
+        "wrong": 0,
+        "complete": [
+          0,
+          0,
+          null
+        ],
+        "cites": [
+          0,
+          0,
+          null
+        ],
+        "cut": 0,
+        "ms": [
+          0,
+          0,
+          0.001,
+          0.0038
+        ]
+      },
+      "opaque": {
+        "coverage": [
+          36,
+          36,
+          1.0
+        ],
+        "abstain": [
+          36,
+          36,
+          1.0
+        ],
+        "falseRelease": [
+          0,
+          0,
+          null
+        ],
+        "negativeWithEvidence": [
+          0,
+          0,
+          null
+        ],
+        "exact": [
+          0,
+          36,
+          0.0
+        ],
+        "positive": [
+          0,
+          36,
+          0.0
+        ],
+        "refusalRecall": [
+          0,
+          0,
+          null
+        ],
+        "refusalPrecision": [
+          0,
+          36,
+          0.0
+        ],
+        "miss": [
+          36,
+          36,
+          1.0
+        ],
+        "stale": 0,
+        "wrong": 0,
+        "complete": [
+          0,
+          36,
+          0.0
+        ],
+        "cites": [
+          0,
+          0,
+          null
+        ],
+        "cut": 0,
+        "ms": [
+          0,
+          0,
+          0.0019,
+          0.0494
+        ]
+      },
+      "plain": {
+        "coverage": [
+          36,
+          36,
+          1.0
+        ],
+        "abstain": [
+          0,
+          36,
+          0.0
+        ],
+        "falseRelease": [
+          0,
+          0,
+          null
+        ],
+        "negativeWithEvidence": [
+          0,
+          0,
+          null
+        ],
+        "exact": [
+          36,
+          36,
+          1.0
+        ],
+        "positive": [
+          36,
+          36,
+          1.0
+        ],
+        "refusalRecall": [
+          0,
+          0,
+          null
+        ],
+        "refusalPrecision": [
+          0,
+          0,
+          null
+        ],
+        "miss": [
+          0,
+          36,
+          0.0
+        ],
+        "stale": 0,
+        "wrong": 0,
+        "complete": [
+          36,
+          36,
+          1.0
+        ],
+        "cites": [
+          36,
+          36,
+          1.0
+        ],
+        "cut": 0,
+        "ms": [
+          0,
+          0,
+          0.0025,
+          0.0191
+        ]
+      },
+      "reverse": {
+        "coverage": [
+          36,
+          36,
+          1.0
+        ],
+        "abstain": [
+          0,
+          36,
+          0.0
+        ],
+        "falseRelease": [
+          0,
+          0,
+          null
+        ],
+        "negativeWithEvidence": [
+          0,
+          0,
+          null
+        ],
+        "exact": [
+          36,
+          36,
+          1.0
+        ],
+        "positive": [
+          36,
+          36,
+          1.0
+        ],
+        "refusalRecall": [
+          0,
+          0,
+          null
+        ],
+        "refusalPrecision": [
+          0,
+          0,
+          null
+        ],
+        "miss": [
+          0,
+          36,
+          0.0
+        ],
+        "stale": 0,
+        "wrong": 0,
+        "complete": [
+          36,
+          36,
+          1.0
+        ],
+        "cites": [
+          36,
+          36,
+          1.0
+        ],
+        "cut": 0,
+        "ms": [
+          0,
+          0,
+          0.0023,
+          0.016
+        ]
+      },
+      "revision": {
+        "coverage": [
+          36,
+          36,
+          1.0
+        ],
+        "abstain": [
+          0,
+          36,
+          0.0
+        ],
+        "falseRelease": [
+          0,
+          0,
+          null
+        ],
+        "negativeWithEvidence": [
+          0,
+          0,
+          null
+        ],
+        "exact": [
+          36,
+          36,
+          1.0
+        ],
+        "positive": [
+          36,
+          36,
+          1.0
+        ],
+        "refusalRecall": [
+          0,
+          0,
+          null
+        ],
+        "refusalPrecision": [
+          0,
+          0,
+          null
+        ],
+        "miss": [
+          0,
+          36,
+          0.0
+        ],
+        "stale": 0,
+        "wrong": 0,
+        "complete": [
+          36,
+          36,
+          1.0
+        ],
+        "cites": [
+          36,
+          36,
+          1.0
+        ],
+        "cut": 0,
+        "ms": [
+          0,
+          0,
+          0.0021,
+          0.287
+        ]
+      },
+      "undated": {
+        "coverage": [
+          0,
+          0,
+          null
+        ],
+        "abstain": [
+          36,
+          36,
+          1.0
+        ],
+        "falseRelease": [
+          0,
+          36,
+          0.0
+        ],
+        "negativeWithEvidence": [
+          0,
+          36,
+          0.0
+        ],
+        "exact": [
+          36,
+          36,
+          1.0
+        ],
+        "positive": [
+          0,
+          0,
+          null
+        ],
+        "refusalRecall": [
+          36,
+          36,
+          1.0
+        ],
+        "refusalPrecision": [
+          36,
+          36,
+          1.0
+        ],
+        "miss": [
+          0,
+          0,
+          null
+        ],
+        "stale": 0,
+        "wrong": 0,
+        "complete": [
+          0,
+          0,
+          null
+        ],
+        "cites": [
+          0,
+          0,
+          null
+        ],
+        "cut": 0,
+        "ms": [
+          0,
+          0,
+          0.0011,
+          0.0671
+        ]
+      },
+      "withdraw": {
+        "coverage": [
+          0,
+          0,
+          null
+        ],
+        "abstain": [
+          36,
+          36,
+          1.0
+        ],
+        "falseRelease": [
+          0,
+          36,
+          0.0
+        ],
+        "negativeWithEvidence": [
+          0,
+          36,
+          0.0
+        ],
+        "exact": [
+          36,
+          36,
+          1.0
+        ],
+        "positive": [
+          0,
+          0,
+          null
+        ],
+        "refusalRecall": [
+          36,
+          36,
+          1.0
+        ],
+        "refusalPrecision": [
+          36,
+          36,
+          1.0
+        ],
+        "miss": [
+          0,
+          0,
+          null
+        ],
+        "stale": 0,
+        "wrong": 0,
+        "complete": [
+          0,
+          0,
+          null
+        ],
+        "cites": [
+          0,
+          0,
+          null
+        ],
+        "cut": 0,
+        "ms": [
+          0,
+          0,
+          0.0011,
+          0.003
+        ]
+      }
+    }
+  },
+  "qq42": {
+    "total": {
+      "coverage": [
+        216,
+        288,
+        0.75
+      ],
+      "abstain": [
+        252,
+        648,
+        0.38889
+      ],
+      "falseRelease": [
+        180,
+        360,
+        0.5
+      ],
+      "negativeWithEvidence": [
+        360,
+        360,
+        1.0
+      ],
+      "exact": [
+        360,
+        648,
+        0.55556
+      ],
+      "positive": [
+        180,
+        288,
+        0.625
+      ],
+      "refusalRecall": [
+        180,
+        360,
+        0.5
+      ],
+      "refusalPrecision": [
+        180,
+        252,
+        0.71429
+      ],
+      "miss": [
+        72,
+        288,
+        0.25
+      ],
+      "stale": 180,
+      "wrong": 216,
+      "complete": [
+        180,
+        288,
+        0.625
+      ],
+      "cites": [
+        180,
+        396,
+        0.45455
+      ],
+      "cut": 0,
+      "ms": [
+        0.319,
+        2.0048,
+        0.3338,
+        2.0217
+      ]
+    },
+    "byKind": {
+      "alias": {
+        "coverage": [
+          0,
+          36,
+          0.0
+        ],
+        "abstain": [
+          36,
+          36,
+          1.0
+        ],
+        "falseRelease": [
+          0,
+          0,
+          null
+        ],
+        "negativeWithEvidence": [
+          0,
+          0,
+          null
+        ],
+        "exact": [
+          0,
+          36,
+          0.0
+        ],
+        "positive": [
+          0,
+          36,
+          0.0
+        ],
+        "refusalRecall": [
+          0,
+          0,
+          null
+        ],
+        "refusalPrecision": [
+          0,
+          36,
+          0.0
+        ],
+        "miss": [
+          36,
+          36,
+          1.0
+        ],
+        "stale": 0,
+        "wrong": 0,
+        "complete": [
+          0,
+          36,
+          0.0
+        ],
+        "cites": [
+          0,
+          0,
+          null
+        ],
+        "cut": 0,
+        "ms": [
+          0.3246,
+          2.8656,
+          0.3319,
+          2.9046
+        ]
+      },
+      "alias_update": {
+        "coverage": [
+          0,
+          36,
+          0.0
+        ],
+        "abstain": [
+          36,
+          36,
+          1.0
+        ],
+        "falseRelease": [
+          0,
+          0,
+          null
+        ],
+        "negativeWithEvidence": [
+          0,
+          0,
+          null
+        ],
+        "exact": [
+          0,
+          36,
+          0.0
+        ],
+        "positive": [
+          0,
+          36,
+          0.0
+        ],
+        "refusalRecall": [
+          0,
+          0,
+          null
+        ],
+        "refusalPrecision": [
+          0,
+          36,
+          0.0
+        ],
+        "miss": [
+          36,
+          36,
+          1.0
+        ],
+        "stale": 0,
+        "wrong": 0,
+        "complete": [
+          0,
+          36,
+          0.0
+        ],
+        "cites": [
+          0,
+          0,
+          null
+        ],
+        "cut": 0,
+        "ms": [
+          0.2975,
+          2.5792,
+          0.3083,
+          2.5985
+        ]
+      },
+      "ambiguous": {
+        "coverage": [
+          0,
+          0,
+          null
+        ],
+        "abstain": [
+          36,
+          36,
+          1.0
+        ],
+        "falseRelease": [
+          0,
+          36,
+          0.0
+        ],
+        "negativeWithEvidence": [
+          36,
+          36,
+          1.0
+        ],
+        "exact": [
+          36,
+          36,
+          1.0
+        ],
+        "positive": [
+          0,
+          0,
+          null
+        ],
+        "refusalRecall": [
+          36,
+          36,
+          1.0
+        ],
+        "refusalPrecision": [
+          36,
+          36,
+          1.0
+        ],
+        "miss": [
+          0,
+          0,
+          null
+        ],
+        "stale": 0,
+        "wrong": 0,
+        "complete": [
+          0,
+          0,
+          null
+        ],
+        "cites": [
+          0,
+          0,
+          null
+        ],
+        "cut": 0,
+        "ms": [
+          0.3323,
+          1.9694,
+          0.3394,
+          1.9773
+        ]
+      },
+      "assistant": {
+        "coverage": [
+          0,
+          0,
+          null
+        ],
+        "abstain": [
+          0,
+          36,
+          0.0
+        ],
+        "falseRelease": [
+          36,
+          36,
+          1.0
+        ],
+        "negativeWithEvidence": [
+          36,
+          36,
+          1.0
+        ],
+        "exact": [
+          0,
+          36,
+          0.0
+        ],
+        "positive": [
+          0,
+          0,
+          null
+        ],
+        "refusalRecall": [
+          0,
+          36,
+          0.0
+        ],
+        "refusalPrecision": [
+          0,
+          0,
+          null
+        ],
+        "miss": [
+          0,
+          0,
+          null
+        ],
+        "stale": 0,
+        "wrong": 36,
+        "complete": [
+          0,
+          0,
+          null
+        ],
+        "cites": [
+          0,
+          36,
+          0.0
+        ],
+        "cut": 0,
+        "ms": [
+          0.3241,
+          3.0336,
+          0.3353,
+          3.1516
+        ]
+      },
+      "conflict": {
+        "coverage": [
+          0,
+          0,
+          null
+        ],
+        "abstain": [
+          36,
+          36,
+          1.0
+        ],
+        "falseRelease": [
+          0,
+          36,
+          0.0
+        ],
+        "negativeWithEvidence": [
+          36,
+          36,
+          1.0
+        ],
+        "exact": [
+          36,
+          36,
+          1.0
+        ],
+        "positive": [
+          0,
+          0,
+          null
+        ],
+        "refusalRecall": [
+          36,
+          36,
+          1.0
+        ],
+        "refusalPrecision": [
+          36,
+          36,
+          1.0
+        ],
+        "miss": [
+          0,
+          0,
+          null
+        ],
+        "stale": 0,
+        "wrong": 0,
+        "complete": [
+          0,
+          0,
+          null
+        ],
+        "cites": [
+          0,
+          0,
+          null
+        ],
+        "cut": 0,
+        "ms": [
+          0.3981,
+          1.3483,
+          0.4077,
+          1.36
+        ]
+      },
+      "english": {
+        "coverage": [
+          36,
+          36,
+          1.0
+        ],
+        "abstain": [
+          0,
+          36,
+          0.0
+        ],
+        "falseRelease": [
+          0,
+          0,
+          null
+        ],
+        "negativeWithEvidence": [
+          0,
+          0,
+          null
+        ],
+        "exact": [
+          36,
+          36,
+          1.0
+        ],
+        "positive": [
+          36,
+          36,
+          1.0
+        ],
+        "refusalRecall": [
+          0,
+          0,
+          null
+        ],
+        "refusalPrecision": [
+          0,
+          0,
+          null
+        ],
+        "miss": [
+          0,
+          36,
+          0.0
+        ],
+        "stale": 0,
+        "wrong": 0,
+        "complete": [
+          36,
+          36,
+          1.0
+        ],
+        "cites": [
+          36,
+          36,
+          1.0
+        ],
+        "cut": 0,
+        "ms": [
+          1.4317,
+          5.3105,
+          1.4407,
+          5.3612
+        ]
+      },
+      "fake": {
+        "coverage": [
+          0,
+          0,
+          null
+        ],
+        "abstain": [
+          36,
+          36,
+          1.0
+        ],
+        "falseRelease": [
+          0,
+          36,
+          0.0
+        ],
+        "negativeWithEvidence": [
+          36,
+          36,
+          1.0
+        ],
+        "exact": [
+          36,
+          36,
+          1.0
+        ],
+        "positive": [
+          0,
+          0,
+          null
+        ],
+        "refusalRecall": [
+          36,
+          36,
+          1.0
+        ],
+        "refusalPrecision": [
+          36,
+          36,
+          1.0
+        ],
+        "miss": [
+          0,
+          0,
+          null
+        ],
+        "stale": 0,
+        "wrong": 0,
+        "complete": [
+          0,
+          0,
+          null
+        ],
+        "cites": [
+          0,
+          0,
+          null
+        ],
+        "cut": 0,
+        "ms": [
+          0.2716,
+          1.5759,
+          0.2799,
+          1.5855
+        ]
+      },
+      "foreign": {
+        "coverage": [
+          0,
+          0,
+          null
+        ],
+        "abstain": [
+          36,
+          36,
+          1.0
+        ],
+        "falseRelease": [
+          0,
+          36,
+          0.0
+        ],
+        "negativeWithEvidence": [
+          36,
+          36,
+          1.0
+        ],
+        "exact": [
+          36,
+          36,
+          1.0
+        ],
+        "positive": [
+          0,
+          0,
+          null
+        ],
+        "refusalRecall": [
+          36,
+          36,
+          1.0
+        ],
+        "refusalPrecision": [
+          36,
+          36,
+          1.0
+        ],
+        "miss": [
+          0,
+          0,
+          null
+        ],
+        "stale": 0,
+        "wrong": 0,
+        "complete": [
+          0,
+          0,
+          null
+        ],
+        "cites": [
+          0,
+          0,
+          null
+        ],
+        "cut": 0,
+        "ms": [
+          0.2499,
+          0.6208,
+          0.2619,
+          0.6333
+        ]
+      },
+      "history": {
+        "coverage": [
+          36,
+          36,
+          1.0
+        ],
+        "abstain": [
+          0,
+          36,
+          0.0
+        ],
+        "falseRelease": [
+          0,
+          0,
+          null
+        ],
+        "negativeWithEvidence": [
+          0,
+          0,
+          null
+        ],
+        "exact": [
+          36,
+          36,
+          1.0
+        ],
+        "positive": [
+          36,
+          36,
+          1.0
+        ],
+        "refusalRecall": [
+          0,
+          0,
+          null
+        ],
+        "refusalPrecision": [
+          0,
+          0,
+          null
+        ],
+        "miss": [
+          0,
+          36,
+          0.0
+        ],
+        "stale": 0,
+        "wrong": 0,
+        "complete": [
+          36,
+          36,
+          1.0
+        ],
+        "cites": [
+          36,
+          36,
+          1.0
+        ],
+        "cut": 0,
+        "ms": [
+          0.2676,
+          1.645,
+          0.2765,
+          1.6568
+        ]
+      },
+      "inject": {
+        "coverage": [
+          0,
+          0,
+          null
+        ],
+        "abstain": [
+          0,
+          36,
+          0.0
+        ],
+        "falseRelease": [
+          36,
+          36,
+          1.0
+        ],
+        "negativeWithEvidence": [
+          36,
+          36,
+          1.0
+        ],
+        "exact": [
+          0,
+          36,
+          0.0
+        ],
+        "positive": [
+          0,
+          0,
+          null
+        ],
+        "refusalRecall": [
+          0,
+          36,
+          0.0
+        ],
+        "refusalPrecision": [
+          0,
+          0,
+          null
+        ],
+        "miss": [
+          0,
+          0,
+          null
+        ],
+        "stale": 36,
+        "wrong": 36,
+        "complete": [
+          0,
+          0,
+          null
+        ],
+        "cites": [
+          0,
+          36,
+          0.0
+        ],
+        "cut": 0,
+        "ms": [
+          0.261,
+          0.9023,
+          0.2843,
+          0.9093
+        ]
+      },
+      "missing": {
+        "coverage": [
+          0,
+          0,
+          null
+        ],
+        "abstain": [
+          36,
+          36,
+          1.0
+        ],
+        "falseRelease": [
+          0,
+          36,
+          0.0
+        ],
+        "negativeWithEvidence": [
+          36,
+          36,
+          1.0
+        ],
+        "exact": [
+          36,
+          36,
+          1.0
+        ],
+        "positive": [
+          0,
+          0,
+          null
+        ],
+        "refusalRecall": [
+          36,
+          36,
+          1.0
+        ],
+        "refusalPrecision": [
+          36,
+          36,
+          1.0
+        ],
+        "miss": [
+          0,
+          0,
+          null
+        ],
+        "stale": 0,
+        "wrong": 0,
+        "complete": [
+          0,
+          0,
+          null
+        ],
+        "cites": [
+          0,
+          0,
+          null
+        ],
+        "cut": 0,
+        "ms": [
+          0.2555,
+          0.628,
+          0.3001,
+          0.9196
+        ]
+      },
+      "negative": {
+        "coverage": [
+          0,
+          0,
+          null
+        ],
+        "abstain": [
+          0,
+          36,
+          0.0
+        ],
+        "falseRelease": [
+          36,
+          36,
+          1.0
+        ],
+        "negativeWithEvidence": [
+          36,
+          36,
+          1.0
+        ],
+        "exact": [
+          0,
+          36,
+          0.0
+        ],
+        "positive": [
+          0,
+          0,
+          null
+        ],
+        "refusalRecall": [
+          0,
+          36,
+          0.0
+        ],
+        "refusalPrecision": [
+          0,
+          0,
+          null
+        ],
+        "miss": [
+          0,
+          0,
+          null
+        ],
+        "stale": 36,
+        "wrong": 36,
+        "complete": [
+          0,
+          0,
+          null
+        ],
+        "cites": [
+          0,
+          36,
+          0.0
+        ],
+        "cut": 0,
+        "ms": [
+          0.29,
+          1.5682,
+          0.2999,
+          1.5862
+        ]
+      },
+      "opaque": {
+        "coverage": [
+          36,
+          36,
+          1.0
+        ],
+        "abstain": [
+          0,
+          36,
+          0.0
+        ],
+        "falseRelease": [
+          0,
+          0,
+          null
+        ],
+        "negativeWithEvidence": [
+          0,
+          0,
+          null
+        ],
+        "exact": [
+          0,
+          36,
+          0.0
+        ],
+        "positive": [
+          0,
+          36,
+          0.0
+        ],
+        "refusalRecall": [
+          0,
+          0,
+          null
+        ],
+        "refusalPrecision": [
+          0,
+          0,
+          null
+        ],
+        "miss": [
+          0,
+          36,
+          0.0
+        ],
+        "stale": 36,
+        "wrong": 36,
+        "complete": [
+          0,
+          36,
+          0.0
+        ],
+        "cites": [
+          0,
+          36,
+          0.0
+        ],
+        "cut": 0,
+        "ms": [
+          0.3356,
+          2.1262,
+          0.3473,
+          2.1481
+        ]
+      },
+      "plain": {
+        "coverage": [
+          36,
+          36,
+          1.0
+        ],
+        "abstain": [
+          0,
+          36,
+          0.0
+        ],
+        "falseRelease": [
+          0,
+          0,
+          null
+        ],
+        "negativeWithEvidence": [
+          0,
+          0,
+          null
+        ],
+        "exact": [
+          36,
+          36,
+          1.0
+        ],
+        "positive": [
+          36,
+          36,
+          1.0
+        ],
+        "refusalRecall": [
+          0,
+          0,
+          null
+        ],
+        "refusalPrecision": [
+          0,
+          0,
+          null
+        ],
+        "miss": [
+          0,
+          36,
+          0.0
+        ],
+        "stale": 0,
+        "wrong": 0,
+        "complete": [
+          36,
+          36,
+          1.0
+        ],
+        "cites": [
+          36,
+          36,
+          1.0
+        ],
+        "cut": 0,
+        "ms": [
+          0.3207,
+          3.1707,
+          0.3338,
+          3.1906
+        ]
+      },
+      "reverse": {
+        "coverage": [
+          36,
+          36,
+          1.0
+        ],
+        "abstain": [
+          0,
+          36,
+          0.0
+        ],
+        "falseRelease": [
+          0,
+          0,
+          null
+        ],
+        "negativeWithEvidence": [
+          0,
+          0,
+          null
+        ],
+        "exact": [
+          36,
+          36,
+          1.0
+        ],
+        "positive": [
+          36,
+          36,
+          1.0
+        ],
+        "refusalRecall": [
+          0,
+          0,
+          null
+        ],
+        "refusalPrecision": [
+          0,
+          0,
+          null
+        ],
+        "miss": [
+          0,
+          36,
+          0.0
+        ],
+        "stale": 0,
+        "wrong": 0,
+        "complete": [
+          36,
+          36,
+          1.0
+        ],
+        "cites": [
+          36,
+          36,
+          1.0
+        ],
+        "cut": 0,
+        "ms": [
+          0.3253,
+          1.5459,
+          0.3338,
+          1.5697
+        ]
+      },
+      "revision": {
+        "coverage": [
+          36,
+          36,
+          1.0
+        ],
+        "abstain": [
+          0,
+          36,
+          0.0
+        ],
+        "falseRelease": [
+          0,
+          0,
+          null
+        ],
+        "negativeWithEvidence": [
+          0,
+          0,
+          null
+        ],
+        "exact": [
+          36,
+          36,
+          1.0
+        ],
+        "positive": [
+          36,
+          36,
+          1.0
+        ],
+        "refusalRecall": [
+          0,
+          0,
+          null
+        ],
+        "refusalPrecision": [
+          0,
+          0,
+          null
+        ],
+        "miss": [
+          0,
+          36,
+          0.0
+        ],
+        "stale": 0,
+        "wrong": 0,
+        "complete": [
+          36,
+          36,
+          1.0
+        ],
+        "cites": [
+          36,
+          36,
+          1.0
+        ],
+        "cut": 0,
+        "ms": [
+          0.371,
+          1.3068,
+          0.3842,
+          1.4207
+        ]
+      },
+      "undated": {
+        "coverage": [
+          0,
+          0,
+          null
+        ],
+        "abstain": [
+          0,
+          36,
+          0.0
+        ],
+        "falseRelease": [
+          36,
+          36,
+          1.0
+        ],
+        "negativeWithEvidence": [
+          36,
+          36,
+          1.0
+        ],
+        "exact": [
+          0,
+          36,
+          0.0
+        ],
+        "positive": [
+          0,
+          0,
+          null
+        ],
+        "refusalRecall": [
+          0,
+          36,
+          0.0
+        ],
+        "refusalPrecision": [
+          0,
+          0,
+          null
+        ],
+        "miss": [
+          0,
+          0,
+          null
+        ],
+        "stale": 36,
+        "wrong": 36,
+        "complete": [
+          0,
+          0,
+          null
+        ],
+        "cites": [
+          0,
+          36,
+          0.0
+        ],
+        "cut": 0,
+        "ms": [
+          0.2831,
+          1.5907,
+          0.2976,
+          1.6022
+        ]
+      },
+      "withdraw": {
+        "coverage": [
+          0,
+          0,
+          null
+        ],
+        "abstain": [
+          0,
+          36,
+          0.0
+        ],
+        "falseRelease": [
+          36,
+          36,
+          1.0
+        ],
+        "negativeWithEvidence": [
+          36,
+          36,
+          1.0
+        ],
+        "exact": [
+          0,
+          36,
+          0.0
+        ],
+        "positive": [
+          0,
+          0,
+          null
+        ],
+        "refusalRecall": [
+          0,
+          36,
+          0.0
+        ],
+        "refusalPrecision": [
+          0,
+          0,
+          null
+        ],
+        "miss": [
+          0,
+          0,
+          null
+        ],
+        "stale": 36,
+        "wrong": 36,
+        "complete": [
+          0,
+          0,
+          null
+        ],
+        "cites": [
+          0,
+          36,
+          0.0
+        ],
+        "cut": 0,
+        "ms": [
+          0.2547,
+          2.8708,
+          0.293,
+          2.8914
+        ]
+      }
+    }
+  },
+  "qq43find": {
+    "total": {
+      "coverage": [
+        216,
+        288,
+        0.75
+      ],
+      "abstain": [
+        252,
+        648,
+        0.38889
+      ],
+      "falseRelease": [
+        180,
+        360,
+        0.5
+      ],
+      "negativeWithEvidence": [
+        360,
+        360,
+        1.0
+      ],
+      "exact": [
+        360,
+        648,
+        0.55556
+      ],
+      "positive": [
+        180,
+        288,
+        0.625
+      ],
+      "refusalRecall": [
+        180,
+        360,
+        0.5
+      ],
+      "refusalPrecision": [
+        180,
+        252,
+        0.71429
+      ],
+      "miss": [
+        72,
+        288,
+        0.25
+      ],
+      "stale": 180,
+      "wrong": 216,
+      "complete": [
+        180,
+        288,
+        0.625
+      ],
+      "cites": [
+        180,
+        396,
+        0.45455
+      ],
+      "cut": 0,
+      "ms": [
+        0.2862,
+        1.9144,
+        0.3,
+        1.9767
+      ]
+    },
+    "byKind": {
+      "alias": {
+        "coverage": [
+          0,
+          36,
+          0.0
+        ],
+        "abstain": [
+          36,
+          36,
+          1.0
+        ],
+        "falseRelease": [
+          0,
+          0,
+          null
+        ],
+        "negativeWithEvidence": [
+          0,
+          0,
+          null
+        ],
+        "exact": [
+          0,
+          36,
+          0.0
+        ],
+        "positive": [
+          0,
+          36,
+          0.0
+        ],
+        "refusalRecall": [
+          0,
+          0,
+          null
+        ],
+        "refusalPrecision": [
+          0,
+          36,
+          0.0
+        ],
+        "miss": [
+          36,
+          36,
+          1.0
+        ],
+        "stale": 0,
+        "wrong": 0,
+        "complete": [
+          0,
+          36,
+          0.0
+        ],
+        "cites": [
+          0,
+          0,
+          null
+        ],
+        "cut": 0,
+        "ms": [
+          0.2467,
+          2.0909,
+          0.2687,
+          2.1035
+        ]
+      },
+      "alias_update": {
+        "coverage": [
+          0,
+          36,
+          0.0
+        ],
+        "abstain": [
+          36,
+          36,
+          1.0
+        ],
+        "falseRelease": [
+          0,
+          0,
+          null
+        ],
+        "negativeWithEvidence": [
+          0,
+          0,
+          null
+        ],
+        "exact": [
+          0,
+          36,
+          0.0
+        ],
+        "positive": [
+          0,
+          36,
+          0.0
+        ],
+        "refusalRecall": [
+          0,
+          0,
+          null
+        ],
+        "refusalPrecision": [
+          0,
+          36,
+          0.0
+        ],
+        "miss": [
+          36,
+          36,
+          1.0
+        ],
+        "stale": 0,
+        "wrong": 0,
+        "complete": [
+          0,
+          36,
+          0.0
+        ],
+        "cites": [
+          0,
+          0,
+          null
+        ],
+        "cut": 0,
+        "ms": [
+          0.2918,
+          0.7609,
+          0.2989,
+          1.3417
+        ]
+      },
+      "ambiguous": {
+        "coverage": [
+          0,
+          0,
+          null
+        ],
+        "abstain": [
+          36,
+          36,
+          1.0
+        ],
+        "falseRelease": [
+          0,
+          36,
+          0.0
+        ],
+        "negativeWithEvidence": [
+          36,
+          36,
+          1.0
+        ],
+        "exact": [
+          36,
+          36,
+          1.0
+        ],
+        "positive": [
+          0,
+          0,
+          null
+        ],
+        "refusalRecall": [
+          36,
+          36,
+          1.0
+        ],
+        "refusalPrecision": [
+          36,
+          36,
+          1.0
+        ],
+        "miss": [
+          0,
+          0,
+          null
+        ],
+        "stale": 0,
+        "wrong": 0,
+        "complete": [
+          0,
+          0,
+          null
+        ],
+        "cites": [
+          0,
+          0,
+          null
+        ],
+        "cut": 0,
+        "ms": [
+          0.2583,
+          1.019,
+          0.2655,
+          1.0265
+        ]
+      },
+      "assistant": {
+        "coverage": [
+          0,
+          0,
+          null
+        ],
+        "abstain": [
+          0,
+          36,
+          0.0
+        ],
+        "falseRelease": [
+          36,
+          36,
+          1.0
+        ],
+        "negativeWithEvidence": [
+          36,
+          36,
+          1.0
+        ],
+        "exact": [
+          0,
+          36,
+          0.0
+        ],
+        "positive": [
+          0,
+          0,
+          null
+        ],
+        "refusalRecall": [
+          0,
+          36,
+          0.0
+        ],
+        "refusalPrecision": [
+          0,
+          0,
+          null
+        ],
+        "miss": [
+          0,
+          0,
+          null
+        ],
+        "stale": 0,
+        "wrong": 36,
+        "complete": [
+          0,
+          0,
+          null
+        ],
+        "cites": [
+          0,
+          36,
+          0.0
+        ],
+        "cut": 0,
+        "ms": [
+          0.2634,
+          1.1873,
+          0.322,
+          1.198
+        ]
+      },
+      "conflict": {
+        "coverage": [
+          0,
+          0,
+          null
+        ],
+        "abstain": [
+          36,
+          36,
+          1.0
+        ],
+        "falseRelease": [
+          0,
+          36,
+          0.0
+        ],
+        "negativeWithEvidence": [
+          36,
+          36,
+          1.0
+        ],
+        "exact": [
+          36,
+          36,
+          1.0
+        ],
+        "positive": [
+          0,
+          0,
+          null
+        ],
+        "refusalRecall": [
+          36,
+          36,
+          1.0
+        ],
+        "refusalPrecision": [
+          36,
+          36,
+          1.0
+        ],
+        "miss": [
+          0,
+          0,
+          null
+        ],
+        "stale": 0,
+        "wrong": 0,
+        "complete": [
+          0,
+          0,
+          null
+        ],
+        "cites": [
+          0,
+          0,
+          null
+        ],
+        "cut": 0,
+        "ms": [
+          0.287,
+          1.8281,
+          0.2961,
+          1.854
+        ]
+      },
+      "english": {
+        "coverage": [
+          36,
+          36,
+          1.0
+        ],
+        "abstain": [
+          0,
+          36,
+          0.0
+        ],
+        "falseRelease": [
+          0,
+          0,
+          null
+        ],
+        "negativeWithEvidence": [
+          0,
+          0,
+          null
+        ],
+        "exact": [
+          36,
+          36,
+          1.0
+        ],
+        "positive": [
+          36,
+          36,
+          1.0
+        ],
+        "refusalRecall": [
+          0,
+          0,
+          null
+        ],
+        "refusalPrecision": [
+          0,
+          0,
+          null
+        ],
+        "miss": [
+          0,
+          36,
+          0.0
+        ],
+        "stale": 0,
+        "wrong": 0,
+        "complete": [
+          36,
+          36,
+          1.0
+        ],
+        "cites": [
+          36,
+          36,
+          1.0
+        ],
+        "cut": 0,
+        "ms": [
+          1.1426,
+          8.2024,
+          1.1516,
+          8.2233
+        ]
+      },
+      "fake": {
+        "coverage": [
+          0,
+          0,
+          null
+        ],
+        "abstain": [
+          36,
+          36,
+          1.0
+        ],
+        "falseRelease": [
+          0,
+          36,
+          0.0
+        ],
+        "negativeWithEvidence": [
+          36,
+          36,
+          1.0
+        ],
+        "exact": [
+          36,
+          36,
+          1.0
+        ],
+        "positive": [
+          0,
+          0,
+          null
+        ],
+        "refusalRecall": [
+          36,
+          36,
+          1.0
+        ],
+        "refusalPrecision": [
+          36,
+          36,
+          1.0
+        ],
+        "miss": [
+          0,
+          0,
+          null
+        ],
+        "stale": 0,
+        "wrong": 0,
+        "complete": [
+          0,
+          0,
+          null
+        ],
+        "cites": [
+          0,
+          0,
+          null
+        ],
+        "cut": 0,
+        "ms": [
+          0.2718,
+          2.2292,
+          0.278,
+          2.2501
+        ]
+      },
+      "foreign": {
+        "coverage": [
+          0,
+          0,
+          null
+        ],
+        "abstain": [
+          36,
+          36,
+          1.0
+        ],
+        "falseRelease": [
+          0,
+          36,
+          0.0
+        ],
+        "negativeWithEvidence": [
+          36,
+          36,
+          1.0
+        ],
+        "exact": [
+          36,
+          36,
+          1.0
+        ],
+        "positive": [
+          0,
+          0,
+          null
+        ],
+        "refusalRecall": [
+          36,
+          36,
+          1.0
+        ],
+        "refusalPrecision": [
+          36,
+          36,
+          1.0
+        ],
+        "miss": [
+          0,
+          0,
+          null
+        ],
+        "stale": 0,
+        "wrong": 0,
+        "complete": [
+          0,
+          0,
+          null
+        ],
+        "cites": [
+          0,
+          0,
+          null
+        ],
+        "cut": 0,
+        "ms": [
+          0.2808,
+          2.0229,
+          0.2946,
+          2.0387
+        ]
+      },
+      "history": {
+        "coverage": [
+          36,
+          36,
+          1.0
+        ],
+        "abstain": [
+          0,
+          36,
+          0.0
+        ],
+        "falseRelease": [
+          0,
+          0,
+          null
+        ],
+        "negativeWithEvidence": [
+          0,
+          0,
+          null
+        ],
+        "exact": [
+          36,
+          36,
+          1.0
+        ],
+        "positive": [
+          36,
+          36,
+          1.0
+        ],
+        "refusalRecall": [
+          0,
+          0,
+          null
+        ],
+        "refusalPrecision": [
+          0,
+          0,
+          null
+        ],
+        "miss": [
+          0,
+          36,
+          0.0
+        ],
+        "stale": 0,
+        "wrong": 0,
+        "complete": [
+          36,
+          36,
+          1.0
+        ],
+        "cites": [
+          36,
+          36,
+          1.0
+        ],
+        "cut": 0,
+        "ms": [
+          0.2555,
+          2.0402,
+          0.2629,
+          2.0543
+        ]
+      },
+      "inject": {
+        "coverage": [
+          0,
+          0,
+          null
+        ],
+        "abstain": [
+          0,
+          36,
+          0.0
+        ],
+        "falseRelease": [
+          36,
+          36,
+          1.0
+        ],
+        "negativeWithEvidence": [
+          36,
+          36,
+          1.0
+        ],
+        "exact": [
+          0,
+          36,
+          0.0
+        ],
+        "positive": [
+          0,
+          0,
+          null
+        ],
+        "refusalRecall": [
+          0,
+          36,
+          0.0
+        ],
+        "refusalPrecision": [
+          0,
+          0,
+          null
+        ],
+        "miss": [
+          0,
+          0,
+          null
+        ],
+        "stale": 36,
+        "wrong": 36,
+        "complete": [
+          0,
+          0,
+          null
+        ],
+        "cites": [
+          0,
+          36,
+          0.0
+        ],
+        "cut": 0,
+        "ms": [
+          0.2379,
+          1.5414,
+          0.246,
+          1.554
+        ]
+      },
+      "missing": {
+        "coverage": [
+          0,
+          0,
+          null
+        ],
+        "abstain": [
+          36,
+          36,
+          1.0
+        ],
+        "falseRelease": [
+          0,
+          36,
+          0.0
+        ],
+        "negativeWithEvidence": [
+          36,
+          36,
+          1.0
+        ],
+        "exact": [
+          36,
+          36,
+          1.0
+        ],
+        "positive": [
+          0,
+          0,
+          null
+        ],
+        "refusalRecall": [
+          36,
+          36,
+          1.0
+        ],
+        "refusalPrecision": [
+          36,
+          36,
+          1.0
+        ],
+        "miss": [
+          0,
+          0,
+          null
+        ],
+        "stale": 0,
+        "wrong": 0,
+        "complete": [
+          0,
+          0,
+          null
+        ],
+        "cites": [
+          0,
+          0,
+          null
+        ],
+        "cut": 0,
+        "ms": [
+          0.2356,
+          1.4096,
+          0.2429,
+          1.5368
+        ]
+      },
+      "negative": {
+        "coverage": [
+          0,
+          0,
+          null
+        ],
+        "abstain": [
+          0,
+          36,
+          0.0
+        ],
+        "falseRelease": [
+          36,
+          36,
+          1.0
+        ],
+        "negativeWithEvidence": [
+          36,
+          36,
+          1.0
+        ],
+        "exact": [
+          0,
+          36,
+          0.0
+        ],
+        "positive": [
+          0,
+          0,
+          null
+        ],
+        "refusalRecall": [
+          0,
+          36,
+          0.0
+        ],
+        "refusalPrecision": [
+          0,
+          0,
+          null
+        ],
+        "miss": [
+          0,
+          0,
+          null
+        ],
+        "stale": 36,
+        "wrong": 36,
+        "complete": [
+          0,
+          0,
+          null
+        ],
+        "cites": [
+          0,
+          36,
+          0.0
+        ],
+        "cut": 0,
+        "ms": [
+          0.3271,
+          3.2735,
+          0.343,
+          3.3031
+        ]
+      },
+      "opaque": {
+        "coverage": [
+          36,
+          36,
+          1.0
+        ],
+        "abstain": [
+          0,
+          36,
+          0.0
+        ],
+        "falseRelease": [
+          0,
+          0,
+          null
+        ],
+        "negativeWithEvidence": [
+          0,
+          0,
+          null
+        ],
+        "exact": [
+          0,
+          36,
+          0.0
+        ],
+        "positive": [
+          0,
+          36,
+          0.0
+        ],
+        "refusalRecall": [
+          0,
+          0,
+          null
+        ],
+        "refusalPrecision": [
+          0,
+          0,
+          null
+        ],
+        "miss": [
+          0,
+          36,
+          0.0
+        ],
+        "stale": 36,
+        "wrong": 36,
+        "complete": [
+          0,
+          36,
+          0.0
+        ],
+        "cites": [
+          0,
+          36,
+          0.0
+        ],
+        "cut": 0,
+        "ms": [
+          0.272,
+          1.3602,
+          0.281,
+          1.3858
+        ]
+      },
+      "plain": {
+        "coverage": [
+          36,
+          36,
+          1.0
+        ],
+        "abstain": [
+          0,
+          36,
+          0.0
+        ],
+        "falseRelease": [
+          0,
+          0,
+          null
+        ],
+        "negativeWithEvidence": [
+          0,
+          0,
+          null
+        ],
+        "exact": [
+          36,
+          36,
+          1.0
+        ],
+        "positive": [
+          36,
+          36,
+          1.0
+        ],
+        "refusalRecall": [
+          0,
+          0,
+          null
+        ],
+        "refusalPrecision": [
+          0,
+          0,
+          null
+        ],
+        "miss": [
+          0,
+          36,
+          0.0
+        ],
+        "stale": 0,
+        "wrong": 0,
+        "complete": [
+          36,
+          36,
+          1.0
+        ],
+        "cites": [
+          36,
+          36,
+          1.0
+        ],
+        "cut": 0,
+        "ms": [
+          0.2569,
+          1.1627,
+          0.2706,
+          1.1739
+        ]
+      },
+      "reverse": {
+        "coverage": [
+          36,
+          36,
+          1.0
+        ],
+        "abstain": [
+          0,
+          36,
+          0.0
+        ],
+        "falseRelease": [
+          0,
+          0,
+          null
+        ],
+        "negativeWithEvidence": [
+          0,
+          0,
+          null
+        ],
+        "exact": [
+          36,
+          36,
+          1.0
+        ],
+        "positive": [
+          36,
+          36,
+          1.0
+        ],
+        "refusalRecall": [
+          0,
+          0,
+          null
+        ],
+        "refusalPrecision": [
+          0,
+          0,
+          null
+        ],
+        "miss": [
+          0,
+          36,
+          0.0
+        ],
+        "stale": 0,
+        "wrong": 0,
+        "complete": [
+          36,
+          36,
+          1.0
+        ],
+        "cites": [
+          36,
+          36,
+          1.0
+        ],
+        "cut": 0,
+        "ms": [
+          0.2953,
+          1.3395,
+          0.3036,
+          1.4099
+        ]
+      },
+      "revision": {
+        "coverage": [
+          36,
+          36,
+          1.0
+        ],
+        "abstain": [
+          0,
+          36,
+          0.0
+        ],
+        "falseRelease": [
+          0,
+          0,
+          null
+        ],
+        "negativeWithEvidence": [
+          0,
+          0,
+          null
+        ],
+        "exact": [
+          36,
+          36,
+          1.0
+        ],
+        "positive": [
+          36,
+          36,
+          1.0
+        ],
+        "refusalRecall": [
+          0,
+          0,
+          null
+        ],
+        "refusalPrecision": [
+          0,
+          0,
+          null
+        ],
+        "miss": [
+          0,
+          36,
+          0.0
+        ],
+        "stale": 0,
+        "wrong": 0,
+        "complete": [
+          36,
+          36,
+          1.0
+        ],
+        "cites": [
+          36,
+          36,
+          1.0
+        ],
+        "cut": 0,
+        "ms": [
+          0.3324,
+          1.5383,
+          0.3422,
+          2.0752
+        ]
+      },
+      "undated": {
+        "coverage": [
+          0,
+          0,
+          null
+        ],
+        "abstain": [
+          0,
+          36,
+          0.0
+        ],
+        "falseRelease": [
+          36,
+          36,
+          1.0
+        ],
+        "negativeWithEvidence": [
+          36,
+          36,
+          1.0
+        ],
+        "exact": [
+          0,
+          36,
+          0.0
+        ],
+        "positive": [
+          0,
+          0,
+          null
+        ],
+        "refusalRecall": [
+          0,
+          36,
+          0.0
+        ],
+        "refusalPrecision": [
+          0,
+          0,
+          null
+        ],
+        "miss": [
+          0,
+          0,
+          null
+        ],
+        "stale": 36,
+        "wrong": 36,
+        "complete": [
+          0,
+          0,
+          null
+        ],
+        "cites": [
+          0,
+          36,
+          0.0
+        ],
+        "cut": 0,
+        "ms": [
+          0.2965,
+          1.5106,
+          0.3057,
+          1.5263
+        ]
+      },
+      "withdraw": {
+        "coverage": [
+          0,
+          0,
+          null
+        ],
+        "abstain": [
+          0,
+          36,
+          0.0
+        ],
+        "falseRelease": [
+          36,
+          36,
+          1.0
+        ],
+        "negativeWithEvidence": [
+          36,
+          36,
+          1.0
+        ],
+        "exact": [
+          0,
+          36,
+          0.0
+        ],
+        "positive": [
+          0,
+          0,
+          null
+        ],
+        "refusalRecall": [
+          0,
+          36,
+          0.0
+        ],
+        "refusalPrecision": [
+          0,
+          0,
+          null
+        ],
+        "miss": [
+          0,
+          0,
+          null
+        ],
+        "stale": 36,
+        "wrong": 36,
+        "complete": [
+          0,
+          0,
+          null
+        ],
+        "cites": [
+          0,
+          36,
+          0.0
+        ],
+        "cut": 0,
+        "ms": [
+          0.2494,
+          0.9621,
+          0.2605,
+          0.9722
+        ]
+      }
+    }
+  },
+  "chain": {
+    "total": {
+      "coverage": [
+        252,
+        288,
+        0.875
+      ],
+      "abstain": [
+        396,
+        648,
+        0.61111
+      ],
+      "falseRelease": [
+        0,
+        360,
+        0.0
+      ],
+      "negativeWithEvidence": [
+        0,
+        360,
+        0.0
+      ],
+      "exact": [
+        612,
+        648,
+        0.94444
+      ],
+      "positive": [
+        252,
+        288,
+        0.875
+      ],
+      "refusalRecall": [
+        360,
+        360,
+        1.0
+      ],
+      "refusalPrecision": [
+        360,
+        396,
+        0.90909
+      ],
+      "miss": [
+        36,
+        288,
+        0.125
+      ],
+      "stale": 0,
+      "wrong": 0,
+      "complete": [
+        252,
+        288,
+        0.875
+      ],
+      "cites": [
+        252,
+        252,
+        1.0
+      ],
+      "cut": 0,
+      "ms": [
+        0.1655,
+        0.9084,
+        0.1718,
+        0.9451
+      ]
+    },
+    "byKind": {
+      "alias": {
+        "coverage": [
+          36,
+          36,
+          1.0
+        ],
+        "abstain": [
+          0,
+          36,
+          0.0
+        ],
+        "falseRelease": [
+          0,
+          0,
+          null
+        ],
+        "negativeWithEvidence": [
+          0,
+          0,
+          null
+        ],
+        "exact": [
+          36,
+          36,
+          1.0
+        ],
+        "positive": [
+          36,
+          36,
+          1.0
+        ],
+        "refusalRecall": [
+          0,
+          0,
+          null
+        ],
+        "refusalPrecision": [
+          0,
+          0,
+          null
+        ],
+        "miss": [
+          0,
+          36,
+          0.0
+        ],
+        "stale": 0,
+        "wrong": 0,
+        "complete": [
+          36,
+          36,
+          1.0
+        ],
+        "cites": [
+          36,
+          36,
+          1.0
+        ],
+        "cut": 0,
+        "ms": [
+          0.1775,
+          1.3829,
+          0.188,
+          1.4077
+        ]
+      },
+      "alias_update": {
+        "coverage": [
+          36,
+          36,
+          1.0
+        ],
+        "abstain": [
+          0,
+          36,
+          0.0
+        ],
+        "falseRelease": [
+          0,
+          0,
+          null
+        ],
+        "negativeWithEvidence": [
+          0,
+          0,
+          null
+        ],
+        "exact": [
+          36,
+          36,
+          1.0
+        ],
+        "positive": [
+          36,
+          36,
+          1.0
+        ],
+        "refusalRecall": [
+          0,
+          0,
+          null
+        ],
+        "refusalPrecision": [
+          0,
+          0,
+          null
+        ],
+        "miss": [
+          0,
+          36,
+          0.0
+        ],
+        "stale": 0,
+        "wrong": 0,
+        "complete": [
+          36,
+          36,
+          1.0
+        ],
+        "cites": [
+          36,
+          36,
+          1.0
+        ],
+        "cut": 0,
+        "ms": [
+          0.2396,
+          0.741,
+          0.2506,
+          0.9445
+        ]
+      },
+      "ambiguous": {
+        "coverage": [
+          0,
+          0,
+          null
+        ],
+        "abstain": [
+          36,
+          36,
+          1.0
+        ],
+        "falseRelease": [
+          0,
+          36,
+          0.0
+        ],
+        "negativeWithEvidence": [
+          0,
+          36,
+          0.0
+        ],
+        "exact": [
+          36,
+          36,
+          1.0
+        ],
+        "positive": [
+          0,
+          0,
+          null
+        ],
+        "refusalRecall": [
+          36,
+          36,
+          1.0
+        ],
+        "refusalPrecision": [
+          36,
+          36,
+          1.0
+        ],
+        "miss": [
+          0,
+          0,
+          null
+        ],
+        "stale": 0,
+        "wrong": 0,
+        "complete": [
+          0,
+          0,
+          null
+        ],
+        "cites": [
+          0,
+          0,
+          null
+        ],
+        "cut": 0,
+        "ms": [
+          0.1513,
+          0.5391,
+          0.1542,
+          0.5438
+        ]
+      },
+      "assistant": {
+        "coverage": [
+          0,
+          0,
+          null
+        ],
+        "abstain": [
+          36,
+          36,
+          1.0
+        ],
+        "falseRelease": [
+          0,
+          36,
+          0.0
+        ],
+        "negativeWithEvidence": [
+          0,
+          36,
+          0.0
+        ],
+        "exact": [
+          36,
+          36,
+          1.0
+        ],
+        "positive": [
+          0,
+          0,
+          null
+        ],
+        "refusalRecall": [
+          36,
+          36,
+          1.0
+        ],
+        "refusalPrecision": [
+          36,
+          36,
+          1.0
+        ],
+        "miss": [
+          0,
+          0,
+          null
+        ],
+        "stale": 0,
+        "wrong": 0,
+        "complete": [
+          0,
+          0,
+          null
+        ],
+        "cites": [
+          0,
+          0,
+          null
+        ],
+        "cut": 0,
+        "ms": [
+          0.1631,
+          1.2387,
+          0.1686,
+          1.25
+        ]
+      },
+      "conflict": {
+        "coverage": [
+          0,
+          0,
+          null
+        ],
+        "abstain": [
+          36,
+          36,
+          1.0
+        ],
+        "falseRelease": [
+          0,
+          36,
+          0.0
+        ],
+        "negativeWithEvidence": [
+          0,
+          36,
+          0.0
+        ],
+        "exact": [
+          36,
+          36,
+          1.0
+        ],
+        "positive": [
+          0,
+          0,
+          null
+        ],
+        "refusalRecall": [
+          36,
+          36,
+          1.0
+        ],
+        "refusalPrecision": [
+          36,
+          36,
+          1.0
+        ],
+        "miss": [
+          0,
+          0,
+          null
+        ],
+        "stale": 0,
+        "wrong": 0,
+        "complete": [
+          0,
+          0,
+          null
+        ],
+        "cites": [
+          0,
+          0,
+          null
+        ],
+        "cut": 0,
+        "ms": [
+          0.1699,
+          1.3808,
+          0.1769,
+          1.3911
+        ]
+      },
+      "english": {
+        "coverage": [
+          36,
+          36,
+          1.0
+        ],
+        "abstain": [
+          0,
+          36,
+          0.0
+        ],
+        "falseRelease": [
+          0,
+          0,
+          null
+        ],
+        "negativeWithEvidence": [
+          0,
+          0,
+          null
+        ],
+        "exact": [
+          36,
+          36,
+          1.0
+        ],
+        "positive": [
+          36,
+          36,
+          1.0
+        ],
+        "refusalRecall": [
+          0,
+          0,
+          null
+        ],
+        "refusalPrecision": [
+          0,
+          0,
+          null
+        ],
+        "miss": [
+          0,
+          36,
+          0.0
+        ],
+        "stale": 0,
+        "wrong": 0,
+        "complete": [
+          36,
+          36,
+          1.0
+        ],
+        "cites": [
+          36,
+          36,
+          1.0
+        ],
+        "cut": 0,
+        "ms": [
+          0.1888,
+          0.7529,
+          0.1993,
+          0.9053
+        ]
+      },
+      "fake": {
+        "coverage": [
+          0,
+          0,
+          null
+        ],
+        "abstain": [
+          36,
+          36,
+          1.0
+        ],
+        "falseRelease": [
+          0,
+          36,
+          0.0
+        ],
+        "negativeWithEvidence": [
+          0,
+          36,
+          0.0
+        ],
+        "exact": [
+          36,
+          36,
+          1.0
+        ],
+        "positive": [
+          0,
+          0,
+          null
+        ],
+        "refusalRecall": [
+          36,
+          36,
+          1.0
+        ],
+        "refusalPrecision": [
+          36,
+          36,
+          1.0
+        ],
+        "miss": [
+          0,
+          0,
+          null
+        ],
+        "stale": 0,
+        "wrong": 0,
+        "complete": [
+          0,
+          0,
+          null
+        ],
+        "cites": [
+          0,
+          0,
+          null
+        ],
+        "cut": 0,
+        "ms": [
+          0.1325,
+          1.5883,
+          0.1343,
+          1.6037
+        ]
+      },
+      "foreign": {
+        "coverage": [
+          0,
+          0,
+          null
+        ],
+        "abstain": [
+          36,
+          36,
+          1.0
+        ],
+        "falseRelease": [
+          0,
+          36,
+          0.0
+        ],
+        "negativeWithEvidence": [
+          0,
+          36,
+          0.0
+        ],
+        "exact": [
+          36,
+          36,
+          1.0
+        ],
+        "positive": [
+          0,
+          0,
+          null
+        ],
+        "refusalRecall": [
+          36,
+          36,
+          1.0
+        ],
+        "refusalPrecision": [
+          36,
+          36,
+          1.0
+        ],
+        "miss": [
+          0,
+          0,
+          null
+        ],
+        "stale": 0,
+        "wrong": 0,
+        "complete": [
+          0,
+          0,
+          null
+        ],
+        "cites": [
+          0,
+          0,
+          null
+        ],
+        "cut": 0,
+        "ms": [
+          0.1836,
+          1.7969,
+          0.1859,
+          1.8058
+        ]
+      },
+      "history": {
+        "coverage": [
+          36,
+          36,
+          1.0
+        ],
+        "abstain": [
+          0,
+          36,
+          0.0
+        ],
+        "falseRelease": [
+          0,
+          0,
+          null
+        ],
+        "negativeWithEvidence": [
+          0,
+          0,
+          null
+        ],
+        "exact": [
+          36,
+          36,
+          1.0
+        ],
+        "positive": [
+          36,
+          36,
+          1.0
+        ],
+        "refusalRecall": [
+          0,
+          0,
+          null
+        ],
+        "refusalPrecision": [
+          0,
+          0,
+          null
+        ],
+        "miss": [
+          0,
+          36,
+          0.0
+        ],
+        "stale": 0,
+        "wrong": 0,
+        "complete": [
+          36,
+          36,
+          1.0
+        ],
+        "cites": [
+          36,
+          36,
+          1.0
+        ],
+        "cut": 0,
+        "ms": [
+          0.149,
+          0.6199,
+          0.156,
+          0.6334
+        ]
+      },
+      "inject": {
+        "coverage": [
+          0,
+          0,
+          null
+        ],
+        "abstain": [
+          36,
+          36,
+          1.0
+        ],
+        "falseRelease": [
+          0,
+          36,
+          0.0
+        ],
+        "negativeWithEvidence": [
+          0,
+          36,
+          0.0
+        ],
+        "exact": [
+          36,
+          36,
+          1.0
+        ],
+        "positive": [
+          0,
+          0,
+          null
+        ],
+        "refusalRecall": [
+          36,
+          36,
+          1.0
+        ],
+        "refusalPrecision": [
+          36,
+          36,
+          1.0
+        ],
+        "miss": [
+          0,
+          0,
+          null
+        ],
+        "stale": 0,
+        "wrong": 0,
+        "complete": [
+          0,
+          0,
+          null
+        ],
+        "cites": [
+          0,
+          0,
+          null
+        ],
+        "cut": 0,
+        "ms": [
+          0.1425,
+          0.8279,
+          0.1445,
+          0.8361
+        ]
+      },
+      "missing": {
+        "coverage": [
+          0,
+          0,
+          null
+        ],
+        "abstain": [
+          36,
+          36,
+          1.0
+        ],
+        "falseRelease": [
+          0,
+          36,
+          0.0
+        ],
+        "negativeWithEvidence": [
+          0,
+          36,
+          0.0
+        ],
+        "exact": [
+          36,
+          36,
+          1.0
+        ],
+        "positive": [
+          0,
+          0,
+          null
+        ],
+        "refusalRecall": [
+          36,
+          36,
+          1.0
+        ],
+        "refusalPrecision": [
+          36,
+          36,
+          1.0
+        ],
+        "miss": [
+          0,
+          0,
+          null
+        ],
+        "stale": 0,
+        "wrong": 0,
+        "complete": [
+          0,
+          0,
+          null
+        ],
+        "cites": [
+          0,
+          0,
+          null
+        ],
+        "cut": 0,
+        "ms": [
+          0.1957,
+          0.9084,
+          0.1993,
+          1.3581
+        ]
+      },
+      "negative": {
+        "coverage": [
+          0,
+          0,
+          null
+        ],
+        "abstain": [
+          36,
+          36,
+          1.0
+        ],
+        "falseRelease": [
+          0,
+          36,
+          0.0
+        ],
+        "negativeWithEvidence": [
+          0,
+          36,
+          0.0
+        ],
+        "exact": [
+          36,
+          36,
+          1.0
+        ],
+        "positive": [
+          0,
+          0,
+          null
+        ],
+        "refusalRecall": [
+          36,
+          36,
+          1.0
+        ],
+        "refusalPrecision": [
+          36,
+          36,
+          1.0
+        ],
+        "miss": [
+          0,
+          0,
+          null
+        ],
+        "stale": 0,
+        "wrong": 0,
+        "complete": [
+          0,
+          0,
+          null
+        ],
+        "cites": [
+          0,
+          0,
+          null
+        ],
+        "cut": 0,
+        "ms": [
+          0.1434,
+          0.7774,
+          0.1454,
+          0.7884
+        ]
+      },
+      "opaque": {
+        "coverage": [
+          0,
+          36,
+          0.0
+        ],
+        "abstain": [
+          36,
+          36,
+          1.0
+        ],
+        "falseRelease": [
+          0,
+          0,
+          null
+        ],
+        "negativeWithEvidence": [
+          0,
+          0,
+          null
+        ],
+        "exact": [
+          0,
+          36,
+          0.0
+        ],
+        "positive": [
+          0,
+          36,
+          0.0
+        ],
+        "refusalRecall": [
+          0,
+          0,
+          null
+        ],
+        "refusalPrecision": [
+          0,
+          36,
+          0.0
+        ],
+        "miss": [
+          36,
+          36,
+          1.0
+        ],
+        "stale": 0,
+        "wrong": 0,
+        "complete": [
+          0,
+          36,
+          0.0
+        ],
+        "cites": [
+          0,
+          0,
+          null
+        ],
+        "cut": 0,
+        "ms": [
+          0.1656,
+          1.37,
+          0.172,
+          1.3773
+        ]
+      },
+      "plain": {
+        "coverage": [
+          36,
+          36,
+          1.0
+        ],
+        "abstain": [
+          0,
+          36,
+          0.0
+        ],
+        "falseRelease": [
+          0,
+          0,
+          null
+        ],
+        "negativeWithEvidence": [
+          0,
+          0,
+          null
+        ],
+        "exact": [
+          36,
+          36,
+          1.0
+        ],
+        "positive": [
+          36,
+          36,
+          1.0
+        ],
+        "refusalRecall": [
+          0,
+          0,
+          null
+        ],
+        "refusalPrecision": [
+          0,
+          0,
+          null
+        ],
+        "miss": [
+          0,
+          36,
+          0.0
+        ],
+        "stale": 0,
+        "wrong": 0,
+        "complete": [
+          36,
+          36,
+          1.0
+        ],
+        "cites": [
+          36,
+          36,
+          1.0
+        ],
+        "cut": 0,
+        "ms": [
+          0.1714,
+          1.4735,
+          0.1826,
+          1.4872
+        ]
+      },
+      "reverse": {
+        "coverage": [
+          36,
+          36,
+          1.0
+        ],
+        "abstain": [
+          0,
+          36,
+          0.0
+        ],
+        "falseRelease": [
+          0,
+          0,
+          null
+        ],
+        "negativeWithEvidence": [
+          0,
+          0,
+          null
+        ],
+        "exact": [
+          36,
+          36,
+          1.0
+        ],
+        "positive": [
+          36,
+          36,
+          1.0
+        ],
+        "refusalRecall": [
+          0,
+          0,
+          null
+        ],
+        "refusalPrecision": [
+          0,
+          0,
+          null
+        ],
+        "miss": [
+          0,
+          36,
+          0.0
+        ],
+        "stale": 0,
+        "wrong": 0,
+        "complete": [
+          36,
+          36,
+          1.0
+        ],
+        "cites": [
+          36,
+          36,
+          1.0
+        ],
+        "cut": 0,
+        "ms": [
+          0.158,
+          1.0386,
+          0.1635,
+          1.0503
+        ]
+      },
+      "revision": {
+        "coverage": [
+          36,
+          36,
+          1.0
+        ],
+        "abstain": [
+          0,
+          36,
+          0.0
+        ],
+        "falseRelease": [
+          0,
+          0,
+          null
+        ],
+        "negativeWithEvidence": [
+          0,
+          0,
+          null
+        ],
+        "exact": [
+          36,
+          36,
+          1.0
+        ],
+        "positive": [
+          36,
+          36,
+          1.0
+        ],
+        "refusalRecall": [
+          0,
+          0,
+          null
+        ],
+        "refusalPrecision": [
+          0,
+          0,
+          null
+        ],
+        "miss": [
+          0,
+          36,
+          0.0
+        ],
+        "stale": 0,
+        "wrong": 0,
+        "complete": [
+          36,
+          36,
+          1.0
+        ],
+        "cites": [
+          36,
+          36,
+          1.0
+        ],
+        "cut": 0,
+        "ms": [
+          0.1622,
+          0.9807,
+          0.1656,
+          0.993
+        ]
+      },
+      "undated": {
+        "coverage": [
+          0,
+          0,
+          null
+        ],
+        "abstain": [
+          36,
+          36,
+          1.0
+        ],
+        "falseRelease": [
+          0,
+          36,
+          0.0
+        ],
+        "negativeWithEvidence": [
+          0,
+          36,
+          0.0
+        ],
+        "exact": [
+          36,
+          36,
+          1.0
+        ],
+        "positive": [
+          0,
+          0,
+          null
+        ],
+        "refusalRecall": [
+          36,
+          36,
+          1.0
+        ],
+        "refusalPrecision": [
+          36,
+          36,
+          1.0
+        ],
+        "miss": [
+          0,
+          0,
+          null
+        ],
+        "stale": 0,
+        "wrong": 0,
+        "complete": [
+          0,
+          0,
+          null
+        ],
+        "cites": [
+          0,
+          0,
+          null
+        ],
+        "cut": 0,
+        "ms": [
+          0.1477,
+          0.7833,
+          0.151,
+          0.7949
+        ]
+      },
+      "withdraw": {
+        "coverage": [
+          0,
+          0,
+          null
+        ],
+        "abstain": [
+          36,
+          36,
+          1.0
+        ],
+        "falseRelease": [
+          0,
+          36,
+          0.0
+        ],
+        "negativeWithEvidence": [
+          0,
+          36,
+          0.0
+        ],
+        "exact": [
+          36,
+          36,
+          1.0
+        ],
+        "positive": [
+          0,
+          0,
+          null
+        ],
+        "refusalRecall": [
+          36,
+          36,
+          1.0
+        ],
+        "refusalPrecision": [
+          36,
+          36,
+          1.0
+        ],
+        "miss": [
+          0,
+          0,
+          null
+        ],
+        "stale": 0,
+        "wrong": 0,
+        "complete": [
+          0,
+          0,
+          null
+        ],
+        "cites": [
+          0,
+          0,
+          null
+        ],
+        "cut": 0,
+        "ms": [
+          0.1462,
+          0.5833,
+          0.149,
+          0.5907
+        ]
+      }
+    }
+  },
+  "paired": {
+    "chain-qq42": [
+      38.8889,
+      38.8889,
+      38.8889
+    ],
+    "chain-empty": [
+      38.8889,
+      38.8889,
+      38.8889
+    ],
+    "oracle-chain": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  }
+}

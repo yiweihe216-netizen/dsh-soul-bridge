@@ -1,0 +1,1 @@
+Initial unpack default concurrency: 145/146; chain.test.mjs:26 expected two hits after migration, observed zero; reason not captured. Isolated 3/3 and unchanged default retry 146/146. Root cause undetermined.

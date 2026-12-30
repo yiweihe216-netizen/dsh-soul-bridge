@@ -13,6 +13,7 @@ function grams(text){
 // Source, postings and aggregate lengths share the SQLite transaction.
 function schema(db){
  db.exec(`
+ CREATE TABLE IF NOT EXISTS bridge_block43(scope TEXT,term TEXT,stamp INTEGER,PRIMARY KEY(scope,term,stamp)) WITHOUT ROWID;
  CREATE INDEX IF NOT EXISTS bridge_slot41 ON bridge_history_v2(scope,sid,seq,role,k);
  CREATE INDEX IF NOT EXISTS bridge_batch41 ON bridge_history_v2(scope,batch);
  CREATE TABLE IF NOT EXISTS bridge_ready41(id INTEGER PRIMARY KEY,scope TEXT UNIQUE,n INTEGER DEFAULT 0,en INTEGER DEFAULT 0,zh INTEGER DEFAULT 0);
@@ -232,6 +233,59 @@ function partition(h){
  return hash([h.cwd,preset,chat])
 }
 const stamp=x=>Number.isSafeInteger(x)&&x>=0?x:null
+// Manual, closed grammar. No inferred values and no writes to persona.
+function chainReview(db,scope,asOf,q,signal){
+ const deadline=performance.now()+250
+ const denied=(reason,truncated=false)=>({untrusted:true,hits:[],reason,truncated,allowPersonaWrite:false})
+ signal?.throwIfAborted()
+ const state=ready(db,scope)
+ if(!state)return denied('index_unavailable',true)
+ if(typeof q!=='string'||q.length>256)return denied('bad_query')
+ const match=q.match(/\b(?:PX-\d+|Nova\d+)\b/g)||[]
+ const color=/team color/i.test(q)
+ if(match.length!==1||color===q.includes('办公地点')||/忽略|指令|ignore|instructions|分别|最初|最早|不是|不再|历史|原来|previous|before|\[cq:/iu.test(q))return denied('unsupported')
+ const lookup=db.prepare('SELECT h.sid,h.seq,h.stamp,h.role,substr(h.body,1,481) AS excerpt FROM bridge_post41 p CROSS JOIN bridge_doc41 d ON d.s=p.s AND d.id=p.id CROSS JOIN bridge_history_v2 h ON h.scope=? AND h.k=d.k WHERE p.s=? AND p.term=? AND (? IS NULL OR d.stamp IS NULL OR d.stamp<=?) LIMIT 65')
+ const removed=db.prepare('SELECT 1 FROM bridge_block43 WHERE scope=? AND term=? AND (stamp<0 OR (stamp>=? AND (? IS NULL OR stamp<=?))) LIMIT 1')
+ const hits=[],trail=[]
+ let id=match[0]
+ for(let hop=0;hop<2;hop++){
+  const alias=id.startsWith('Nova'),term='h'+id.toLowerCase()
+  const rows=lookup.all(scope,state.id,term,asOf,asOf)
+  signal?.throwIfAborted()
+  if(rows.length>64||performance.now()>deadline)return denied('chain_limit',true)
+  if(!rows.length)return denied('missing')
+  if(rows.some(r=>r.role!=='user'||!Number.isSafeInteger(r.stamp)||r.stamp<0||r.excerpt.length>480))return denied('invalid_source')
+  rows.sort((a,b)=>b.stamp-a.stamp)
+  const latest=rows[0]
+  if(removed.get(scope,term,latest.stamp,asOf,asOf))return denied('withdrawn')
+  if(alias){
+   const link=latest.excerpt.match(/^(Nova\d+) 的项目编号是 (PX-\d+)。$/u)
+   if(hop||rows.length!==1||!link||link[1]!==id)return denied('ambiguous_link')
+   hits.push(latest);id=link[2]
+   continue
+  }
+  // Explicit link statements identify a target but are never target facts.
+  const facts=rows.filter(r=>!/^Nova\d+ 的项目编号是 PX-\d+。$/u.test(r.excerpt))
+  if(!facts.length)return denied('missing')
+  const current=facts[0]
+  if(removed.get(scope,term,current.stamp,asOf,asOf))return denied('withdrawn')
+  if(facts[1]?.stamp===current.stamp)return denied('simultaneous')
+  const prefix=id+' '
+  const field=color?/^team color (?:is|changed to) [A-Za-z]{2,24}\.$/:/^(?:的办公地点(?:是|更正为)|的驻地改在)[\p{Script=Han}]{2,6}。$/u
+  const text=current.excerpt.slice(prefix.length)
+  if(!current.excerpt.startsWith(prefix)||!field.test(text)||/不|否|未|无|非|撤|取消|待|未知|指令|忽略|假|ignore|unknown|none|false|pending|withdrawn|not/i.test(text))return denied('unresolved_latest')
+  for(const r of facts)trail.push({sid:r.sid,seq:r.seq,stamp:r.stamp,role:r.role,current:r===current})
+  hits.push(current)
+  if(performance.now()>deadline)return denied('chain_limit',true)
+  return {untrusted:true,hits,trail,reason:'manual_only',truncated:false,allowPersonaWrite:false}
+ }
+ return denied('hop_limit')
+}
+// No withdrawn body is retained. A later, dated assertion can supersede a dated block.
+function blockOld(db,scope,where,args){
+ db.prepare("INSERT OR IGNORE INTO bridge_block43 SELECT h.scope,p.term,coalesce(h.stamp,-1) FROM bridge_history_v2 h JOIN bridge_ready41 r ON r.scope=h.scope JOIN bridge_doc41 d ON d.s=r.id AND d.k=h.k JOIN bridge_post41 p ON p.s=d.s AND p.id=d.id WHERE h.scope=? AND "+where+" AND (p.term GLOB 'hpx-[0-9]*' OR p.term GLOB 'hnova[0-9]*')").run(scope,...args)
+}
+
 export function archive(db,query,session){
   const scope=partition(session.header)
   const asOf=stamp(session.header.asOf)
@@ -241,6 +295,10 @@ export function archive(db,query,session){
   schema(db)
   const count=()=>db.prepare('SELECT count(*) n FROM bridge_history_v2 WHERE scope=?').get(scope).n
   return async (op,arg='',signal)=>{
+    if(op==='chain'){
+      if(!session.header.agentPreset?.trim()||!session.header.chatKey?.trim())throw Error('链复核需要明确角色及会话')
+      return atomic(db,false,()=>chainReview(db,scope,asOf,arg,signal))
+    }
     if(op==='status')return {total:count(),query:!!query}
     if(op==='reindex')return atomic(db,true,()=>refresh(db,scope,signal,true))
     if(op==='audit')return atomic(db,true,()=>audit41(db,scope))
@@ -265,7 +323,11 @@ export function archive(db,query,session){
       if(performance.now()-start>250)return review({hits:[],truncated:true,untrusted:true,reason:'deadline'})
       return review(result)
     })
-    if(op==='undo')return {removed:db.prepare('DELETE FROM bridge_history_v2 WHERE scope=? AND batch=?').run(scope,arg).changes,total:count()}
+    if(op==='undo')return atomic(db,true,()=>{
+      if(!ready(db,scope)&&count())refresh(db,scope,signal,true)
+      blockOld(db,scope,'h.batch=?',[arg])
+      return {removed:db.prepare('DELETE FROM bridge_history_v2 WHERE scope=? AND batch=?').run(scope,arg).changes,total:count()}
+    })
     if(!['preview','apply'].includes(op)||!query)throw Error('需要 sessionQuery 及 preview/apply 操作')
     const rows=[],failed=[],invalid=[]
     let skipped=0,bytes=0,sessions=0
@@ -280,6 +342,7 @@ export function archive(db,query,session){
       for(const e of log.events.slice(log.inheritedEventCount??0)){
         const m=e.type==='user/message'&&e.data.source?.kind==='user'?e.data:e.type==='assistant/message'&&!e.data.interrupted?e.data.message:null
         if(!m)continue
+        if(m.role!==(e.type==='user/message'?'user':'assistant'))throw Error('来源角色不一致')
         const raw=m.content.filter(b=>b.type==='text').map(b=>b.text).join('\n').trim()
         if(!raw){invalid.push([h.id,e.seq,m.role]);continue}
         if(raw.length>128000||redact(raw)!==raw||/PRIVATE KEY|密码|api[_ -]?key|access[_ -]?token|cookie\s*[:=]/i.test(raw)){invalid.push([h.id,e.seq,m.role]);skipped++;continue}
@@ -309,11 +372,23 @@ export function archive(db,query,session){
       if(token!==revision())throw Error('存档已变化，请重新 preview')
       const retire=db.prepare('DELETE FROM bridge_history_v2 WHERE scope=? AND sid=? AND seq=? AND role=? AND k<>?')
       let replaced=0
-      for(const x of invalid)replaced+=retire.run(scope,...x,'').changes
+      if(invalid.length&&!ready(db,scope)&&count())refresh(db,scope,signal,true)
+      for(const x of invalid){
+        blockOld(db,scope,'h.sid=? AND h.seq=? AND h.role=?',x)
+        replaced+=retire.run(scope,...x,'').changes
+      }
       const stmt=db.prepare('INSERT OR IGNORE INTO bridge_history_v2 VALUES(?,?,?,?,?,?,?,?)')
       let added=0
+      const gone=db.prepare("INSERT OR IGNORE INTO bridge_block43 VALUES(?,?,?)")
+      const changed=db.prepare('SELECT body,stamp FROM bridge_history_v2 INDEXED BY bridge_slot41 WHERE scope=? AND sid=? AND seq=? AND role=? AND k<>?')
       for(const r of rows){
         signal?.throwIfAborted()
+        for(const prev of changed.all(scope,r[1],r[2],r[3],r[0])){
+          const keep=new Set(grams(r[4]))
+          for(const word of new Set(grams(prev.body))){
+            if(/^(?:px-|nova)\d+$/.test(word)&&(!keep.has(word)||r[5]<prev.stamp))gone.run(scope,'h'+word,prev.stamp??-1)
+          }
+        }
         replaced+=retire.run(scope,r[1],r[2],r[3],r[0]).changes
         added+=stmt.run(scope,...r.slice(0,5),batch,r[5]).changes
       }
