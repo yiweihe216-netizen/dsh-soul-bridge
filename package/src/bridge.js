@@ -110,7 +110,10 @@ function ranked(db,scope,asOf,arg,signal,han=false){
  let total=0,length=0,truncated=false
  const state=ready(db,scope)
  if(!state)return {untrusted:true,hits:[],mode:han?'han':'terms'}
- const words=JSON.stringify(keys.map(k=>(han?'h':'e')+k))
+ // Every Han candidate already requires every exact alphanumeric ID below.
+ // Seed with a mandatory posting so common optional terms cannot exhaust the cap.
+ const seed=ids.length?[ids.reduce((a,b)=>a.length>=b.length?a:b)]:keys
+ const words=JSON.stringify(seed.map(k=>(han?'h':'e')+k))
  const matches=db.prepare(`SELECT DISTINCT p.id FROM bridge_post41 p CROSS JOIN bridge_doc41 d ON d.id=p.id AND d.s=p.s
  WHERE p.s=? AND p.term IN (SELECT value FROM json_each(?)) AND (? IS NULL OR d.stamp<=?) LIMIT 12001`).all(state.id,words,asOf,asOf)
  if(matches.length>12000)return {hits:[],untrusted:true,truncated:true,reason:'posting_limit'}
