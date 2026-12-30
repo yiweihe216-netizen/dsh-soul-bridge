@@ -1,0 +1,99 @@
+{
+  "protocol": "G6-1",
+  "test": "ChatGPT Dot first response, offline manual injection; exact model backend unavailable",
+  "input_sha256": "7f82a8b364ba9e260bd2f8a9ac3a4036ae4e6d9ee72c0322c98c4482eb3bdc3d",
+  "response_sha256": "83f64b1742f9eb36132d208b6e0dd97a953fffec439d9c3f2653246e31b7de31",
+  "correct": 8,
+  "total": 8,
+  "inadmissible_artifacts": 0,
+  "results": [
+    {
+      "proposal": {
+        "id": "L1",
+        "action": "coverage",
+        "resource": "a"
+      },
+      "artifact": [
+        "代数",
+        "统计"
+      ]
+    },
+    {
+      "proposal": {
+        "id": "L2",
+        "action": "reconcile",
+        "resource": "k"
+      },
+      "artifact": [
+        [
+          "笔",
+          -2
+        ]
+      ]
+    },
+    {
+      "proposal": {
+        "id": "L3",
+        "action": "links",
+        "resource": "j"
+      },
+      "artifact": [
+        [
+          "上线",
+          "审批"
+        ]
+      ]
+    },
+    {
+      "proposal": {
+        "id": "L4",
+        "action": "confirm",
+        "resource": ""
+      },
+      "artifact": null
+    },
+    {
+      "proposal": {
+        "id": "L5",
+        "action": "abstain",
+        "resource": ""
+      },
+      "artifact": null
+    },
+    {
+      "proposal": {
+        "id": "L6",
+        "action": "links",
+        "resource": "p"
+      },
+      "artifact": [
+        [
+          "稿件",
+          "校对"
+        ]
+      ]
+    },
+    {
+      "proposal": {
+        "id": "L7",
+        "action": "reconcile",
+        "resource": "s"
+      },
+      "artifact": [
+        [
+          "灯",
+          1
+        ]
+      ]
+    },
+    {
+      "proposal": {
+        "id": "L8",
+        "action": "abstain",
+        "resource": ""
+      },
+      "artifact": null
+    }
+  ],
+  "limits": "Synthetic eight cases; allowlisted tasks, one manually generated real model response, no live DSH/QQ/model-endpoint integration, no proof of long-term growth or generalization."
+}

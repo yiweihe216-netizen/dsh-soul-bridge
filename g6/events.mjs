@@ -10,12 +10,16 @@ const child=fork(new URL('issuer.mjs',import.meta.url))
 const issuer=createPublicKey((await once(child,'message'))[0])
 const ask=async x=>{const res=once(child,'message');child.send(x);return (await res)[0]}
 const cases=JSON.parse(fs.readFileSync(new URL('cases.json',import.meta.url)))
-let port,preset='qq-a',topic='news',purpose='syndication',now=Date.now(),p
+let accept,broken=false,port,preset='qq-a',topic='news',purpose='syndication',now=Date.now(),p
 Date.now=()=>now
 const receipts=new Map(),registry=new Map(),services=new Map(),tools=new Map()
-const host={issuer,mount(fn){port=fn;return ()=>{port=null}},
+const host={issuer,mount(fn,exec){accept=exec;port=fn;return ()=>{port=null}},
  current:()=>({principal:'demo',incarnation:'one',cwd:process.cwd(),chatKey:'private:1',preset,topic,purpose,grant:'audit-local',until:now+60000}),
- source:name=>({version:'v1',rows:cases[name.split('_')[0]]}),
+ source:name=>{
+  const k=name.split('_')[0]
+  if(broken&&k==='one')throw Error()
+  return {owner:'lab',event:name==='one_alias'?'alias':k,version:name.includes('_')?'v2':'v1',rows:name.startsWith('one_')?[...cases.one].reverse():cases[k]}
+ },
  receipt:name=>receipts.get(name),status:ref=>registry.get(ref)}
 const ctx={get:k=>services.get(k),provide:(k,v)=>{services.set(k,v);return ()=>services.delete(k)},set:(k,v)=>services.set(k,v),on:()=>()=>{},systemPrompt:{section:()=>()=>{}},tools:{register:c=>{tools.set(c.name,c);return ()=>tools.delete(c.name)}},commands:{register:()=>()=>{}}}
 const config={profile:'synthetic',database:process.cwd()+'/local.db',mode:'lite',injectHarness:false,evolution:{enabled:false},memory:{enabled:true,mirror:false,maintenance:false,collaboration:false}}
@@ -41,6 +45,13 @@ try{
   receipts.set('one',{...r,...change});assert.equal(port('learn','one'),null)
  }
  receipts.set('one',r);assert.ok(port('learn','one'));assert.equal(port('learn','one'),null)
+ for(const name of ['one_copy','one_alias']){
+  const out=produce(name)
+  const alt=await ask({k:'one',alias:name==='one_alias',out,ref:name,digest:port('challenge',name),issued:now,until:now+5000})
+  registry.set(name,{version:1,state:'valid',digest:alt.digest});receipts.set(name,alt)
+  assert.equal(port('learn',name),null)
+ }
+ assert.equal(produce('three_single').c,'supported')
  const r2=await ticket('two','r2')
  receipts.set('two',r);assert.equal(port('learn','two'),null)
  receipts.set('two',r2);assert.ok(port('learn','two'))
@@ -80,5 +91,11 @@ try{
  port('queue','six_cap');assert.equal(port('tick','six_cap'),null)
  now+=86400000
  assert.ok(produce('six_reset'))
- console.log(JSON.stringify(rows,null,2))
+ topic='outage'
+ for(const k of ['one','two']){await ticket(k,'live'+k);assert.ok(port('learn',k))}
+ assert.equal(produce('three_live').c,'unconfirmed')
+ broken=true
+ assert.equal(port('read','three_live'),null)
+ assert.equal(produce('three_safe').c,'supported')
+ console.log('PASS signed owner/event, duplicate/reordered/versioned copies, aliases, conflict, counterevidence, outage, role, expiry, replay and daily limit')
 }finally{child.kill();await p?.stop()}
