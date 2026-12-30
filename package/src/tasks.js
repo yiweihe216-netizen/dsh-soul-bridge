@@ -1,3 +1,4 @@
+import {schedule} from './schedule.js'
 import {research} from './research.js'
 import {study8} from './study8.js'
 import {adaptation} from './adaptation.js'
@@ -30,8 +31,8 @@ export function mountTasks(db,roles,h,stopped){
  CREATE TABLE IF NOT EXISTS g6_jobs(scope TEXT,id TEXT,src TEXT,expires INTEGER,status TEXT,output TEXT,basis TEXT,PRIMARY KEY(scope,id));
  CREATE TABLE IF NOT EXISTS g6_log(seq INTEGER PRIMARY KEY,scope TEXT,id TEXT,event TEXT,digest TEXT);`)
  let live=true
- function scope(){
-  const {principal,cwd,preset,chatKey,incarnation,grant,until,topic,purpose}=h.current()
+ function scope(context=h.current()){
+  const {principal,cwd,preset,chatKey,incarnation,grant,until,topic,purpose}=context
   if(!live||stopped()||grant!=='audit-local'||![principal,preset,incarnation].every(id)||
     ![cwd,chatKey].every(x=>typeof x==='string'&&x.trim()===x&&x)||!Number.isSafeInteger(until)||Date.now()>=until)throw Error()
   const r=roles.get(preset)
@@ -168,7 +169,8 @@ export function mountTasks(db,roles,h,stopped){
  }
  const study=h.enableStudy===true?study8(db,h,key,scope):null
  const learn9=h.enableResearch===true?research(db,h,key,scope,layer):null
+ const queue=h.enableQueue===true?schedule(db,h,key,scope):null
  let detach
- try{detach=h.mount(call,accept,layer?.port,study?.port,learn9);if(typeof detach!=='function')throw Error()}catch{live=false;study?.close();throw Error('TASK_MOUNT_FAILED')}
- return ()=>{live=false;study?.close();try{detach()}catch{}}
+ try{detach=h.mount(call,accept,layer?.port,study?.port,learn9,queue?.port);if(typeof detach!=='function')throw Error()}catch{live=false;queue?.close();study?.close();throw Error('TASK_MOUNT_FAILED')}
+ return ()=>{live=false;queue?.close();study?.close();try{detach()}catch{}}
 }
