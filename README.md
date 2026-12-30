@@ -1,3 +1,5 @@
+# G2 离线机制 · bash learning/check.sh · 三类中两类通过，见 EXPERIMENTS.md
+
 # G1 自主成长离线试验 · 先读 HANDOFF.md，运行 bash cycle/check.sh
 
 # DSH Soul Bridge 5.0.0-qq.46 · 离线安全预览
@@ -8,12 +10,15 @@
 
 使用 Linux、Node 24、Python 3、bash、patch、tar 和 sha256sum，在隔离目录运行以下命令，无需 npm 或联网。
 
-    sha256sum --quiet -c SHA256SUMS
+    bash learning/check.sh
+    bash cycle/check.sh
     bash gate/check.sh
     bash gate/migrate.sh
     node --test --test-concurrency=2 package/tests/*.mjs *.test.mjs
     bash packet/run.sh
     node kernel/limits.mjs
     node kernel/process.mjs
+
+本公开预览仅保留分模块的复验锁文件，不发布完整归档的全量文件清单；完整 SHA256 记录保存在私人验收包。
 
 packet/run.sh 从 tgz 运行四组冻结输入，在临时目录生成逐题结果并校验。需要保留时先创建空目录并作为唯一参数传入。公开版去掉重复逐题记录，旧版本的独立评测与历史脚本需对应版本的完整包。gate/ 中为当前复验记录，其他历史文件仅供对照。
