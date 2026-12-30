@@ -62,7 +62,9 @@ test('registered /past and past_search use the same partition after stop and res
    assert.equal((await call('audit')).ready,true)
    if(i)assert.equal((await call('reindex')).indexed,3)
    assert.deepEqual((await call('chain PX-123 的办公地点在哪里？')).hits,[])
+   assert.deepEqual((await call('review PX-123 的办公地点在哪里？')).hits,[])
    const keyword='Where is my synthetic blue journal?'
+   const packet=await call("packet "+keyword);assert.equal(packet.allowAutomaticAnswer,false);assert.ok(packet.manual.some(r=>r.sid==="A"))
    const found=await call('find '+keyword)
    assert.equal(found.hits[0].sid,'A')
    assert.deepEqual(JSON.parse((await tools.get('past_search').execute({keyword},{agent})).text),await call('assess '+keyword))

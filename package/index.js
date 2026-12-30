@@ -1184,7 +1184,7 @@ export function apply(ctx, input = {}) {
       }
     }))
     disposers.push(ctx.commands.register({
-      name:'past',description:'历史迁移与查询',input:{hint:'status | audit | reindex | preview | apply TOKEN | find 人工复核 | chain 更正链复核 | review 实验复核 | assess 英文问题 | undo BATCH'},recordInput:false,
+      name:'past',description:'历史迁移与查询',input:{hint:'status | audit | reindex | preview | apply TOKEN | find 人工复核 | chain 更正链复核 | review 实验复核 | packet 人工证据包 | assess 英文问题 | undo BATCH'},recordInput:false,
       handler:trackedCommand(async ({agent,rawInput,signal})=>{
         try{
           const [op='status',...args]=String(rawInput??'').trim().split(/\s+/).filter(Boolean)

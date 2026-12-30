@@ -235,7 +235,7 @@ function partition(h){
 const stamp=x=>Number.isSafeInteger(x)&&x>=0?x:null
 // Manual, closed grammar. No inferred values and no writes to persona.
 // Experimental field-specific review. Never map a negative or unknown update to a prior value.
-function review44(db,scope,asOf,q,signal){
+function review44(db,scope,asOf,q,signal,trace){
  const start=performance.now()
  const deny=(reason,truncated=false)=>({untrusted:true,hits:[],reason,truncated,allowPersonaWrite:false})
  const stop=()=>{signal?.throwIfAborted();return performance.now()-start>250}
@@ -264,6 +264,7 @@ function review44(db,scope,asOf,q,signal){
   const rows=read.all(scope,state.id,term,asOf,asOf)
   if(stop())return deny('deadline',true)
   if(rows.length>64)return deny('candidate_limit',true)
+  trace?.(term,rows)
   if(!rows.length)return deny('missing')
   if(rows.some(r=>r.role!=='user'||r.excerpt.length>480||!Number.isSafeInteger(r.stamp)||r.stamp<0))return deny('invalid_source')
   if(entity.startsWith('Nova')){
@@ -290,6 +291,7 @@ function review44(db,scope,asOf,q,signal){
    candidates.push({row,valid:!unsafe&&positive.test(body)})
   }
   candidates.sort((a,b)=>b.row.stamp-a.row.stamp)
+  trace?.classify(candidates)
   const latest=candidates[0]
   if(!latest)return deny('missing_field')
   if(blocked(term,history?0:latest.row.stamp))return deny('withdrawn')
@@ -358,6 +360,46 @@ function blockOld(db,scope,where,args){
  db.prepare("INSERT OR IGNORE INTO bridge_block43 SELECT h.scope,p.term,coalesce(h.stamp,-1) FROM bridge_history_v2 h JOIN bridge_ready41 r ON r.scope=h.scope JOIN bridge_doc41 d ON d.s=r.id AND d.k=h.k JOIN bridge_post41 p ON p.s=d.s AND p.id=d.id WHERE h.scope=? AND "+where+" AND (p.term GLOB 'hpx-[0-9]*' OR p.term GLOB 'hnova[0-9]*')").run(scope,...args)
 }
 
+// Manual evidence envelope. No answer, model input or write path.
+function packet45(db,scope,asOf,q,signal){
+ signal?.throwIfAborted()
+ if(typeof q!=='string'||q.trim().length<2||q.length>256)throw Error('查询限 2 至 256 字符')
+ const start=performance.now(),rows=new Map(),terms=new Set()
+ const key=r=>hash([scope,r.sid,r.seq,r.role,r.stamp,r.excerpt])
+ const trace=(term,list)=>{
+  terms.add(term)
+  for(const row of list)rows.set(key(row),row)
+ }
+ const labels=new Map()
+ trace.classify=items=>{
+  for(const {row,valid} of items)labels.set(key(row),valid?'historical_unconfirmed':'unparsed')
+ }
+ const decision=review44(db,scope,asOf,q,signal,trace)
+ let reason=decision.reason,truncated=decision.truncated
+ if(reason==='ambiguous_query'&&!terms.size){
+  const result=ranked(db,scope,asOf,q,signal,/\p{Script=Han}/u.test(q))
+  truncated=!!result.truncated
+  reason=truncated?result.reason:'ranked_only'
+  for(const row of result.hits)rows.set(key(row),row)
+ }
+ const removed=db.prepare('SELECT 1 FROM bridge_block43 WHERE scope=? AND term=? AND (stamp<0 OR ? IS NULL OR stamp<=?) LIMIT 1')
+ const withdrawal=terms.size?([...terms].some(t=>removed.get(scope,t,asOf,asOf))?'marker_seen':'no_marker'):'unknown'
+ const visible=[...rows.values()].filter(x=>asOf===null||x.stamp!==null&&x.stamp<=asOf)
+ const bounded=visible.some(x=>x.excerpt.length>480)||visible.length>64
+ if(bounded){truncated=true;reason='packet_limit'}
+ const selected=new Set(decision.hits.map(key))
+ const manual=visible.sort((a,b)=>(b.stamp??Infinity)-(a.stamp??Infinity)||key(a).localeCompare(key(b))).map(r=>({
+  ref:key(r),sid:r.sid,seq:r.seq,role:r.role,stamp:r.stamp,excerpt:r.excerpt,
+  status:selected.has(key(r))?'parsed_candidate':r.stamp===null?'undated':labels.get(key(r))??'unverified'
+ }))
+ signal?.throwIfAborted()
+ if(performance.now()-start>250){truncated=true;reason='deadline'}
+ return {schema:'manual-evidence/1',scope,asOf,timeBasis:'session.createdAt',queryDigest:hash(q),
+  untrusted:true,allowPersonaWrite:false,allowAutomaticAnswer:false,hits:[],reason,truncated,
+  conflict:reason==='simultaneous'?'time_collision':reason==='ambiguous_alias'?'alias_uncertain':'unknown',
+  withdrawal,completeness:truncated?'discarded':visible.length!==rows.size?'undated_excluded':terms.size?'visited_postings_only':'top_ranked_only',
+  manual:truncated?[]:manual,parsedRefs:truncated?[]:decision.hits.map(key)}
+}
 export function archive(db,query,session){
   const scope=partition(session.header)
   const asOf=stamp(session.header.asOf)
@@ -367,6 +409,11 @@ export function archive(db,query,session){
   schema(db)
   const count=()=>db.prepare('SELECT count(*) n FROM bridge_history_v2 WHERE scope=?').get(scope).n
   return async (op,arg='',signal)=>{
+    if(op==='packet'){
+      const h=session.header
+      if(partition(h)!==scope||(h.asOf??null)!==asOf||![h.cwd,h.agentPreset,h.chatKey].every(v=>typeof v==='string'&&v.trim()&&v===v.trim()&&!/[\x00-\x1f]/.test(v)))throw Error('无效或变化的会话范围')
+      return atomic(db,false,()=>packet45(db,scope,asOf,arg,signal))
+    }
     if(op==='review'||op==='chain'){
       if(!session.header.agentPreset?.trim()||!session.header.chatKey?.trim())throw Error('链复核需要明确角色及会话')
       return atomic(db,false,()=>(op==='chain'?chainReview:review44)(db,scope,asOf,arg,signal))

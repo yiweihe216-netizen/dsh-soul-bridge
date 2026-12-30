@@ -1,0 +1,22 @@
+answers maxRSS KiB 87732
+arm n exact attempted stale falseAccept cut fullPositive positives citedGold citedTotal P50ms P95ms
+empty 576 192 0 0 0 0 0 384 0 0 0.001 0.005
+oracle 576 522 330 0 0 0 384 384 426 426 0.004 0.023
+find 576 471 338 55 2 0 333 384 331 386 0.949 3.782
+review 576 335 143 0 0 0 160 384 171 171 0.195 1.292
+packet 576 335 143 0 0 0 160 384 171 171 0.306 1.519
+manual incl unverified full 384 top5 379
+kind stage reason sources cutoff oracleCorrect findFull count
+alias withheld unresolved_latest 2 25 True False 34
+injection withheld uncertain_binding 1 25 True True 48
+mixed withheld unresolved_latest 1 25 True True 35
+english withheld unresolved_latest 1 25 False True 23
+update withheld unresolved_latest 1 25 False True 12
+english withheld unresolved_latest 1 25 True True 13
+update withheld unresolved_latest 1 25 True True 22
+timeline withheld unresolved_latest 2 25 True True 34
+english withheld unresolved_latest 1 25 False False 1
+english proxy manual_only 1 25 False True 8
+update proxy manual_only 1 25 False True 9
+update withheld unresolved_latest 1 25 True False 1
+update withheld unresolved_latest 1 25 False False 1

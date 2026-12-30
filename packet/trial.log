@@ -1,0 +1,10 @@
+trial maxRSS KiB 72668
+arm n exact attempted stale falseAccept cut fullPositive positives citedGold citedTotal P50ms P95ms
+empty 192 96 0 0 0 0 0 96 0 0 0.002 0.011
+oracle 192 180 84 0 0 0 96 96 120 120 0.003 0.031
+find 192 108 120 60 48 0 72 96 72 132 0.843 3.489
+review 192 180 84 0 0 0 84 96 120 120 0.215 1.05
+packet 192 180 84 0 0 0 84 96 120 120 0.326 2.288
+manual incl unverified full 96 top5 96
+kind stage reason sources cutoff oracleCorrect findFull count
+h7 withheld unresolved_latest 1 30 False True 12
