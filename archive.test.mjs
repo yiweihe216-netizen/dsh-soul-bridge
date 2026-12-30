@@ -59,6 +59,8 @@ test('registered /past and past_search use the same partition after stop and res
    const agent={session:{id:'live',header:{...header,cwd:tmp}}}
    const call=async rawInput=>{const r=await commands.get('past').handler({agent,rawInput});assert.equal(r.kind,'success',r.text);return JSON.parse(r.text)}
    if(!i)batch=(await call('apply '+(await call('preview')).token)).batch
+   assert.equal((await call('audit')).ready,true)
+   if(i)assert.equal((await call('reindex')).indexed,3)
    const keyword='Where is my synthetic blue journal?'
    const found=await call('find '+keyword)
    assert.equal(found.hits[0].sid,'A')
@@ -112,4 +114,78 @@ test('timeout, cancellation, truncated scan and multiline injection never releas
  assert.equal(r.truncated,true)
  assert.equal(r.evidence.allowPersonaWrite,false)
  assert.deepEqual(r.hits,[])
+})
+test('replacement, stale preview, corrupt posting, recovery, filtered text',async t=>{
+ const db=new DatabaseSync(':memory:');t.after(()=>db.close())
+ const rows=[sample('fixed',1,'old violet journal 星星'),sample('stable',2,'green ledger')]
+ const api=archive(db,query(rows),{header})
+ const apply=async()=>api('apply',(await api('preview')).token)
+ const initial=await apply()
+ assert.equal((await apply()).added,0)
+ const stale=(await api('preview')).token
+ rows[0].body='new orange journal 月亮'
+ const changed=await apply()
+ assert.equal(changed.replaced,1)
+ assert.equal(changed.total,2)
+ for(const q of ['violet','Where is my violet journal?','星星在哪里？'])assert.deepEqual((await api('find',q)).hits,[])
+ rows[0].body='old violet journal 星星'
+ await assert.rejects(api('apply',stale),/变化/)
+ assert.equal((await api('undo',initial.batch)).removed,1)
+ assert.equal((await api('find','月亮在哪里？')).hits.length,1)
+ db.exec("DELETE FROM bridge_post41 WHERE term='eorange'")
+ assert.equal((await api('audit')).errors,1)
+ assert.equal((await api('find','orange')).reason,'reindex_required')
+ await assert.rejects(api('reindex','',AbortSignal.abort()))
+ assert.equal((await api('find','orange')).truncated,true)
+ await api('reindex')
+ assert.equal((await api('audit')).ready,true)
+ rows[0].body='密码 placeholder'
+ assert.equal((await api('preview')).invalidated,1)
+ await apply()
+ assert.equal((await api('find','orange')).hits.length,0)
+ assert.equal((await api('undo',changed.batch)).removed,0)
+ assert.equal((await api('audit')).errors,0)
+})
+test('QQ40 migration failure stays invisible, cold rollback, strict scopes',async t=>{
+ const {archive:old}=await import('./kernel/baseline/package/src/bridge.js')
+ const dir=fs.mkdtempSync(path.join(os.tmpdir(),'upgrade41-')),file=dir+'/a'
+ t.after(()=>fs.rmSync(dir,{recursive:true,force:true}))
+ let db=new DatabaseSync(file)
+ const prev=old(db,query(records()),{header})
+ await prev('apply',(await prev('preview')).token)
+ db.close()
+ fs.copyFileSync(file,file+'.bak')
+ db=new DatabaseSync(file)
+ const api=archive(db,null,{header})
+ assert.equal((await api('find','synthetic')).reason,'reindex_required')
+ db.exec("CREATE TRIGGER fault41 BEFORE INSERT ON bridge_doc41 BEGIN SELECT RAISE(ABORT,'fault'); END")
+ await assert.rejects(api('reindex'),/fault/)
+ assert.equal((await api('find','synthetic')).truncated,true)
+ assert.equal((await api('status')).total,3)
+ db.exec('DROP TRIGGER fault41')
+ await api('reindex')
+ for(const patch of [{cwd:'/foreign'},{agentPreset:'qq-other'},{chatKey:'group:other'},{asOf:0}]){
+  const other=archive(db,null,{header:{...header,...patch}})
+  assert.deepEqual((await other('find','Which synthetic journal?')).hits,[])
+ }
+ assert.equal((await api('audit')).ready,true)
+ db.close()
+ db=new DatabaseSync(file+'.bak')
+ assert.equal((await old(db,null,{header})('find','synthetic')).hits.length,3)
+ db.close()
+})
+test('long requests and dense postings return explicit incomplete status',async t=>{
+ const db=new DatabaseSync(':memory:');t.after(()=>db.close())
+ const api=archive(db,query([sample('s',10,'synthetic blue journal')]),{header})
+ await api('apply',(await api('preview')).token)
+ const q=Array.from({length:129},(_,i)=>'word'+i).join(' ')+'?'
+ assert.equal((await api('find',q)).reason,'query_limit')
+ db.exec("WITH RECURSIVE n(i) AS (SELECT 1 UNION ALL SELECT i+1 FROM n WHERE i<12001) INSERT INTO bridge_history_v2 SELECT scope,'k'||i,'s'||i,1,role,body,batch,stamp+1 FROM bridge_history_v2,n")
+ assert.equal((await api('find','Where is the synthetic blue journal?')).reason,'reindex_required')
+ await api('reindex')
+ const r=await api('find','Where is the synthetic blue journal?')
+ assert.equal(r.reason,'posting_limit')
+ assert.deepEqual(r.hits,[])
+ const past=archive(db,null,{header:{...header,asOf:10}})
+ assert.deepEqual((await past('find','Where is the synthetic blue journal?')).hits.map(x=>x.sid),['s'])
 })

@@ -1,0 +1,48 @@
+kernel/control.jsonl 1000 write/open ms 75 0.35 db/peak/RSS MiB 0.43 0.43 77.8
+all 36 36 36 0 12.397 79.47
+zh 12 12 12 0 16.398 82.235
+en 12 12 12 0 13.166 66.191
+mix 12 12 12 0 9.526 79.47
+dense False 25.02 -
+kernel/control.jsonl 12000 write/open ms 702 2.28 db/peak/RSS MiB 4.96 4.96 323.38
+all 36 35 35 1 100.721 189.871
+zh 12 11 11 1 105.294 254.099
+en 12 12 12 0 100.898 189.871
+mix 12 12 12 0 77.49 128.638
+dense False 133.58 -
+kernel/control.jsonl 12001 write/open ms 698 2.84 db/peak/RSS MiB 4.96 4.96 300.27
+all 36 12 12 24 100.594 251.607
+zh 12 0 0 12 121.331 254.183
+en 12 0 0 12 120.472 251.607
+mix 12 12 12 0 84.631 172.965
+dense True 137.33 -
+kernel/control.jsonl 50000 write/open ms 4251 6.04 db/peak/RSS MiB 21.37 24.71 288.73
+all 36 3 3 30 251.093 360.267
+zh 12 0 0 12 250.841 360.267
+en 12 0 0 12 251.483 303.349
+mix 12 3 3 6 230.104 424.752
+dense True 266.79 -
+kernel/release.jsonl 1000 write/open ms 591 0.6 db/peak/RSS MiB 1.62 1.62 57.17
+all 36 36 36 0 0.399 3.43
+zh 12 12 12 0 0.399 3.43
+en 12 12 12 0 0.501 3.732
+mix 12 12 12 0 0.33 2.122
+dense False 62.2 -
+kernel/release.jsonl 12000 write/open ms 3420 1.79 db/peak/RSS MiB 17.42 18.97 112.96
+all 36 36 36 0 0.367 2.036
+zh 12 12 12 0 0.297 4.051
+en 12 12 12 0 0.36 2.036
+mix 12 12 12 0 0.39 1.083
+dense True 280.92 deadline
+kernel/release.jsonl 12001 write/open ms 2574 3.69 db/peak/RSS MiB 17.44 18.98 79.67
+all 36 36 36 0 0.406 2.619
+zh 12 12 12 0 0.406 2.055
+en 12 12 12 0 0.356 2.619
+mix 12 12 12 0 0.429 2.906
+dense True 9.69 posting_limit
+kernel/release.jsonl 50000 write/open ms 16486 5.4 db/peak/RSS MiB 74.11 80.55 140.14
+all 36 36 36 0 0.329 1.755
+zh 12 12 12 0 0.233 2.233
+en 12 12 12 0 0.513 1.755
+mix 12 12 12 0 0.305 0.674
+dense True 11.68 posting_limit
