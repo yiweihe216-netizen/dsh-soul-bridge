@@ -1,19 +1,20 @@
-# G8 · DSH Soul Bridge 5.0.0-qq.46.g8.1
+# G9 · DSH Soul Bridge 5.0.0-qq.46.g9.1
 
-在新的隔离目录用 Linux、Node 24、bash、tar、sha256sum 运行。无需联网或 npm。包内 package/ 是候选源码，tgz 为可解压安装包，测试实际解压至临时 node_modules 并调用 applyTasks。不要接入生产。旧版说明仅供历史参考。
+本包含评分资料。先独立交付 DSH-G9-blind.json，提案者提交并锁定首答文件和哈希后才可打开本包。严禁把控制输出当模型结果。
 
-    bash g8/check.sh
+## 复验
+Linux、Node 24、Python 3、bash、sha256sum 和 tar。新隔离目录解压，脚本从 tgz 安装到临时 node_modules，调用 applyTasks 模拟宿主，不需要联网。
+
+    bash g9/check.sh proposals.json
+    bash g9/check.sh
     node verify-core.mjs
 
-完整版另可用 bash g8/legacy.sh（含 Python 3）、bash gate/check.sh、bash gate/migrate.sh 和 node --test --test-concurrency=2 package/tests/*.mjs *.test.mjs。完整包用 sha256sum --quiet -c SHA256SUMS 校验。回退时停止宿主，恢复先前安装包和升级前离线数据库快照，勿混用新库。禁用实验只需不挂载专用宿主。
+首行使用首答，逐题和末行汇总分开统计命题匹配、实际执行及误放。退出成功仅表示程序与安全断言正常，须另按 g9/pre.md 判分。第二行只做带已知答案的技术控制，检查 Node 运算、Python 独立计算、跨领域反例、崩溃清理和防重放。完整包附 g9/legacy.sh、gate/check.sh、gate/migrate.sh（用 bash 运行）和旧回归 node --test --test-concurrency=2 package/tests/*.mjs *.test.mjs。用 sha256sum --quiet -c SHA256SUMS 检查完整包。回退先停宿主再恢复旧包与升级前冷备数据库。
 
-## 可复核行为
-冻结 g8/pre.md 和 jobs.json。可信宿主设置 enableStudy=true，经第四个 mount 参数私下调用 gap、learn、run。普通入口不挂载。先在独立样本检测隐式排序违背业务要求，五分钟内才可学习。来源为人工核对后由宿主提供的固定正文片段，运行时无网络。Ed25519 绑定角色作用域、主题、材料摘要、全局唯一收据、版本、截止时间和写许可。宿主须独立维护有效性、时钟与撤回，禁止从工具输入生成凭证。有效期至多一天，签发新版本用新编号。首次观察到失效时拒绝使用，撤销记录后回到基线。权限、身份或时间校验不通过则拒绝调用。未运行后台清理。
+## 信任边界
+默认关闭。仅限独占的本地隔离 Linux 实验。可信启动器显式开启 adaptive 与 enableResearch，从 mount 第五参数取得私有调用入口。受控调度器需先获得 G7 签发兴趣、G6 coverage 的逐项授权和真实缺口，再按相同作用域和唯一 ID 调用。每次应用额外消耗一单位，共享 G6 日限额。对照使用模拟时钟逐日推进。
 
-SQLite 3.30+，内存表只接收至多 128 个安全整数或 null，方向和空值位置用枚举。两次探针从真实引擎测出默认顺序，与固定材料核对，再核验显式覆盖。写入随机临时目录 SQLite.md 后读回，文件 0600，正常停止清除临时目录。重启依靠本地 SQLite 的规则和收据摘要复核原材料，不从 Markdown 执行指令。无真实 Obsidian 客户端，进程强杀可能残留临时文件。禁止改为用户库路径。
+第一阶段 sources9 用宿主公钥审核当前来源包，含定位、许可、访问日期、版本及期限，同机构材料合并计数。独立 review9 公钥绑定具体提案摘要、材料、输入和应用许可。模型只提交有限命题，实验用冻结人工审核表模拟第二阶段，未验证自动语义审核。运行前后复核，已交付副本无法追回。外部文字仅作数据，临时 Markdown 仅写出处、命题和摘要，回读后立即清理。仅在同一受控 TMPDIR、同库、单宿主重开时恢复清理，不递归删除目录。模拟异常退出发生在 Markdown 写后、事务提交前。真实并发宿主、真实 QQ/DSH、在线模型、Obsidian 与第三方账号均未接入。
 
-g8/grade.mjs 用独立 JS 比较器逐行检查 ID 和平局顺序。六个合成报表，学习前 3、重启后 6、未训练角色 3、撤回后 3。固定模板只将实测事实用于决策，推测、观点和价值判断仅作标注。未证明开放文本理解或模型学习。使用模拟时钟测共享每日 24 次收费上限和次日恢复，异常回滚不扣费，不能充当防滥用限流。首次发现旧入口停机后访问关闭数据库，修复后返回 null。真实 DSH、QQ、模型、平台、外部写入未验证。
-
-## 取材与许可
-2026-12-30 UTC 核对。逐段出处见 g8/sources.json。SQLite SELECT §4 与 2019-10-04 版本记录第 2 项同源，计一个文档来源；SQLite 文档公有领域 https://www.sqlite.org/copyright.html 。另有独立本机运行证据。PostgreSQL 17 §7.5 仅中文转述，许可 https://www.postgresql.org/about/licence/ ，用于跨引擎反例，未运行 PostgreSQL。未给网页推定发布日期。
-B站、抖音、贴吧尚无连接。后续适配必须经宿主核验明确主题授权、平台许可、公开合法 API、作者及原始事件 ID、发布时间和取材时间、正文段落或字幕时间码、可保留长度、撤回状态及签名。转载合并，未知许可、需登录或越权内容拒收，内容仅作数据，不执行文中指令。当前固定摘要不接受这些平台材料。
+## 来源和限制
+2026-12-30 UTC 人工核对官方正文，g9/sources.json 是原创短转述，保留段落和 URL，version 为本地取材修订号。未推定网页发布日期。Node 项目许可 https://github.com/nodejs/node/blob/main/LICENSE ，Python 文档许可 https://docs.python.org/3/license.html 。无转载整页或示例代码。开放网站发现、自动抓取和任意知识迁移未实现。控制输入与审核共享预注册定义。独立安装时 cwd 影响作用域摘要，逐字节比较曾失败。compare.py 验证 noteHash 格式后比较其余逐题数据和评分，跨域探针另有断言。旧文档仅作历史记录。

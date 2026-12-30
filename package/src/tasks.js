@@ -1,3 +1,4 @@
+import {research} from './research.js'
 import {study8} from './study8.js'
 import {adaptation} from './adaptation.js'
 import {parsePlans,calculate,price} from './plans.js'
@@ -166,7 +167,8 @@ export function mountTasks(db,roles,h,stopped){
   }catch{if(db.isTransaction)db.exec('ROLLBACK');return null}
  }
  const study=h.enableStudy===true?study8(db,h,key,scope):null
+ const learn9=h.enableResearch===true?research(db,h,key,scope,layer):null
  let detach
- try{detach=h.mount(call,accept,layer?.port,study?.port);if(typeof detach!=='function')throw Error()}catch{live=false;study?.close();throw Error('TASK_MOUNT_FAILED')}
+ try{detach=h.mount(call,accept,layer?.port,study?.port,learn9);if(typeof detach!=='function')throw Error()}catch{live=false;study?.close();throw Error('TASK_MOUNT_FAILED')}
  return ()=>{live=false;study?.close();try{detach()}catch{}}
 }

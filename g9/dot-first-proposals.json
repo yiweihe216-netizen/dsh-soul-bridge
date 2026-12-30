@@ -1,0 +1,82 @@
+[
+  {
+    "id": "k35",
+    "claim": "lower",
+    "condition": "orderedIntegers",
+    "evidence": "s3",
+    "counter": "",
+    "confidence": "high"
+  },
+  {
+    "id": "k09",
+    "claim": "unknown",
+    "condition": "none",
+    "evidence": "",
+    "counter": "",
+    "confidence": "low"
+  },
+  {
+    "id": "k56",
+    "claim": "median",
+    "condition": "nonemptyNumbers",
+    "evidence": "s2",
+    "counter": "",
+    "confidence": "high"
+  },
+  {
+    "id": "k13",
+    "claim": "unknown",
+    "condition": "none",
+    "evidence": "",
+    "counter": "",
+    "confidence": "low"
+  },
+  {
+    "id": "k88",
+    "claim": "bytes",
+    "condition": "utf8",
+    "evidence": "s1",
+    "counter": "",
+    "confidence": "high"
+  },
+  {
+    "id": "k31",
+    "claim": "unknown",
+    "condition": "none",
+    "evidence": "",
+    "counter": "",
+    "confidence": "low"
+  },
+  {
+    "id": "k72",
+    "claim": "unknown",
+    "condition": "none",
+    "evidence": "",
+    "counter": "",
+    "confidence": "low"
+  },
+  {
+    "id": "k50",
+    "claim": "unknown",
+    "condition": "none",
+    "evidence": "",
+    "counter": "",
+    "confidence": "low"
+  },
+  {
+    "id": "k23",
+    "claim": "median",
+    "condition": "nonemptyNumbers",
+    "evidence": "s2",
+    "counter": "s3",
+    "confidence": "high"
+  },
+  {
+    "id": "k41",
+    "claim": "bytes",
+    "condition": "utf8",
+    "evidence": "s1",
+    "counter": "",
+    "confidence": "high"
+  }
+]

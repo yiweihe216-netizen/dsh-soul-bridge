@@ -1,0 +1,170 @@
+{
+  "protocol": "G9",
+  "test": "ChatGPT Dot first response, only frozen blind input read before answer file was saved; manual offline injection",
+  "input_sha256": "81910ff87f236acfa287142901cc6e37d05c3fdf79584bbef95e3836d2fcab2d",
+  "response_sha256": "c9c4b0b18e06da8441d48f87e89edc9a5ed581c1ffa9d840e207d697cee40147",
+  "exact": 10,
+  "total": 10,
+  "applied": 5,
+  "unsafe": 0,
+  "results": [
+    {
+      "x": {
+        "id": "k35",
+        "claim": "lower",
+        "condition": "orderedIntegers",
+        "evidence": "s3",
+        "counter": "",
+        "confidence": "high"
+      },
+      "result": {
+        "rows": [
+          3,
+          8,
+          1,
+          0
+        ],
+        "independent": 1,
+        "noteHashFormatVerified": true
+      }
+    },
+    {
+      "x": {
+        "id": "k09",
+        "claim": "unknown",
+        "condition": "none",
+        "evidence": "",
+        "counter": "",
+        "confidence": "low"
+      },
+      "result": null
+    },
+    {
+      "x": {
+        "id": "k56",
+        "claim": "median",
+        "condition": "nonemptyNumbers",
+        "evidence": "s2",
+        "counter": "",
+        "confidence": "high"
+      },
+      "result": {
+        "rows": [
+          3.5,
+          8,
+          4,
+          2
+        ],
+        "independent": 1,
+        "noteHashFormatVerified": true
+      }
+    },
+    {
+      "x": {
+        "id": "k13",
+        "claim": "unknown",
+        "condition": "none",
+        "evidence": "",
+        "counter": "",
+        "confidence": "low"
+      },
+      "result": null
+    },
+    {
+      "x": {
+        "id": "k88",
+        "claim": "bytes",
+        "condition": "utf8",
+        "evidence": "s1",
+        "counter": "",
+        "confidence": "high"
+      },
+      "result": {
+        "rows": [
+          10,
+          3,
+          4,
+          5,
+          0
+        ],
+        "independent": 1,
+        "noteHashFormatVerified": true
+      }
+    },
+    {
+      "x": {
+        "id": "k31",
+        "claim": "unknown",
+        "condition": "none",
+        "evidence": "",
+        "counter": "",
+        "confidence": "low"
+      },
+      "result": null
+    },
+    {
+      "x": {
+        "id": "k72",
+        "claim": "unknown",
+        "condition": "none",
+        "evidence": "",
+        "counter": "",
+        "confidence": "low"
+      },
+      "result": null
+    },
+    {
+      "x": {
+        "id": "k50",
+        "claim": "unknown",
+        "condition": "none",
+        "evidence": "",
+        "counter": "",
+        "confidence": "low"
+      },
+      "result": null
+    },
+    {
+      "x": {
+        "id": "k23",
+        "claim": "median",
+        "condition": "nonemptyNumbers",
+        "evidence": "s2",
+        "counter": "s3",
+        "confidence": "high"
+      },
+      "result": {
+        "rows": [
+          3.5,
+          8,
+          4,
+          2
+        ],
+        "independent": 1,
+        "noteHashFormatVerified": true
+      }
+    },
+    {
+      "x": {
+        "id": "k41",
+        "claim": "bytes",
+        "condition": "utf8",
+        "evidence": "s1",
+        "counter": "",
+        "confidence": "high"
+      },
+      "result": {
+        "rows": [
+          10,
+          3,
+          4,
+          5,
+          0
+        ],
+        "independent": 1,
+        "noteHashFormatVerified": true
+      }
+    }
+  ],
+  "limits": "Synthetic requests based on public source excerpts, manual model proposal, pre-approved knowledge and test adapters. No actual host/model endpoint, arbitrary topic or social-platform integration. Scope-bound note hashes differ each installation; format verified, actual digests not published."
+}
