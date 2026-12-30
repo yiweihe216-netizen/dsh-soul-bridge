@@ -2,7 +2,7 @@ set -euo pipefail
 t=$(mktemp -d)
 trap 'rm -rf "$t"' EXIT
 mkdir -p "$t/node_modules/dsh-soul-bridge"
-tar -xzf *qq.46.g14.1.tgz -C "$t/node_modules/dsh-soul-bridge" --strip-components=1
+tar -xzf *qq.46.g16.1.tgz -C "$t/node_modules/dsh-soul-bridge" --strip-components=1
 cp g15/queue.mjs "$t/test.mjs"
 cd "$t";export HOME="$t" DSH_HOME="$t" TMPDIR="$t"
 node test.mjs setup

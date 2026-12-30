@@ -1,3 +1,4 @@
+import {method} from './method.js'
 import {dispatch} from './dispatch.js'
 import {schedule} from './schedule.js'
 import {research} from './research.js'
@@ -139,6 +140,7 @@ export function mountTasks(db,roles,h,stopped){
  }
  // Trusted host supplies immutable current goal, allowed action/resource and deadline.
  const layer=h.adaptive===true?adaptation(db,h,key,scope):null
+ const refine=h.enableMethod===true?method(db,h,key,layer):null
  function accept(raw){
   if(!live||stopped()||arguments.length!==1||typeof h.approved!=='function'||db.isTransaction)return null
   try{
@@ -161,7 +163,8 @@ export function mountTasks(db,roles,h,stopped){
    const meter=get('SELECT * FROM g6_meter WHERE day=?',day)
    if(meter.charges+c>24||meter.jobs>=32)throw Error()
    run('INSERT INTO g6_plans VALUES(?,?)',s,p.id)
-   const output=calculate(p,a.data)
+   const rawOutput=calculate(p,a.data)
+   const output=refine?refine(s,p,a.data,rawOutput):rawOutput
    if(scope()!==s||Date.now()>=a.until||Date.now()-now>250)throw Error()
    run('UPDATE g6_meter SET jobs=jobs+1,charges=charges+? WHERE day=?',c,day)
    run('INSERT INTO g6_log(scope,id,event,digest) VALUES(?,?,?,?)',s,p.id,p.action,hash(output))

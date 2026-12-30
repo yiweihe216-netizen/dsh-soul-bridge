@@ -69,5 +69,5 @@ export function adaptation(db,h,key,scope){
    db.exec('COMMIT');return result
   }catch{if(db.isTransaction)db.exec('ROLLBACK');return null}
  }
- return {port,choose}
+ return {port,choose,view,verified:s=>state(s).rows.filter(e=>e.kind==='verified').map(e=>e.id)}
 }
