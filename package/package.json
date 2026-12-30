@@ -1,6 +1,6 @@
 {
   "name": "dsh-soul-bridge",
-  "version": "5.0.0-qq.34",
+  "version": "5.0.0-qq.40",
   "description": "DSH Soul Bridge 5.0.0 local fork with preset-isolated companion role storage for QQ",
   "license": "MIT",
   "type": "module",

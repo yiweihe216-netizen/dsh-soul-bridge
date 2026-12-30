@@ -32,7 +32,7 @@ function recallNotes(root,query){
  }))
  const seen=new Set()
  const results=hits.sort((a,b)=>b.rank-a.rank).filter(x=>{
-  const key=x.side+' '+x.text
+  const key=x.source.split(' / ')[0]+' '+x.side+' '+x.text
   if(seen.has(key))return false
   seen.add(key);return true
  })

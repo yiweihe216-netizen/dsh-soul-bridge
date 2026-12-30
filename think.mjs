@@ -91,6 +91,7 @@ function pastView(root,file){
  if(last?.action!=='确认')return null
  const id=file.slice(0,-3)
  const bound={baseline:last.digest,revision:last.rev}
+ if(last.review?.scoped||last.review?.verdict==='P'||localStudy(root,false,plans=>plans[0]?.semantic?.scoped||plans[0]?.semantic?.verdict==='P',file))return {...bound,withheld:true}
  if(last.refs.some(ref=>/^src_[a-f0-9]{24}$/.test(ref))&&!book.trace(id,process.env.DSH_QQ_CLIPS_DIR).bonus){
   return {...bound,withheld:true}
  }

@@ -50,3 +50,11 @@ test('unrelated malformed or linked notes do not block a single topic or leak in
   await assert.rejects(think(root,'never',async()=>assert.fail(),file))
  }
 })
+test('manual contradiction remains explicit alongside missing verification on private current-view reply',async t=>{
+ const root=fixture(t),{book,name}=await prepare(root,2)
+ book.accept(name,book.inspect(name).token,'人工核对样本')
+ const [{body}]=await replay(root,{text:'查看当前观点 reading'})
+ assert.match(body,/未核原文/)
+ assert.match(body,/正反材料并存/)
+ assert.equal(book.trace('reading',root).bonus,0)
+})

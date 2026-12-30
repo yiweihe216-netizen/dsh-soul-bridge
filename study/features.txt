@@ -1,0 +1,24 @@
+// Transparent, offline linear probe. Never authorizes writes.
+const weights=[]
+const evidenceCut=55
+function features(arg,excerpt){
+ const q=arg.trim(),keys=[...new Set(tokens(q))],words=tokens(excerpt),pool=new Set(words)
+ const pairs=new Set(words.slice(1).map((w,j)=>words[j]+' '+w))
+ const count=keys.filter(x=>pool.has(x)).length
+ const adj=keys.slice(1).filter((w,j)=>pairs.has(keys[j]+' '+w)).length
+ const caps=q.split(/\s+/).slice(1).filter(x=>/^[A-Z]/.test(x)).flatMap(tokens)
+ const neg=/\b(no|none|never|except|not|nothing|only|least|without|neither|always|every|all|false|untrue)\b/i
+ const types=/^(?:how many|how much|when|what year|what date|what percentage|how long|how old)\b/i
+ return [1,keys.length/10,count/10,count/Math.max(1,keys.length),adj/Math.max(1,keys.length-1),
+  count===keys.length,keys.length-count===1,keys.length-count>=3,neg.test(q),neg.test(q)&&!neg.test(excerpt),
+  caps.length/5,caps.some(x=>!pool.has(x)),types.test(q),types.test(q)&&!/\d/.test(excerpt),
+  /^\s*who\b/i.test(q),/^what\b/i.test(q),/^which\b/i.test(q),/^where\b/i.test(q),/^why\b/i.test(q),
+  q.endsWith('?'),/^[a-z]/.test(q),q.length/100,words.length/100,
+  keys.some(x=>/\d/.test(x)&&!pool.has(x)),keys.filter(x=>x.length>6&&!pool.has(x)).length/4,
+  Math.max(0,...excerpt.split(/[.!?]/).map(s=>{const t=new Set(tokens(s));return keys.filter(x=>t.has(x)).length}))/Math.max(1,keys.length)
+ ].map(Number)
+}
+function predicted(arg,excerpt){
+ const values=features(arg,excerpt)
+ return Math.round(100/(1+Math.exp(-weights.reduce((a,w,i)=>a+w*values[i],0))))
+}

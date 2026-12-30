@@ -124,6 +124,13 @@ function beliefBook(root,owner,preset='qq-girlfriend'){
   return {added:diff(now,last.evidence),removed:diff(last.evidence,now)}
  }
  function plan(id){
+  const prior=read(id).at(-1)
+  if(prior?.action==='确认'){
+   const source=current(id)
+   if(source?.semantic.verdict==='P'&&source.name===prior.source){
+    return '疑似冲突，请对照来源 '+source.semantic.refs.join('、')+'。'+(prior.review?.decision==='保留分歧'?'已人工保留分歧。':'需在本地重新审核。')
+   }
+  }
   const delta=changes(id)
   if(!delta)return '缺少有效观点或材料。'
   if(delta.legacy)return '旧记录没有证据快照，需重新审核。'
@@ -162,7 +169,9 @@ function beliefBook(root,owner,preset='qq-girlfriend'){
   if(bound)check(bound[2]===parent,'复核基线已变化')
   const version=clipVersion(rows,process.env.DSH_QQ_CLIPS_DIR)
   if(version)check(lines[1].endsWith(' · 摘录版本 '+version),'摘录版本变化或旧稿未绑定，请重新起草')
-  return {id,claim,limit,clipVersion:version,evidence:snapshot(rows),refs:[...new Set(used.map(r=>r.ref))],source:source.name,name,parent,token:hash([md,scope,parent,source.name]).slice(0,20),md}
+  const review=source.semantic
+  if(review.scoped)check(review.refs?.every(ref=>used.some(x=>x.ref===ref)),'须逐项引用范围核对涉及的有效来源')
+  return {id,claim,limit,review,clipVersion:version,evidence:snapshot(rows),refs:[...new Set(used.map(r=>r.ref))],source:source.name,name,parent,token:hash([md,scope,parent,source.name,review]).slice(0,20),md}
  }
  function append(id,fields,parent,reason){
   check(typeof reason==='string'&&reason.trim().length>=4&&reason.length<=120&&!/[\r\n\u0000-\u001f]|https?:/iu.test(reason),'请提供4到120字的非敏感理由')
@@ -180,11 +189,19 @@ function beliefBook(root,owner,preset='qq-girlfriend'){
   publish(dir,file,JSON.stringify(record))
   return rev
  }
- function accept(name,token,reason){
+ function accept(name,token,reason,decision){
   const {id,md,parent,token:expected,...item}=inspect(name)
   check(token===expected,'审核码失效，请重读候选')
+  if(item.review.scoped&&item.review.verdict!=='P'){
+   check(item.review.verdict==='N'&&decision==='已核范围','需核对实体、日期和更正链，使用 accept-scoped')
+   item.review={...item.review,decision}
+  }
+  if(item.review.verdict==='P'){
+   check(decision==='保留分歧','疑似冲突待核，请核查来源并明确保留分歧，或修订材料重新起草')
+   item.review={...item.review,decision}
+  }
   const last=read(id).at(-1)
-  check(last?.candidateHash!==hash(md),'该判断已生效')
+  check(last?.candidateHash!==hash(md)||(item.review.verdict==='P'&&last.review?.decision!=='保留分歧'),'该判断已生效')
   return append(id,{action:'确认',...item,candidateHash:hash(md)},parent,reason)
  }
  function withdraw(id,rev,reason){
@@ -201,8 +218,10 @@ function beliefBook(root,owner,preset='qq-girlfriend'){
   const source=current(id)
   if(source?.name!==last.source)return '原材料已变化或缺失，第'+last.rev+'版待复核。'
   const rating=assess(id,clips,last,source)
-  if(rating.hold)return rating.label+'，暂停展示，待复核。'
-  return rating.label+'。人工确认的暂定观点，非事实认证。\n'+describe(last)+'\n局限：'+last.limit+'\n来源代号：'+last.refs.join('、')
+  const scopeNote=source.semantic.verdict==='N'?'；'+source.semantic.reason:''
+  const warning=rating.divided&&!rating.label.includes('正反')?'；正反材料并存，保留分歧':''
+  if(rating.hold)return rating.label+warning+'，暂停展示，待复核。'
+  return rating.label+warning+scopeNote+'。人工确认的暂定观点，非事实认证。\n'+describe(last)+'\n局限：'+last.limit+'\n来源代号：'+last.refs.join('、')
  }
  function restore(id,target,head,reason){
   const events=read(id),old=events[Number(target)-1],last=events.at(-1)
@@ -211,7 +230,8 @@ function beliefBook(root,owner,preset='qq-girlfriend'){
   const {claim,limit,refs,source,name,candidateHash,evidence}=old
   if(old.refs.some(r=>/^src_[a-f0-9]{24}$/.test(r)))check(old.clipVersion,'旧记录未绑定摘录版本，请重新起草审核')
   if(old.clipVersion)check(clipVersion(current(id).rows,process.env.DSH_QQ_CLIPS_DIR)===old.clipVersion,'摘录版本不匹配')
-  return append(id,{action:'确认',clipVersion:old.clipVersion,restoredFrom:old.rev,claim,limit,refs,source,name,candidateHash,evidence},last.digest,reason)
+  check(current(id).semantic.verdict!=='P'||old.review?.decision==='保留分歧','旧版冲突未复核')
+  return append(id,{action:'确认',review:old.review,clipVersion:old.clipVersion,restoredFrom:old.rev,claim,limit,refs,source,name,candidateHash,evidence},last.digest,reason)
  }
  function trace(id,clips,source=current(id)){
   const last=read(id).at(-1)
@@ -227,10 +247,12 @@ function beliefBook(root,owner,preset='qq-girlfriend'){
   }
   const missed=new Set(source.rows.filter(r=>r.side==='反例'&&!refs.includes(r.ref)).map(r=>r.ref))
   const matched=refs.length===last.refs.length&&refs.length>=2
-  const bonus=matched&&!missed.size?1:0
+  const bonus=matched&&!missed.size&&source.semantic?.verdict!=='P'&&!source.semantic?.scoped?1:0
   return {bonus,matched,missed:missed.size,text:[...(missed.size?['遗漏反例 '+missed.size+' 个来源，取消加分，请重新审核。']:[]),'第'+last.rev+'版 · 可追溯 '+refs.length+'/'+last.refs.length+'，仅核对文字。',...links].join('\n')}
  }
  function assess(id,clips,last,source){
+  if(source.semantic.scoped&&source.semantic.verdict!=='P'&&last.review?.decision!=='已核范围')return {hold:true,label:'范围未经确认',grade:'暂停',ratio:'待核'}
+  if(source.semantic.verdict==='P'&&last.review?.decision!=='保留分歧')return {hold:true,label:'疑似冲突未复核',grade:'暂停',ratio:'待核'}
   const audit=trace(id,clips,source)
   const needsClips=last.refs.some(r=>/^src_[a-f0-9]{24}$/.test(r))
   const covered=new Set(last.refs)
@@ -241,6 +263,7 @@ function beliefBook(root,owner,preset='qq-girlfriend'){
   const hold=missed||(needsClips&&!audit.matched)
   const label=missed?'反例未覆盖，取消加分':hold?'出处缺失、未核全或有歧义':!audit.matched?'仅人工审核，未核原文':divided?'正反并存，保留分歧':source.no?'仅反例，补查支持':'仅支持，主动找反例'
   const grade=hold?'暂停':!audit.matched?'未核':divided?'有争议':covered.size<total?'部分覆盖':'单向材料'
+  if(source.semantic.verdict==='P')return {hold,label:label+'；疑似冲突，人工保留分歧',grade:hold?'暂停':'有争议',checked:audit.matched,ratio:covered.size+'/'+total,divided}
   return {hold,label,grade,checked:audit.matched,ratio:covered.size+'/'+total,divided}
  }
  function layers(id,clips,preferences=[]){
@@ -250,15 +273,15 @@ function beliefBook(root,owner,preset='qq-girlfriend'){
   const visible=live&&!rating.hold
   const checked=rating?.checked
   const decision=live?rating.label+'；来源覆盖 '+rating.ratio+'；证据状态 '+rating.grade+(rating.divided?'；存在正反标注':''):'无当前判断'
-  if(typeof preferences==='function')preferences=visible?preferences(last.claim):[]
+  if(typeof preferences==='function')preferences=visible&&!source.semantic.scoped?preferences(last.claim):[]
   const pending=live&&source?.rows.filter(r=>r.side==='待核').length||0
   return ['事实层（本地记录） '+(checked?'引用文字全部匹配，真实性未定':'没有完整文字核对'),
-   '证据判断 '+decision,
+   '证据判断 '+decision+(live&&source.semantic.verdict==='N'?'；'+source.semantic.reason:''),
    '观点层 '+(visible?last.claim:live?'暂停展示，待复核':last?.action==='撤回'?'已撤回':last?'材料变化，暂停使用':'暂无确认'),
    '猜测层 待核 '+pending+' 条，不计为证据',
    '偏好层 '+(visible&&preferences.length?preferences.join('、'):'无匹配自述')].join('\n')
  }
- return {recoverWithdrawal:id=>checkedRead(id,true),layers,trace,inspect,accept,withdraw,read,report,restore,changes,plan}
+ return {scopeReview:id=>current(id)?.semantic??null,recoverWithdrawal:id=>checkedRead(id,true),layers,trace,inspect,accept,withdraw,read,report,restore,changes,plan}
 }
 // END embedded
 export {clipVersion,beliefBook,plainViewReply}
@@ -266,7 +289,10 @@ if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
  const [root,op,id,arg,reason]=process.argv.slice(2)
  try{
   const api=beliefBook(root,process.env.DSH_VIEW_OWNER,process.env.DSH_VIEW_PRESET||'qq-girlfriend')
-  if(op==='review'){const r=api.inspect(id);console.log(r.md+'\n审核码 '+r.token)}
+  if(op==='scope'){const s=api.scopeReview(id);console.log(JSON.stringify(s,null,2))}
+  else if(op==='review'){const r=api.inspect(id);console.log(r.md+'\n材料复核 '+JSON.stringify(r.review)+'\n审核码 '+r.token)}
+  else if(op==='accept-scoped')console.log('确认版本',api.accept(id,arg,reason,'已核范围'))
+  else if(op==='accept-disputed')console.log('确认版本',api.accept(id,arg,reason,'保留分歧'))
   else if(op==='accept')console.log('确认版本',api.accept(id,arg,reason))
   else if(op==='layers')console.log(api.layers(id,process.env.DSH_QQ_CLIPS_DIR))
   else if(op==='recover-withdrawal')console.log('已恢复撤回记录',api.recoverWithdrawal(id))

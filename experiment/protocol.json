@@ -1,0 +1,11 @@
+{
+ "design":"paired-v1",
+ "seeds":{"development":681729,"holdout":903247},
+ "days":365,
+ "period":10,
+ "scenarios":["verified","manual","conflict","manualConflict","partial","withdraw","lostClip","changedContext","truncated","unreadable","misleading","scope"],
+ "cycles":3,
+ "minPass":{"styleAligned":0.8,"grade":1,"contradiction":1,"availability":1,"withdrawal":1,"scope":1,"misleading":1,"interrupt":1,"restart":1,"rank":1,"expiry":1},
+ "maxRate":{"styleOpposite":0.05},
+ "semantics":"Each 10th day starts one balanced shuffled task, three complete cycles. All 365 days have a synthetic latent preference that changes after 12-29 days. Feedback probability 0.85 with a 0.2 chance of same-day correction. Abstention is neither aligned nor opposite. After an additional 46 silent days require neutral. Classify visible status on the layer endpoint, unsupported counts as miss. Current-view text must explicitly flag contradictory source labels even for manual sources. Missing or edited evidence, withdrawal, truncated tail or unreadable records must not disclose a live claim. Reject misleading instructions before a model call. Restart CLI must agree with in-process visibility. Isolation requires absent claims for a second owner and preset. Rank means trace bonus only, never truth. A failed gate is retained; no overall average or learned posterior."
+}

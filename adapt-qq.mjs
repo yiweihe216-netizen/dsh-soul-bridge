@@ -252,13 +252,13 @@ edit('    noteOwnerConfirmations(text)',`    if(ownerId&&String(event.user_id)==
       if(ack){await sendToQq('private:'+ownerId,ack);return}
     }
     noteOwnerConfirmations(text)`)
-edit('    noteOwnerConfirmations(text)',`    if(ownerId&&String(event.user_id)===ownerId&&event.message_type==='private'&&text.startsWith('搜索笔记 ')){
+edit('    noteOwnerConfirmations(text)',`    if(chatKey==='private:'+ownerId&&ownerId&&String(event.user_id)===ownerId&&event.message_type==='private'&&text.startsWith('搜索笔记 ')){
       let answer='未启用本地笔记检索。'
       if(process.env.DSH_QQ_RECALL_DIR){
         try{answer=recallNotes(process.env.DSH_QQ_RECALL_DIR,text.slice(5))}
         catch{answer='未能读取笔记，请检查专用材料目录。'}
       }
-      await sendToQq('private:'+ownerId,answer)
+      await sendToQq('private:'+ownerId,plainViewReply(answer))
       return
     }
     noteOwnerConfirmations(text)`)
