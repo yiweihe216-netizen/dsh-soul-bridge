@@ -72,10 +72,10 @@ function discoveryTick(root,state,owner,file,now=Date.now()){
   const rows=[...hits.values()].sort((a,b)=>a.url.localeCompare(b.url,'en'))
   const angles=new Set(rows.map(h=>h.angle))
   const question=angles.has('方法')&&angles.has('局限')?'相关方法在什么条件下可能失效？':angles.has('比较')?'不同做法是否使用了相同的比较标准？':'这些说法分别基于哪些原始材料？'
-  const version=sha(JSON.stringify([topic,rows.map(r=>[r.url,r.angle])])).slice(0,24)
+  const version=sha(JSON.stringify(['clip-v1',topic,rows.map(r=>[r.url,r.angle])])).slice(0,24)
   const name='lead-'+version+'.md',out=path.join(dir,name)
   if(fs.existsSync(out))continue
-  const content=['# '+topic+'：'+question,'只根据公开标题的关键词生成，未读取正文。下列链接可能互相转载，不能作为独立证据。','## 待核线索',...rows.map(h=>'- '+h.angle+' · '+h.url),'## 下一步','逐一打开原文，核对作者、时间、适用条件及引用关系。确认后另写材料，保留反例。','建议材料文件名为 idea-'+version+'.md。请将已核对的问题和来源放入材料目录。'].join('\n\n')+'\n'
+  const content=['# '+topic+'：'+question,'只根据公开标题的关键词生成，未读取正文。下列链接可能互相转载，不能作为独立证据。','## 待核线索',...rows.map(h=>'- '+h.angle+' · '+h.url+' · src_'+sha(sourceLink(h.url).base).slice(0,24)),'## 下一步','逐一打开原文，核对作者、时间、适用条件及引用关系。确认后另写材料，保留反例。','建议材料文件名为 idea-'+version+'.md。请将已核对的问题和来源放入材料目录。'].join('\n\n')+'\n'
   const tmp=path.join(dir,'.tmp-'+crypto.randomUUID())
   try{
    fs.writeFileSync(tmp,content,{flag:'wx',mode:0o600,flush:true})

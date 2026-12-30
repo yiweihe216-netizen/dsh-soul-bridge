@@ -1,3 +1,6 @@
+import {acquireWriter,writerStatus} from './writer-guard.mjs'
+import {ledger} from './outcomes.mjs'
+import {writingQueue} from './goals.mjs'
 import {beliefBook} from './beliefs.mjs'
 import fs from 'node:fs'
 import path from 'node:path'
@@ -57,14 +60,22 @@ export function rotate(ask){
   return think(root,model,ask,undefined,{get:()=>cursor,set:file=>{cursor=file}})
  }
 }
-function eligible(root,manual){
- return localStudy(root,false,plans=>plans.flatMap(p=>{
+function eligible(root,manual,stats={}){
+ const plansReady=localStudy(root,false,plans=>plans.flatMap(p=>{
   if(manual?p.file!==manual:!hasGoal(root,p.name))return []
   const rows=p.rows.filter(r=>r.side!=='待核')
-  if(new Set(rows.map(r=>r.ref)).size<2)return []
+  if(new Set(rows.map(r=>r.ref)).size<2){stats.short=true;return []}
   if(rows.length>24||JSON.stringify(rows).length>9000)return []
   return [{file:p.file,name:p.name,question:p.title.slice(2),rows}]
  }))
+ if(manual||process.env.DSH_QQ_WRITING!=='1')return plansReady
+ return writingQueue(root,process.env.DSH_VIEW_OWNER,process.env.DSH_VIEW_PRESET||'qq-girlfriend').flatMap(j=>{
+  const p=plansReady.find(q=>q.name===j.name)
+  if(!p)return []
+  const conflict=p.rows.some(r=>r.side==='反例')
+  if(j.form!==(conflict?'分歧对照':'条件分析')||!p.rows.some(r=>r.side==='支持'))return []
+  return [{...p,brief:conflict?'写一段对照短文，比较相反结果的适用条件，明确什么观察能区分两种解释。':'写一段条件分析，指出支持材料的共同限制，提出可能推翻结论的具体情境，明确其尚未发生。'}]
+ })
 }
 function hasGoal(root,name){
  try{
@@ -74,55 +85,87 @@ function hasGoal(root,name){
 }
 function pastView(root,file){
  if(process.env.DSH_THINK_REVISIT!=='1')return null
- const events=beliefBook(root,process.env.DSH_VIEW_OWNER,process.env.DSH_VIEW_PRESET||'qq-girlfriend').read(file.slice(0,-3))
+ const book=beliefBook(root,process.env.DSH_VIEW_OWNER,process.env.DSH_VIEW_PRESET||'qq-girlfriend')
+ const events=book.read(file.slice(0,-3))
  const last=events.at(-1)
- return last?.action==='确认'?{revision:last.rev,claim:last.claim,limit:last.limit}:null
+ return last?.action==='确认'?{source:last.source,baseline:last.digest,changes:book.changes(file.slice(0,-3)),revision:last.rev,claim:last.claim,limit:last.limit}:null
 }
 export async function think(root,model,ask,manual,rotation){
- const candidates=eligible(root,manual)
+ const stats={}
+ const candidates=eligible(root,manual,stats)
+ const history=process.env.DSH_THINK_LEARN==='1'?ledger(root):null
+ let cooling=false,legacy=false
  if(rotation){
   const i=candidates.findIndex(p=>p.file===rotation.get())
   if(i>=0)candidates.push(...candidates.splice(0,i+1))
  }
  const dir=path.join(root,'观点候选')
- if(!candidates.length)return '暂无合格材料'
+ if(!candidates.length)return history&&stats.short?'材料不足，至少需要两个不同来源代号':'暂无合格材料'
  if(!fs.existsSync(dir))fs.mkdirSync(dir,{mode:0o700})
  ok(fs.lstatSync(dir).isDirectory(),'输出目录无效')
  for(const p of candidates){
   const previous=pastView(root,p.file)
-  const input={question:p.question,sources:p.rows}
-  const id=digest([model,instructions,input,p.name]).slice(0,24)
+  if(!manual&&previous?.source===p.name&&!previous.changes?.legacy)continue
+  const input={question:p.question,sources:p.rows,...(p.brief?{writingBrief:p.brief}:{})}
+  const id=digest([model,instructions,input,p.name,previous?.baseline]).slice(0,24)
   const out=path.join(dir,p.file.slice(0,-3)+'-'+id+'.md')
   if(fs.existsSync(out))continue
   const lock=out+'.lock'
-  let fd
-  try{fd=fs.openSync(lock,'wx',0o600)}catch(e){if(e.code==='EEXIST')continue;throw e}
+  if(fs.lstatSync(lock,{throwIfNoEntry:false})){legacy=true;continue}
+  const release=acquireWriter(root)
+  if(!release)return '写作进程持锁，稍后再试'
+  let stage='',strategy
+  function record(result){
+   if(!history)return
+   try{history.save(id,strategy,result)}catch{console.error('复盘写入失败，请检查目录权限和容量。')}
+  }
   try{
    if(fs.existsSync(out))continue
+   const decision=history?.next(id)
+   if(decision?.wait){cooling=true;continue}
+   strategy=decision?.strategy||'常规'
+   if(strategy==='逐字引用')input.citationGuide='先从两个不同 ref 选择引文，有反例须覆盖。逐字复制对应 body 内的连续文字，不得改写或拼接，不确定就不要引用。'
+   if(strategy==='严格字段')input.formatGuide='返回单个 JSON 对象，仅含 claim、paragraph、limit、test、citations。前四项为单行字符串，最后一项为 ref 和 quote 对象数组。'
    rotation?.set(p.file)
+   stage='起草调用失败'
    const draft=await ask(0,input)
+   stage='格式不符'
    verify(draft,p.rows)
-   const review=await ask(1,previous?{...input,draft,previous,task:'旧判断仅供对照，不是证据。请在 reason 说明新旧差异及依据。'}:{...input,draft})
+   stage=''
+   const {baseline,source,...comparison}=previous||{}
+   if(p.brief)ok(eligible(root,manual).some(x=>digest(x)===digest(p)),'创作清单已变化')
+   stage='复核调用失败'
+   const review=await ask(1,previous?{...input,draft,previous:comparison,task:'旧判断仅供对照，不是证据。结合 changes 中新增和移除的条目，在 reason 说明保留、收窄、修正或暂缓旧判断的依据，challenge 给出下一步反例检验。'}:{...input,draft})
+   stage='复核格式错误'
    keys(review,'verdict reason challenge')
    ok(['pass','revise'].includes(review.verdict),'复核状态不符')
    text(review.reason);text(review.challenge)
+   stage=''
    const current=eligible(root,manual).find(x=>x.file===p.file)
    ok(current&&digest(current)===digest(p)&&digest(previous)===digest(pastView(root,p.file)),'生成期间资料已改变，未保存')
    const label=review.verdict==='pass'?'待人工审阅':'退回修改'
-   const lines=['# '+escape(p.question),label+' · 模型输出未核实 · '+escape(model),'## 暂定判断',escape(draft.claim),'## 短文草稿',escape(draft.paragraph),'## 材料摘录',...draft.citations.map(c=>'- '+escape(c.ref)+' · '+escape(c.quote)),'## 局限',escape(draft.limit),'## 检验方法',escape(draft.test),'## 同模型第二轮复核',(previous?'对照历史第'+previous.revision+'版。':'')+escape(review.reason),escape(review.challenge),'材料版本 '+p.name+'。不自动写入人格或发布。']
+   const lines=['# '+escape(p.question),label+' · 模型输出未核实 · '+escape(model)+(p.brief?' · '+(p.rows.some(r=>r.side==='反例')?'分歧对照':'条件分析'):''),'## 暂定判断',escape(draft.claim),'## 短文草稿',escape(draft.paragraph),'## 材料摘录',...draft.citations.map(c=>'- '+escape(c.ref)+' · '+escape(c.quote)),'## 局限',escape(draft.limit),'## 检验方法',escape(draft.test),'## 同模型第二轮复核',(previous?'对照历史第'+previous.revision+'版〔'+baseline+'〕。':'')+escape(review.reason),escape(review.challenge),'材料版本 '+p.name+'。不自动写入人格或发布。']
    const tmp=lock+'.'+crypto.randomUUID()
    try{fs.writeFileSync(tmp,lines.join('\n\n')+'\n',{flag:'wx',mode:0o600,flush:true});fs.linkSync(tmp,out)}
    finally{try{fs.unlinkSync(tmp)}catch{}}
+   record(review.verdict==='pass'?label:'模型退回')
    return label
-  }finally{fs.closeSync(fd);fs.unlinkSync(lock)}
+  }catch(e){
+   if(stage)record(stage==='格式不符'&&/引文不在|两个来源|反向材料|引用数量/.test(e.message)?'引用不符':stage)
+   throw e
+  }finally{release()}
  }
+ if(legacy)return '存在旧版锁，已跳过，请停旧进程并检查 --status'
+ if(cooling)return '部分任务冷却中，未新增调用'
  return '无新增任务或已有任务持锁'
 }
 if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
  const [root,mode,manual]=process.argv.slice(2)
  try{
   ok(!manual||/^[a-z][a-z0-9_-]{0,39}\.md$/.test(manual),'只接受一个材料文件名')
-  if(!mode)console.table(eligible(root).map(p=>({file:p.file,sources:p.rows.length})))
+  if(mode==='--status')console.table(writerStatus(root))
+  else if(mode==='--report')console.table(ledger(root).report())
+  else if(!mode)console.table(eligible(root).map(p=>({file:p.file,sources:p.rows.length})))
   else{
    ok(mode==='--once'||mode==='--watch'&&!manual,'使用 --once [文件名] 或 --watch')
    const model=process.env.DSH_LOCAL_MODEL,ask=loopback(model)

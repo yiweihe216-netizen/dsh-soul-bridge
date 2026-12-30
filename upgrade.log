@@ -1,0 +1,3 @@
+PASS QQ.18 synthetic profile, confirmed preference, sustained topic and paused research snapshot
+PASS new version loads old database; suspension, role separation and creative resume
+PASS offline snapshot rollback, SHA256 and SQLite integrity, exact state and owner preference

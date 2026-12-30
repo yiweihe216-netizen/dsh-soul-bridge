@@ -38,6 +38,7 @@ test('questions never become verified notes automatically and edits survive',t=>
  const r=f.run(),dest=path.join(f.out,r.name)
  assert.equal(r.count,2)
  const md=fs.readFileSync(dest,'utf8')
+ assert.equal(md.match(/src_[a-f0-9]{24}/g).length,2)
  assert.match(md,/可能失效/)
  assert.doesNotMatch(md,/private|私密|私人|文学阅读方法/)
  fs.mkdirSync(path.join(f.root,'材料'))

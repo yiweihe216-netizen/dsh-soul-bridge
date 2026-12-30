@@ -83,3 +83,29 @@ test('pending-only source edit invalidates the old version and allows a new draf
  },'reading.md')
  assert.equal(result,'待人工审阅')
 })
+test('counterexample delta and material-bound restore',async t=>{
+ const root=create(t),{book,name}=await prepare(root)
+ book.accept(name,book.inspect(name).token,'检查初始材料')
+ const old=fs.readFileSync(path.join(root,'材料','reading.md'))
+ const second=await prepare(root,2)
+ assert.deepEqual(book.changes('reading').added,[{ref:'third',side:'反例'}])
+ assert.match(book.plan('reading'),/优先核对 third/)
+ book.accept(second.name,book.inspect(second.name).token,'纳入相反结果')
+ assert.throws(()=>book.restore('reading',1,2,'模拟错误恢复'),/材料/)
+ fs.writeFileSync(path.join(root,'材料','reading.md'),old)
+ assert.equal(book.changes('reading').removed.length,1)
+ assert.throws(()=>book.restore('reading',1,1,'模拟旧版请求'),/版本/)
+ assert.equal(book.restore('reading',1,2,'已恢复原材料'),3)
+ assert.match(book.report('reading'),/恢复自第1版/)
+})
+test('revisit binds baseline before local approval',async t=>{
+ const root=create(t),{book,name}=await prepare(root)
+ book.accept(name,book.inspect(name).token,'确认第一版本')
+ process.env.DSH_VIEW_OWNER='123456';process.env.DSH_THINK_REVISIT='1'
+ try{
+  const second=await prepare(root,2)
+  assert.ok(book.inspect(second.name).token)
+  book.withdraw('reading',1,'撤回旧的观点')
+  assert.throws(()=>book.inspect(second.name),/基线/)
+ }finally{delete process.env.DSH_VIEW_OWNER;delete process.env.DSH_THINK_REVISIT}
+})

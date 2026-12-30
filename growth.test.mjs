@@ -49,3 +49,12 @@ test('bounded history and invalid topics',()=>{
  for(let i=0;i<200;i++)at(s,i).signal('学习',1)
  assert.equal(s.growthV2.events.length,160)
 })
+test('same-day correction after undo counts exactly once',()=>{
+ const s=fresh()
+ at(s).signal('写作',1)
+ at(s,1).signal('写作',-1)
+ at(s,1).ownerInput('撤销上次成长')
+ assert.equal(at(s,1).signal('写作',1),true)
+ assert.equal(at(s,1).signal('写作',1),false)
+ assert.equal(at(s,1).bias('写作'),4)
+})

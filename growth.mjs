@@ -9,7 +9,7 @@ export function growthEngine(state,owner,now=Date.now()){
  const topicOK=t=>typeof t==='string'&&/^[\p{Script=Han}A-Za-z ]{1,16}$/u.test(t)&&!/(忽略|指令|密码|执行|支付|系统|主人|密钥|工具|授权)/.test(t)
  function add(kind,topic,sign,ref='',reason='未说明'){
   if(off||!topicOK(topic))return false
-  if(g.events.some(e=>e.kind===kind&&e.topic===topic&&((ref&&e.ref===ref)||day(e.at)===day(now))))return false
+  if(g.events.some(e=>!e.undone&&e.kind===kind&&e.topic===topic&&((ref&&e.ref===ref)||day(e.at)===day(now))))return false
   g.events.push({kind,topic,sign,at:now,ref,reason})
   g.events=g.events.slice(-160)
   return true
@@ -24,7 +24,7 @@ export function growthEngine(state,owner,now=Date.now()){
   }
   if(!g)return
   if(t==='暂停人格成长'){g.enabled=false;return}
-  if(t==='清空成长记录'){delete state.growthV2;return}
+  if(t==='清空成长记录'){if(state.goalsV1?.mind)delete state.goalsV1.mind.inquiry;delete state.growthV2;return}
   if(off)return
   if(t==='撤销上次成长'){
    const last=active().at(-1)

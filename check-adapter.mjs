@@ -5,7 +5,7 @@ import assert from 'node:assert/strict'
 import vm from 'node:vm'
 import {createHash} from 'node:crypto'
 const code=readFileSync(process.argv[2],'utf8')
-assert.equal(createHash('sha256').update(code).digest('hex'),'a0abcf0aff31fcb390d93cba3895eeeb1eca72ab71c4b8a1542826a3b5f35786')
+assert.equal(createHash('sha256').update(code).digest('hex'),'2bdb8feaee456a84e0d049f731c30bd618727e49d11e17b7d482d4a95a68bf63')
 import {mkdtempSync,rmSync} from "node:fs"
 import {tmpdir} from "node:os"
 import {join} from "node:path"
@@ -131,3 +131,37 @@ try{
  console.log("PASS edited draft preserved")
  console.log('PASS local-only branch: dedup, pending, four states, conflicting labels rejected, process restart, no raw material in counters')
 }finally{rmSync(temp,{recursive:true,force:true})}
+env.DSH_QQ_INTEREST='1'
+env.DSH_QQ_GOALS_DIR='/unused'
+env.DSH_QQ_PARALLEL='1'
+env.DSH_QQ_TIEBA='1'
+delete env.DSH_QQ_STUDY_DIR
+sc.soulState={preferences:{likes:['文学'],dislikes:[]}}
+sc.persona='喜欢文学'
+let siteQuery
+sc.ctx.web.search=async({query})=>{siteQuery=query;return {sources:[{title:'文学阅读方法',url:'https://tieba.baidu.com/p/1234567'}]}}
+assert.ok((await pick()).includes('贴吧'))
+assert.equal(siteQuery,'site:tieba.baidu.com 文学')
+env.DSH_QQ_PARALLEL='0'
+assert.equal(await pick(),null)
+console.log('PASS combined-mode mock Tieba selection and research-only fallback')
+const root59=mkdtempSync(join(tmpdir(),'plan59-'))
+try{
+ env.DSH_QQ_PARALLEL='1'
+ env.DSH_QQ_GOALS_DIR=root59
+ env.DSH_QQ_LINK_TOPICS='1'
+ sc.soulState={preferences:{likes:[],dislikes:[]}}
+ sc.structuredClone=structuredClone
+ sc.persona='喜欢科普'
+ fs.mkdirSync(join(root59,'材料'))
+ fs.writeFileSync(join(root59,'材料','case.md'),'# 私人文学专题？\n支持 | doc | 私人笔记不能外发\n反例 | alt | 私人对照材料')
+ vm.runInContext("growthEngine(soulState,7).ownerInput('开启人格成长');researchControl(process.env.DSH_QQ_GOALS_DIR,soulState,7,'优先研究 case')",sc)
+ await pick()
+ assert.equal(siteQuery,'site:tieba.baidu.com 文学')
+ assert.equal(sc.soulState.interestV1.events.at(-1).reason.taskBias,9)
+ vm.runInContext("researchControl(process.env.DSH_QQ_GOALS_DIR,soulState,7,'暂停专题 case')",sc)
+ sc.soulState.interestV1=undefined
+ await pick()
+ assert.equal(siteQuery,'site:douyin.com 科普')
+ console.log('PASS goal changes mock ranking; only fixed public topic leaves selector; pause removes bonus')
+}finally{rmSync(root59,{recursive:true,force:true})}

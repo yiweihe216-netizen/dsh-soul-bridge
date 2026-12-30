@@ -1,3 +1,5 @@
+import {createHash} from 'node:crypto'
+const cryptoHash=x=>createHash('sha256').update(x).digest('hex')
 import {prepare} from './belief-fixture.mjs'
 import fs from 'node:fs'
 import os from 'node:os'
@@ -12,6 +14,8 @@ process.env.DSH_HOME=root
 const goals=path.join(root,'research')
 fs.mkdirSync(path.join(goals,'材料'),{recursive:true})
 process.env.DSH_QQ_GOALS_DIR=goals
+process.env.DSH_QQ_PARALLEL='1'
+process.env.DSH_QQ_RECALL_DIR=goals
 const source=path.join(goals,'材料','novel.md')
 fs.writeFileSync(source,'# 文学有助于表达吗？\n支持 | demo | 虚构的正面体验')
 const every=globalThis.setInterval
@@ -76,6 +80,14 @@ try{
   tick()
   assert.equal(roles.get('qq-girlfriend').soulState.goalsV1.history.at(-1).to,'证据冲突')
   assert.equal(fs.readdirSync(path.join(goals,'待核问题')).length,1)
+  const saved=roles.get('qq-girlfriend').soulState.goalsV1.jobs[0]
+  const d=path.join(goals,'持续研究')
+  const target=fs.readdirSync(d).find(n=>cryptoHash(fs.readFileSync(path.join(d,n)))===saved.outputHash)
+  fs.unlinkSync(path.join(d,target))
+  process.env.DSH_QQ_REPAIR_GOALS='1';tick()
+  assert.equal(cryptoHash(fs.readFileSync(path.join(d,target))),saved.outputHash)
+  assert.ok(roles.get('qq-girlfriend').soulState.goalsV1.jobs[0].restoredAt)
+  console.log('PASS timer rebuilt missing derived file and persisted marker')
   console.log('PASS offline discovery from two mock private sources, three ticks, one pending question')
   assert.equal(sent.length,1)
   assert.equal(prompts.length,1)
@@ -98,6 +110,64 @@ try{
  assert.ok(JSON.stringify(sent[2]).includes('待复核'))
  assert.equal(prompts.length,1)
  console.log('PASS synthetic owner query, outsider blocked, no model turn, stale flag')
+ const command=async text=>{
+  const prior=sent.length
+  deliver(123456,text)
+  await until(()=>sent.length>prior,'command failed '+text)
+  return sent.at(-1).message[0].data.text
+ }
+ assert.match(await command('搜索笔记 文学'),/虚构的正面体验/)
+ assert.match(await command('开启用户认知'),/已开启/)
+ deliver(123456,'我喜欢天文学')
+ await until(()=>prompts.length===2,'candidate still allows normal conversation')
+ assert.ok(!sections['qq:persona'].text().includes('主人确认的自述'))
+ const info=await command('查看用户认知')
+ const id=info.match(/[a-f0-9]{8}/)[0]
+ await command('确认记忆 '+id)
+ assert.match(sections['qq:persona'].text(),/主人确认的自述/)
+ await command('忘记记忆 '+id)
+ assert.ok(!sections['qq:persona'].text().includes('主人确认的自述'))
+ assert.match(await command('查看研究进度 novel'),/核对分歧/)
+ assert.match(await command('暂停专题 novel'),/已记录/)
+ process.env.DSH_QQ_WRITING='1'
+ assert.match(await command('查看创作选题'),/暂无合格选题/)
+ assert.match(await command('查看研究进度 novel'),/已暂停/)
+ assert.match(await command('恢复专题 novel'),/已记录/)
+ assert.match(await command('优先研究 novel'),/已记录/)
+ assert.match(await command('选题有用 novel'),/排序调整 .2/)
+ assert.match(await command('选题重复 novel'),/已评价/)
+ assert.match(await command('撤销选题反馈 novel'),/排序调整 0/)
+ console.log('PASS owner vote, duplicate rejection, undo')
+ assert.match(await command('取消优先'),/已记录/)
+ assert.equal(prompts.length,2)
+ console.log('PASS private profile capture, approval, prompt, removal and local note lookup without model commands')
+ process.env.DSH_QQ_CLIPS_DIR=root
+ ctx.web.fetch=async({url})=>({url,status:200,body:{content:'这里是模拟贴吧正文材料'}})
+ await defs.web_read.execute({url:'https://tieba.baidu.com/p/12345678'})
+ assert.equal(fs.readdirSync(path.join(root,'未核摘录')).length,1)
+ const beforePlan=sent.length
+ deliver(123456,'查看复核计划 reading')
+ await until(()=>sent.length>beforePlan,'no plan')
+ assert.match(JSON.stringify(sent.at(-1)),/优先核对 third/)
+ console.log('PASS owner counterexample plan')
+ assert.match(await command('开启自主研究'),/已记录/)
+ assert.match(await command('开启自主提问'),/已记录/)
+ const current=Date.now
+ try{
+  const tomorrow=current()+86400000
+  Date.now=()=>tomorrow
+  tick();tick()
+  assert.match(await command('查看自主目标'),/待核对分歧/)
+ }finally{Date.now=current}
+ assert.match(await command('暂停自主提问'),/已记录/)
+ console.log('PASS generated question and local comparison persisted')
+ assert.match(await command('查看自我模型'),/角色自述/)
+ assert.match(await command('暂停自主研究'),/已记录/)
+ assert.match(await command('查看行动理由'),/已暂停/)
+ assert.match(await command('查看创作选题'),/暂无合格/)
+ assert.equal(prompts.length,2)
+ console.log('PASS private self-model, reasons and pause without model')
+ console.log('PASS mock Tieba clip')
  console.log('PASS mock OneBot owner inbound, outsider ignored, role persisted, simulated assistant outbound and reconnect')
  status=0
 }finally{

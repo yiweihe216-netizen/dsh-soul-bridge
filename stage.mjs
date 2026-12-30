@@ -18,6 +18,15 @@ try{
   fs.mkdirSync(path.dirname(out),{recursive:true})
   fs.copyFileSync(path.join(src,file),out)
  }
+ function extend(file,anchor,addition){
+  const f=path.join(dst,file),s=fs.readFileSync(f,'utf8')
+  if(s.split(anchor).length!==2)throw Error('unexpected media adapter '+file)
+  fs.writeFileSync(f,s.replace(anchor,()=>anchor+'\n      '+addition))
+  execFileSync(process.execPath,['--check',f])
+ }
+ extend('media.mjs','    title: v.title,', 'research:{subtitle:subtitleText,description:v.desc,comments:comments.slice(0,4).map(r=>r?.content?.message)},')
+ extend('bilibili-browse.mjs','    bvid: info.bvid,','research:info.research,')
+ extend('douyin-browser.mjs','      url: detail.url,', "research:{caption:detail.title,comments:(detail.comments||[]).filter(x=>x.includes(' ｜ ')).map(x=>x.split(' ｜ ')[1])},")
  const output=path.join(dst,'index.js')
  const run=(...args)=>execFileSync(process.execPath,args,{cwd:import.meta.dirname,stdio:'inherit',timeout:30000})
  run('adapt-qq.mjs',path.join(src,'index.js'),output)

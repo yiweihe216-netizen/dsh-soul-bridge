@@ -4,6 +4,10 @@
     const likes=state.preferences?.likes||[]
     const dislikes=state.preferences?.dislikes||[]
     const options=[]
+    let research=null
+    if(process.env.DSH_QQ_LINK_TOPICS==='1'&&process.env.DSH_QQ_GOALS_DIR){
+      try{research=researchPlan(process.env.DSH_QQ_GOALS_DIR,state,ownerId)}catch{}
+    }
     for(const feed of feeds)for(const topic of feed.topics){
       if(dislikes.includes(topic)||card.includes('不喜欢'+topic))continue
       const favorite=likes.includes(topic)||['喜欢','热爱','关注'].some(x=>card.includes(x+topic))
@@ -12,8 +16,9 @@
       const cooldown=recent.filter(e=>e.topic===topic).length
       const siteCount=recent.filter(e=>e.site===feed.site).length
       const age=prior.length?log.length-1-log.lastIndexOf(prior.at(-1)):log.length+1
-      const score=Math.min(12,age)+(favorite?5:0)+Math.min(2,fresh)+(prior.length?0:2)-cooldown*12-siteCount
-      options.push({feed,topic,score,reason:{age,favorite,fresh,cooldown,siteCount}})
+      const taskBias=research?topicBoost(research,topic):0
+      const score=Math.min(12,age)+taskBias+(favorite?5:0)+Math.min(2,fresh)+(prior.length?0:2)-cooldown*12-siteCount
+      options.push({feed,topic,score,reason:{taskBias,age,favorite,fresh,cooldown,siteCount}})
     }
     return options.sort((a,b)=>b.score-a.score)[0]
   }
