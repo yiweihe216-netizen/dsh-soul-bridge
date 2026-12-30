@@ -1,11 +1,13 @@
+import sys
+base=sys.argv[1] if len(sys.argv)>1 else "packet"
 import json,collections,re
 def read(f):return list(map(json.loads,open(f)))
 a=read('answers/frozen.jsonl')
 ds={d['sid']:d for h in a for d in h['docs']}
 qs={x['id']:x for h in a for x in h['tasks']}
-k={x['blind']:x for x in read('packet/answers.key.jsonl') if x['arm']=='packet'}
+k={x['blind']:x for x in read(base+'/answers.key.jsonl') if x['arm']=='packet'}
 counts=collections.Counter()
-for x in read('packet/answers.scores'):
+for x in read(base+'/answers.scores'):
  if x['blind'] not in k or x['correct']:continue
  r=k[x['blind']];q=qs[x['id']]
  top=r['manual'][0]

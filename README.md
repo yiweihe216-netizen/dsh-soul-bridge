@@ -1,13 +1,17 @@
-# DSH Soul Bridge 5.0.0-qq.45 · 实验预览
+# DSH Soul Bridge 5.0.0-qq.46 · 离线安全预览
 
-[QQ.45 证据包及失败报告](packet/报告.md)　[安装及回退](先读我.md)
+[授权契约、失效边界和回退](gate/部署前验收.md) · [安装说明](先读我.md) · [MIT](package/LICENSE)
 
-QQ.45 仅增加人工 /past packet 实验入口。旧集未达门槛。自动原文放行和人格写入保持关闭。合成抽取结果不能外推到真实模型。
+本版关闭普通命令和工具的历史出口，移除共享服务的 store 属性。仅显式可信本地适配器可发起人工复核。真实宿主尚未验收，不可直接上线。历史文档中旧命令已失效。
 
-在新目录用 Linux、Node 24、Python 3、tar 与 sha256sum 离线复验。
+使用 Linux、Node 24、Python 3、bash、patch、tar 和 sha256sum，在隔离目录运行以下命令，无需 npm 或联网。
 
     sha256sum --quiet -c SHA256SUMS
+    bash gate/check.sh
+    bash gate/migrate.sh
+    node --test --test-concurrency=2 package/tests/*.mjs *.test.mjs
     bash packet/run.sh
-    bash kernel/run.sh
+    node kernel/limits.mjs
+    node kernel/process.mjs
 
-可选 bash trial/pressure.sh 使用 Linux taskset 和独立低优先级进程测试，包含有意制造的超时。trial/qq43 是 QQ.43 的最小基线，package 为新源码，根目录 tgz 与其逐文件核验。MIT 许可见 package/LICENSE。公开版去掉内部交接与历史外部逐题数据，不含第三方评测原文。原历史版本请按各自版本的清单验收。
+packet/run.sh 从 tgz 运行四组冻结输入，在临时目录生成逐题结果并校验。需要保留时先创建空目录并作为唯一参数传入。公开版去掉重复逐题记录，旧版本的独立评测与历史脚本需对应版本的完整包。gate/ 中为当前复验记录，其他历史文件仅供对照。

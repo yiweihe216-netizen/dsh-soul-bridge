@@ -421,27 +421,7 @@ export function archive(db,query,session){
     if(op==='status')return {total:count(),query:!!query}
     if(op==='reindex')return atomic(db,true,()=>refresh(db,scope,signal,true))
     if(op==='audit')return atomic(db,true,()=>audit41(db,scope))
-    if(op==='find'||op==='assess')return atomic(db,false,()=>{
-      signal?.throwIfAborted()
-      if(typeof arg!=='string'||arg.trim().length<2||arg.length>2048)throw Error('查询限 2 至 2048 字符')
-      const review=result=>{
-        if(result.truncated)result={...result,hits:[]}
-        const evidence=evidenceFor(arg,result)
-        return {...result,evidence,candidateCount:result.hits.length,hits:op==='find'?result.hits:[]}
-      }
-      if(!ready(db,scope)&&count())return review({hits:[],truncated:true,untrusted:true,reason:'reindex_required'})
-      if(/\p{Script=Han}/u.test(arg)&&(/[?？〔]/u.test(arg)||arg.length>=6||/[a-z]+\d/i.test(arg)))
-        return review(ranked(db,scope,asOf,arg,signal,true))
-      if(/[a-z]/i.test(arg)&&(/\?$/.test(arg.trim())||arg.trim().split(/\s+/).length>=5)){
-        const result=ranked(db,scope,asOf,arg,signal)
-        return review(result)
-      }
-      const start=performance.now()
-      const result={untrusted:true,hits:db.prepare('SELECT sid,seq,role,batch,stamp,substr(body,max(1,instr(lower(body),lower(?))-120),480) excerpt FROM bridge_history_v2 WHERE scope=? AND (? IS NULL OR stamp<=?) AND instr(lower(body),lower(?))>0 ORDER BY stamp DESC,rowid DESC LIMIT 6').all(arg,scope,asOf,asOf,arg)}
-      signal?.throwIfAborted()
-      if(performance.now()-start>250)return review({hits:[],truncated:true,untrusted:true,reason:'deadline'})
-      return review(result)
-    })
+    if(op==='find'||op==='assess')return atomic(db,false,()=>find46(db,scope,asOf,arg,signal,op))
     if(op==='undo')return atomic(db,true,()=>{
       if(!ready(db,scope)&&count())refresh(db,scope,signal,true)
       blockOld(db,scope,'h.batch=?',[arg])
@@ -450,7 +430,7 @@ export function archive(db,query,session){
     if(!['preview','apply'].includes(op)||!query)throw Error('需要 sessionQuery 及 preview/apply 操作')
     const rows=[],failed=[],invalid=[]
     let skipped=0,bytes=0,sessions=0
-    for(const {header:h} of await query.listSessions(signal)){
+    for(const {header:h} of await query.listSessions(signal?.hostSignal??signal)){
       signal?.throwIfAborted()
       if(h.id===session.id)continue
       try{if(partition(h)!==scope)continue}catch{continue}
@@ -516,4 +496,90 @@ export function archive(db,query,session){
       return {...report,added,replaced,batch,total:count()}
     }catch(e){db.exec('ROLLBACK');throw e}
   }
+}
+
+function find46(db,scope,asOf,arg,signal,op='find'){
+ const count=()=>db.prepare('SELECT count(*) n FROM bridge_history_v2 WHERE scope=?').get(scope).n
+
+      signal?.throwIfAborted()
+      if(typeof arg!=='string'||arg.trim().length<2||arg.length>2048)throw Error('查询限 2 至 2048 字符')
+      const review=result=>{
+        if(result.truncated)result={...result,hits:[]}
+        const evidence=evidenceFor(arg,result)
+        return {...result,evidence,candidateCount:result.hits.length,hits:op==='find'?result.hits:[]}
+      }
+      if(!ready(db,scope)&&count())return review({hits:[],truncated:true,untrusted:true,reason:'reindex_required'})
+      if(/\p{Script=Han}/u.test(arg)&&(/[?？〔]/u.test(arg)||arg.length>=6||/[a-z]+\d/i.test(arg)))
+        return review(ranked(db,scope,asOf,arg,signal,true))
+      if(/[a-z]/i.test(arg)&&(/\?$/.test(arg.trim())||arg.trim().split(/\s+/).length>=5)){
+        const result=ranked(db,scope,asOf,arg,signal)
+        return review(result)
+      }
+      const start=performance.now()
+      const result={untrusted:true,hits:db.prepare('SELECT sid,seq,role,batch,stamp,substr(body,max(1,instr(lower(body),lower(?))-120),480) excerpt FROM bridge_history_v2 WHERE scope=? AND (? IS NULL OR stamp<=?) AND instr(lower(body),lower(?))>0 ORDER BY stamp DESC,rowid DESC LIMIT 6').all(arg,scope,asOf,asOf,arg)}
+      signal?.throwIfAborted()
+      if(performance.now()-start>250)return review({hits:[],truncated:true,untrusted:true,reason:'deadline'})
+      return review(result)
+    
+}
+// Only a trusted bootstrap can mount this local port. No agent or config fallback.
+export function localHistory46(db,host,stopped,signal){
+ const consumed=new WeakSet()
+ const deny=()=>{throw Error('local access denied')}
+ const valid=s=>typeof s==='string'&&s.length>0&&s.length<=4096&&s.trim()===s&&!/[\x00-\x1f]/.test(s)
+ const version=()=>JSON.stringify([db.prepare('PRAGMA main.data_version').get(),db.prepare('SELECT total_changes() n').get()])
+ const clock=()=>process.hrtime.bigint()
+ return async function request(ticket){
+  try{
+   if(arguments.length!==1||!ticket||typeof ticket!=='object'||consumed.has(ticket)||stopped())deny()
+   consumed.add(ticket)
+   if(host.claim(ticket)!==true)deny()
+   const start=clock()
+   function read(){
+    if(stopped()||clock()-start>=30000000000n)deny()
+    const g=host.verify(ticket)
+    if(!g||g.localHuman!==true||g.destination!=='private-local'||g.verified!==true)deny()
+    const {cwd,agentPreset,chatKey,asOf=null,id,principal,epoch,op,arg=''}=g
+    if(![cwd,agentPreset,chatKey,id,principal,epoch,op].every(valid)||typeof arg!=='string'||arg.length>2048||
+       (asOf!==null&&stamp(asOf)===null))deny()
+    return {cwd,agentPreset,chatKey,asOf,id,principal,epoch,op,arg}
+   }
+   const grant=read(),{id,op,arg,cwd,agentPreset,chatKey,asOf}=grant
+   const check=()=>{if(JSON.stringify(read())!==JSON.stringify(grant))deny()}
+   const header={cwd,agentPreset,chatKey,asOf}
+   const gate={hostSignal:signal,throwIfAborted(){signal.throwIfAborted();check()}}
+   const api=archive(db,host.sessionQuery,{header,id})
+   check()
+   if(['packet','find','chain','review'].includes(op)){
+    const initial=version()
+    let used=false
+    // Capability holds only the query. Resolve inside a write barrier on first display.
+    host.offer(ticket,()=>{
+     if(used)return false
+     used=true
+     try{
+      check()
+      if(db.isTransaction)deny()
+      return atomic(db,true,()=>{
+       check()
+       if(initial!==version())deny()
+       const scope=partition(header)
+       const out=op==='packet'?packet45(db,scope,asOf,arg,gate):
+         op==='find'?find46(db,scope,asOf,arg,gate):
+         (op==='chain'?chainReview:review44)(db,scope,asOf,arg,gate)
+       check()
+       if(initial!==version()||out.truncated)deny()
+       // Synchronous, text-only, host-owned sink. Never return its value.
+       return host.display(ticket,JSON.stringify(out))===true
+      })
+     }catch{return false}
+    })
+    return true
+   }
+   if(!['audit','status','reindex','preview','apply','undo','assess'].includes(op))deny()
+   const result=await api(op,arg,gate)
+   check()
+   return host.display(ticket,JSON.stringify(result))===true
+  }catch{return false}
+ }
 }

@@ -1,6 +1,7 @@
 import {DatabaseSync} from 'node:sqlite'
 import {archive} from './package/src/bridge.js'
-import {apply} from './package/index.js'
+import {mock} from './gate/mock.mjs'
+import {apply,applyLocal46} from './package/index.js'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
@@ -46,7 +47,7 @@ test('missing chat, date mutation, preset mutation and wrong owner do not author
  await assert.rejects(api('preview'),/范围/)
  assert.equal((await api('status')).total,0)
 })
-test('registered /past and past_search use the same partition after stop and restart',async t=>{
+test('registered past refuses chat, trusted local commands preserve partitions after restart',async t=>{
  const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'plugin-command-'))
  t.after(()=>fs.rmSync(tmp,{recursive:true,force:true}))
  const rows=records();for(const r of rows)r.header.cwd=tmp
@@ -54,10 +55,14 @@ test('registered /past and past_search use the same partition after stop and res
  for(let i=0;i<2;i++){
   const services=new Map([['sessionQuery',query(rows)]]),commands=new Map(),tools=new Map()
   const ctx={get:k=>services.get(k),provide:(k,v)=>{services.set(k,v);return ()=>services.delete(k)},set:(k,v)=>services.set(k,v),on:()=>()=>{},systemPrompt:{section:()=>()=>{}},tools:{register:c=>{tools.set(c.name,c);return ()=>tools.delete(c.name)}},commands:{register:c=>{commands.set(c.name,c);return ()=>commands.delete(c.name)}}}
-  const plugin=apply(ctx,{profile:'synthetic-qq',database:path.join(tmp,'test.sqlite'),mode:'lite',injectHarness:false,evolution:{enabled:false},memory:{enabled:true,mirror:false,maintenance:false,collaboration:false}})
+  const local=mock(query(rows))
+  const plugin=applyLocal46(ctx,{profile:'synthetic-qq',database:path.join(tmp,'test.sqlite'),mode:'lite',injectHarness:false,evolution:{enabled:false},memory:{enabled:true,mirror:false,maintenance:false,collaboration:false}},local.adapter)
   try{
    const agent={session:{id:'live',header:{...header,cwd:tmp}}}
-   const call=async rawInput=>{const r=await commands.get('past').handler({agent,rawInput});assert.equal(r.kind,'success',r.text);return JSON.parse(r.text)}
+   const call=raw=>local.call(agent.session.header,raw)
+   for(const rawInput of ['find synthetic','packet synthetic','review synthetic','chain synthetic','apply fake','status']){
+    assert.equal((await commands.get('past').handler({agent,rawInput})).kind,'error')
+   }
    if(!i)batch=(await call('apply '+(await call('preview')).token)).batch
    assert.equal((await call('audit')).ready,true)
    if(i)assert.equal((await call('reindex')).indexed,3)
@@ -67,7 +72,8 @@ test('registered /past and past_search use the same partition after stop and res
    const packet=await call("packet "+keyword);assert.equal(packet.allowAutomaticAnswer,false);assert.ok(packet.manual.some(r=>r.sid==="A"))
    const found=await call('find '+keyword)
    assert.equal(found.hits[0].sid,'A')
-   assert.deepEqual(JSON.parse((await tools.get('past_search').execute({keyword},{agent})).text),await call('assess '+keyword))
+   assert.deepEqual((await call('assess '+keyword)).hits,[])
+   for(const name of ['past_search','past_migrate'])assert.equal((await tools.get(name).execute({keyword,operation:'apply',agent,scope:header},{agent})).text,'历史操作仅允许通过可信的本地人工界面')
    agent.session.header.chatKey='private:222222'
    assert.deepEqual((await call('find synthetic')).hits,[])
    assert.equal((await call('undo '+batch)).removed,0)

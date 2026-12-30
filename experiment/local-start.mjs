@@ -24,6 +24,7 @@ try{
   try{
    const bridge=ctx.get('dshSoulBridge')
    assert.ok(bridge?.roles)
+   assert.equal('store' in bridge,false)
    if(!boot)bridge.roles.put('qq-girlfriend',{persona:'synthetic-only'})
    assert.equal(bridge.roles.get('qq-girlfriend').persona,'synthetic-only')
    const scopes=[]

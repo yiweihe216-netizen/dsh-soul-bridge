@@ -1,10 +1,10 @@
-answers maxRSS KiB 87732
+answers maxRSS KiB 89184
 arm n exact attempted stale falseAccept cut fullPositive positives citedGold citedTotal P50ms P95ms
-empty 576 192 0 0 0 0 0 384 0 0 0.001 0.005
-oracle 576 522 330 0 0 0 384 384 426 426 0.004 0.023
-find 576 471 338 55 2 0 333 384 331 386 0.949 3.782
-review 576 335 143 0 0 0 160 384 171 171 0.195 1.292
-packet 576 335 143 0 0 0 160 384 171 171 0.306 1.519
+empty 576 192 0 0 0 0 0 384 0 0 0.001 0.007
+oracle 576 522 330 0 0 0 384 384 426 426 0.004 0.036
+find 576 471 338 55 2 0 333 384 331 386 0.996 6.207
+review 576 335 143 0 0 0 160 384 171 171 0.224 1.471
+packet 576 335 143 0 0 0 160 384 171 171 0.354 2.23
 manual incl unverified full 384 top5 379
 kind stage reason sources cutoff oracleCorrect findFull count
 alias withheld unresolved_latest 2 25 True False 34
