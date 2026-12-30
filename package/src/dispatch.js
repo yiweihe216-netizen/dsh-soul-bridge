@@ -1,4 +1,4 @@
-import {verify,createHash} from 'node:crypto'
+import {randomUUID,verify,createHash} from 'node:crypto'
 const eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b)
 const requireOK=x=>{if(!x)throw Error('invalid')}
 function order(j,rule){
@@ -17,50 +17,83 @@ function order(j,rule){
  visit(ids,[],0,0)
  return result
 }
+const hash=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex')
+const id=x=>typeof x==='string'&&/^[A-Za-z0-9_-]{1,64}$/.test(x)
 export function dispatch(db,h,key,scope){
- db.exec('CREATE TABLE IF NOT EXISTS dispatch13(s PRIMARY KEY,n,proof,rule)')
- const read=s=>db.prepare('SELECT * FROM dispatch13 WHERE s=?').get(s)
+ db.exec(`CREATE TABLE IF NOT EXISTS grant14(k PRIMARY KEY,s,g,n,proof,rule,expires);
+ CREATE TABLE IF NOT EXISTS high14(k PRIMARY KEY,g);
+ CREATE TABLE IF NOT EXISTS spent14(k,token,PRIMARY KEY(k,token))`)
+ const get=(q,...args)=>db.prepare(q).get(...args)
+ const run=(q,...args)=>db.prepare(q).run(...args)
  function permit(s,op){
-  const a=h.dispatch13(s,op)
-  requireOK(a.enabled===true&&Number.isSafeInteger(a.until)&&a.until>Date.now()&&a.until<=Date.now()+86400000)
-  const msg=JSON.stringify(['dispatch13',s,op,a.until,a.events,a.validation,a.jobs,a.domain])
-  requireOK(msg.length<16000&&verify(null,Buffer.from(msg),key,Buffer.from(a.signature,'base64')))
-  requireOK(['desk','maintenance'].includes(a.domain))
-  return {a,msg,proof:createHash('sha256').update(JSON.stringify([s,a.until,a.events,a.validation])).digest('hex')}
+  const challenge=randomUUID()
+  const a=JSON.parse(JSON.stringify(h.dispatch14(s,op,challenge)))
+  const {signature,...body}=a
+  const msg=JSON.stringify(['G14',s,op,challenge,body])
+  requireOK(msg.length<=16000&&verify(null,Buffer.from(msg),key,Buffer.from(signature,'base64')))
+  requireOK(Number.isSafeInteger(a.g)&&a.g>0&&Number.isSafeInteger(a.until)&&a.until>Date.now()&&a.until-Date.now()<=86400000)
+  return body
  }
  return function port(op){
-  if(!db.isOpen||db.isTransaction||arguments.length!==1||!['train','plan'].includes(op))return null
-  let s
+  if(!db.isOpen||db.isTransaction||arguments.length!==1||!['train','plan','revoke'].includes(op))return null
   try{
    db.exec('BEGIN IMMEDIATE')
-   const start=performance.now()
-   s=scope()
-   const {a,msg,proof}=permit(s,op),row=read(s)
-   const now=Date.now(),day=Math.floor(now/86400000),cost=op==='train'?3:1
-   requireOK(now>=(db.prepare('SELECT max(last) n FROM g6_meter').get().n??0))
-   db.prepare('INSERT INTO g6_meter VALUES(?,0,0,?) ON CONFLICT(day) DO UPDATE SET last=excluded.last').run(day,now)
-   requireOK(db.prepare('UPDATE g6_meter SET charges=charges+?,jobs=jobs+1 WHERE day=? AND charges+?<=24 AND jobs<32').run(cost,day,cost).changes)
-   let out
-   if(op==='train'){
-    requireOK(!(row?.proof===proof&&!row.rule)&&(row?.n??0)+3<=12&&a.domain==='desk')
-    const e=a.events,v=a.validation
-    requireOK(e.length===2&&v.length===3&&new Set([...e,...v].map(x=>JSON.stringify(x[0]))).size===5)
+   const start=performance.now(),ctx=h.current(),s=scope(ctx)
+   const k=hash([ctx.principal,ctx.cwd,ctx.preset,ctx.chatKey])
+   const a=permit(s,op),row=get('SELECT * FROM grant14 WHERE k=?',k)
+   const now=Date.now(),g=a.g,n=row?.n??0
+   requireOK(g>=(get('SELECT g FROM high14 WHERE k=?',k)?.g??0))
+   run('INSERT OR REPLACE INTO high14 VALUES(?,?)',k,g)
+   run('UPDATE grant14 SET rule=NULL,expires=0 WHERE k=? AND g<?',k,g)
+   run('SAVEPOINT work14')
+   function commit(result){
+    requireOK(eq(a,permit(s,op))&&scope()===s&&Date.now()<a.until&&performance.now()-start<250)
+    db.exec('COMMIT');return result
+   }
+   if(a.state==='revoked'||a.state==='conflict'){
+    run('INSERT OR REPLACE INTO grant14 VALUES(?,?,?,?,NULL,NULL,0)',k,s,g,n)
+    return commit(op==='revoke'?true:null)
+   }
+   requireOK(op!=='revoke'&&a.state==='active'&&['desk','maintenance'].includes(a.domain))
+   if(row&&g===row.g&&(s!==row.s||row.expires<=now)){
+    run('UPDATE grant14 SET rule=NULL,expires=0 WHERE k=?',k)
+    return commit(null)
+   }
+   const day=Math.floor(now/86400000),cost=op==='train'?3:1
+   requireOK(now>=(get('SELECT max(last) n FROM g6_meter').n??0))
+   run('INSERT INTO g6_meter VALUES(?,0,0,?) ON CONFLICT(day) DO UPDATE SET last=excluded.last',day,now)
+   requireOK(run('UPDATE g6_meter SET charges=charges+?,jobs=jobs+1 WHERE day=? AND charges+?<=24 AND jobs<32',cost,day,cost).changes)
+   const {events:e,validation:v,refs}=a
+   const proof=hash([e,v,refs])
+   if(op==='plan'){
+    if(!row)return commit(order(a.jobs,null))
+    requireOK(g===row.g&&proof===row.proof&&Date.now()<row.expires)
+    const out=order(a.jobs,row.rule)
+    requireOK(Date.now()<row.expires)
+    return commit(out)
+   }
+   requireOK(g>(row?.g??0)&&n+3<=12&&a.domain==='desk')
+   requireOK(e.length===2&&v.length===3&&refs.length===5)
+   const ends=[a.until],origins=new Set(),observers=new Set()
+   for(const [i,[jobs,y]] of [...e,...v].entries()){
+    const r=refs[i]
+    requireOK([r.event,r.origin,r.observer].every(id)&&Number.isSafeInteger(r.at)&&Number.isSafeInteger(r.end)&&r.at<=now&&r.end>now)
+    ends.push(r.end);origins.add(r.origin);observers.add(r.observer)
+    requireOK(eq(y.toSorted((a,b)=>a-b),order(jobs,null)))
+    for(const t of [['event',r.event],['rows',jobs.toSorted((a,b)=>JSON.stringify(a).localeCompare(JSON.stringify(b),'en'))]])
+     run('INSERT INTO spent14 VALUES(?,?)',k,hash(t))
+   }
+   requireOK(origins.size===5&&observers.size===5)
     const rules=[null,'deadline','weighted'].filter(r=>e.every(([j,y])=>eq(order(j,r),y)))
     const rule=rules.length===1?rules[0]:null
     const wins=v.filter(([j,y])=>!eq(order(j,null),y)).length
     const pass=!!rule&&wins>=2&&v.every(([j,y])=>eq(order(j,rule),y))
-    db.prepare('INSERT OR REPLACE INTO dispatch13 VALUES(?,?,?,?)').run(s,(row?.n??0)+3,proof,pass?rule:null)
-    out={pass,wins:pass?wins:0,rule:pass?rule:null}
-   }else{
-    if(row?.rule&&proof!==row.proof)db.prepare('UPDATE dispatch13 SET rule=NULL WHERE s=?').run(s)
-    out=order(a.jobs,row?.proof===proof?row.rule:null)
+   requireOK(Date.now()<Math.min(...ends))
+   run('INSERT OR REPLACE INTO grant14 VALUES(?,?,?,?,?,?,?)',k,s,g,n+3,proof,pass?rule:null,Math.min(...ends))
+   return commit({pass,wins:pass?wins:0,rule:pass?rule:null})
+  }catch{if(db.isTransaction){
+    try{db.exec('ROLLBACK TO work14; COMMIT')}catch{if(db.isTransaction)db.exec('ROLLBACK')}
    }
-   requireOK(msg===permit(s,op).msg&&scope()===s&&performance.now()-start<250)
-   db.exec('COMMIT');return out
-  }catch{
-   if(db.isTransaction)db.exec('ROLLBACK')
-   if(s)try{db.prepare('UPDATE dispatch13 SET rule=NULL WHERE s=?').run(s)}catch{}
-   return null
-  }
+   return null}
  }
 }
